@@ -1,0 +1,68 @@
+import { useState } from "react";
+import { useSessionStore, selectFilteredCardIds } from "../store/sessionStore";
+import { Board } from "../components/board/Board";
+import { TurningPointPanel } from "../components/TurningPointPanel";
+import { TimelineStrip } from "../components/TimelineStrip";
+import { SearchFilter } from "../components/SearchFilter";
+import { ExportControls } from "../components/ExportControls";
+import { useUndoHistory } from "../hooks/useUndoHistory";
+import { COLORS } from "../components/board/cards/cardStyles";
+import type { CardType } from "../types";
+
+export function BoardScreen() {
+  const setScreen = useSessionStore((s) => s.setScreen);
+  const { canUndo, undo } = useUndoHistory();
+  const [_query, setQuery] = useState("");
+  const [_typeFilter, setTypeFilter] = useState<CardType | null>(null);
+
+  return (
+    <div style={{
+      width: "100vw", height: "100vh", background: COLORS.boardBackground,
+      display: "flex", flexDirection: "column", overflow: "hidden",
+    }}>
+      {/* Top toolbar */}
+      <div style={{
+        height: 48, background: "#1e1a16", borderBottom: `1px solid ${COLORS.grey}`,
+        display: "flex", alignItems: "center", padding: "0 16px", gap: 16,
+        flexShrink: 0, zIndex: 50,
+      }}>
+        <div style={{ fontFamily: "serif", fontWeight: 700, fontSize: 16, color: "#e8dcc8", marginRight: 8 }}>
+          🐇
+        </div>
+        <SearchFilter onQueryChange={setQuery} onTypeChange={setTypeFilter} />
+        <div style={{ flex: 1 }} />
+        <button
+          onClick={undo}
+          disabled={!canUndo}
+          title="Undo last action"
+          style={{
+            background: "none", color: canUndo ? "#e8dcc8" : COLORS.grey,
+            border: `1px solid ${canUndo ? COLORS.grey : "#3a3228"}`,
+            padding: "4px 10px", cursor: canUndo ? "pointer" : "not-allowed",
+            fontSize: 11, fontFamily: "monospace",
+          }}
+        >
+          ↩ Undo
+        </button>
+        <ExportControls />
+        <button
+          onClick={() => setScreen("file")}
+          style={{
+            background: COLORS.redAccent, color: "#fff", border: "none",
+            padding: "6px 14px", cursor: "pointer", fontSize: 12, fontFamily: "monospace",
+          }}
+        >
+          Investigation File
+        </button>
+      </div>
+
+      {/* Board */}
+      <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
+        <Board />
+      </div>
+
+      <TurningPointPanel />
+      <TimelineStrip />
+    </div>
+  );
+}

@@ -1,0 +1,214 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`card snapshots > renders document card 1`] = `
+<div
+  style="background: rgb(232, 224, 208); transform: rotate(1.5999999999999996deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none; border-left: 3px solid rgb(166, 160, 146);"
+>
+  <div
+    style="font-size: 9px; font-family: monospace; color: rgb(166, 160, 146); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"
+  >
+    DOCUMENT
+  </div>
+  <div
+    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+  >
+    Sample document title
+  </div>
+  <p
+    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+  >
+    Sample document body text.
+  </p>
+</div>
+`;
+
+exports[`card snapshots > renders event card 1`] = `
+<div
+  style="background: rgb(217, 199, 162); transform: rotate(-1.1deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+>
+  <div
+    style="font-family: monospace; font-size: 11px; color: rgb(179, 58, 53); margin-bottom: 4px;"
+  >
+    2023-05-14
+  </div>
+  <div
+    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+  >
+    Sample event title
+  </div>
+  <p
+    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+  >
+    Sample event body text.
+  </p>
+</div>
+`;
+
+exports[`card snapshots > renders organization card 1`] = `
+<div
+  style="background: rgb(217, 199, 162); transform: rotate(2.4000000000000004deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none; border-top: 4px solid rgb(138, 122, 96);"
+>
+  <div
+    style="font-size: 9px; font-family: monospace; color: rgb(166, 160, 146); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"
+  >
+    ORGANIZATION
+  </div>
+  <div
+    style="font-weight: 700; font-size: 14px; font-family: serif; line-height: 1.3;"
+  >
+    Sample organization title
+  </div>
+  <p
+    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+  >
+    Sample organization body text.
+  </p>
+</div>
+`;
+
+exports[`card snapshots > renders person card 1`] = `
+<div
+  style="background: rgb(217, 199, 162); transform: rotate(2.5999999999999996deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+>
+  <div
+    style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;"
+  >
+    <div
+      style="width: 36px; height: 36px; border-radius: 2px; background: rgb(138, 122, 96); display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-family: serif; font-weight: 700; font-size: 14px; flex-shrink: 0;"
+    >
+      SP
+    </div>
+    <div
+      style="font-weight: 700; font-size: 14px; font-family: serif; line-height: 1.2;"
+    >
+      Sample person title
+    </div>
+  </div>
+  <p
+    style="font-size: 11px; color: rgb(85, 85, 85); margin: 0px; line-height: 1.4;"
+  >
+    Sample person body text.
+  </p>
+</div>
+`;
+
+exports[`card snapshots > renders question card 1`] = `
+<div
+  style="background: rgb(245, 233, 126); transform: rotate(-0.5deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.4); border-radius: 2px; padding: 10px 12px; min-width: 160px; max-width: 200px; font-family: cursive; font-size: 13px; cursor: grab;"
+>
+  <div
+    style="font-size: 18px; margin-bottom: 4px;"
+  >
+    ?
+  </div>
+  <div
+    style="font-weight: 700; font-size: 14px; line-height: 1.3;"
+  >
+    Sample question title
+  </div>
+  <p
+    style="font-size: 12px; margin: 4px 0px 0px; line-height: 1.4;"
+  >
+    Sample question body text.
+  </p>
+</div>
+`;
+
+exports[`card snapshots > renders quote card 1`] = `
+<div
+  style="background: rgb(217, 199, 162); transform: rotate(0.7000000000000002deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+>
+  <div
+    style="font-size: 24px; color: rgb(179, 58, 53); line-height: 1; margin-bottom: 2px;"
+  >
+    "
+  </div>
+  <p
+    style="font-style: italic; font-size: 12px; margin: 0px 0px 4px; line-height: 1.5;"
+  >
+    Sample quote body text.
+  </p>
+  <div
+    style="font-weight: 700; font-size: 11px; font-family: serif;"
+  >
+    — 
+    Sample quote title
+  </div>
+</div>
+`;
+
+exports[`card snapshots > renders story card 1`] = `
+<div
+  style="background: rgb(232, 224, 208); transform: rotate(-1.6deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+>
+  <div
+    style="font-size: 9px; font-family: monospace; color: rgb(166, 160, 146); text-transform: uppercase; letter-spacing: 1px;"
+  >
+    BREAKING
+  </div>
+  <div
+    style="font-family: serif; font-weight: 700; font-size: 15px; line-height: 1.3; margin-bottom: 4px;"
+  >
+    Sample story title
+  </div>
+  <p
+    style="font-size: 12px; color: rgb(68, 68, 68); margin: 0px; line-height: 1.4;"
+  >
+    Sample story body text.
+  </p>
+  <div
+    style="font-family: monospace; font-size: 10px; color: rgb(166, 160, 146); margin-top: 6px;"
+  >
+    2023-05-14
+  </div>
+</div>
+`;
+
+exports[`card snapshots > turning point event card > renders with amber glow and stamp when a turning point 1`] = `
+<div
+  style="background: rgb(217, 199, 162); transform: rotate(-1.1deg); box-shadow: 0 0 16px 4px #D9A441, 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+>
+  <div
+    style="background: rgb(179, 58, 53); color: rgb(255, 255, 255); font-size: 9px; font-family: monospace; text-transform: uppercase; letter-spacing: 1.5px; padding: 2px 6px; margin-bottom: 6px; display: inline-block;"
+  >
+    TURNING POINT
+  </div>
+  <div
+    style="font-family: monospace; font-size: 11px; color: rgb(179, 58, 53); margin-bottom: 4px;"
+  >
+    2023-05-14
+  </div>
+  <div
+    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+  >
+    Sample event title
+  </div>
+  <p
+    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+  >
+    Sample event body text.
+  </p>
+</div>
+`;
+
+exports[`card snapshots > turning point event card > renders without amber glow when not a turning point 1`] = `
+<div
+  style="background: rgb(217, 199, 162); transform: rotate(-1.1deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+>
+  <div
+    style="font-family: monospace; font-size: 11px; color: rgb(179, 58, 53); margin-bottom: 4px;"
+  >
+    2023-05-14
+  </div>
+  <div
+    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+  >
+    Sample event title
+  </div>
+  <p
+    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+  >
+    Sample event body text.
+  </p>
+</div>
+`;
