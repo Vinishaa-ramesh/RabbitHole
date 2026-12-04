@@ -1,0 +1,10 @@
+- generic [ref=f7e5]:
+  - generic [ref=f7e6]:
+    - generic [ref=f7e7]: 🐇 Rabbit Hole
+    - generic [ref=f7e8]: Trace the trail of events that led to the incident.
+  - textbox "Story or article URL" [ref=f7e9]:
+    - /placeholder: Paste a news article URL or the article text here…
+    - text: Advertisement Subscribe to our newsletter Share on Twitter We use cookies to improve your experience. Accept all cookies. Sign up for free
+  - alert [ref=f7e12]: Please enter at least 50 characters
+  - button "START INVESTIGATION" [active] [ref=f7e10] [cursor=pointer]
+  - generic [ref=f7e11]: ⌘ + Enter to submit

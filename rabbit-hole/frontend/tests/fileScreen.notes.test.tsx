@@ -11,6 +11,7 @@ import { render, screen, fireEvent, cleanup, within } from "@testing-library/rea
 import { FileScreen } from "../src/screens/FileScreen";
 import { useSessionStore } from "../src/store/sessionStore";
 import type { Card } from "../src/types";
+import { goToPageKind } from "./fileScreenPages";
 const st = () => useSessionStore.getState();
 const card: Card = {
   id: "c1", type: "person", title: "Ada Lovelace", body: null, date: null,
@@ -24,6 +25,7 @@ afterEach(cleanup);
 describe("FileScreen notes", () => {
   it("shows an empty state when there are no notes", () => {
     render(<FileScreen />);
+    goToPageKind("notes");
     expect(screen.getByTestId("file-notes-empty").textContent).toMatch(/no notes/i);
     expect(screen.queryAllByTestId("file-note")).toHaveLength(0);
   });
@@ -31,6 +33,7 @@ describe("FileScreen notes", () => {
     st().addFreeNote("first thought", { x: 0, y: 0 });
     st().addFreeNote("second thought", { x: 5, y: 5 });
     render(<FileScreen />);
+    goToPageKind("notes");
     const items = screen.getAllByTestId("file-note");
     expect(items).toHaveLength(2);
     expect(screen.queryByTestId("file-notes-empty")).toBeNull();
@@ -45,6 +48,7 @@ describe("FileScreen notes", () => {
     st().addAttachedNote("about Ada", "c1");
     st().addFreeNote("loose", { x: 1, y: 1 });
     render(<FileScreen />);
+    goToPageKind("notes");
     const items = screen.getAllByTestId("file-note");
     const attached = items.find((i) => i.textContent?.includes("about Ada"))!;
     const free = items.find((i) => i.textContent?.includes("loose"))!;
@@ -73,6 +77,7 @@ describe("FileScreen notes", () => {
     expect(items[0]).toContain("alpha orphan");
     expect(items[1]).toContain("beta orphan");
     // Converted notes now appear in the list as free notes.
+    goToPageKind("notes");
     const listed = screen.getAllByTestId("file-note");
     expect(listed).toHaveLength(2);
     for (const l of listed) expect(within(l).queryByTestId("file-note-card")).toBeNull();

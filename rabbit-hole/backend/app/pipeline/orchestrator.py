@@ -6,7 +6,6 @@ import asyncio
 import json
 import logging
 import os
-import re
 import uuid
 from collections.abc import AsyncGenerator
 from dataclasses import dataclass, field
@@ -23,19 +22,27 @@ from app.models.schema import (
     RunnerUp,
 )
 from app.pipeline.article_fetcher import ArticleFetcher, ArticleFetchError
+from app.pipeline.card_selection import MAX_CARDS, CardCandidate, select_cards
 from app.pipeline.entity_extractor import Entity, EntityExtractor
 from app.pipeline.llm_json import chat_json
 from app.pipeline.image_resolver import ImageResolutionStats, ImageResolver, normalise_title
 from app.pipeline.relationship_builder import RelationshipBuilder
+from app.pipeline.request_dedupe import RequestDeduper, fingerprint
 from app.pipeline.search_agent import SearchAgent
 from app.pipeline.source_retriever import SourceRetriever
+from app.pipeline.text_clean import filter_story_text, is_url_input
 from app.pipeline.trail_builder import TrailBuilder
 from app.services.image_store import get_image_store
 from app.pipeline.turning_point import TurningPointIdentifier
 
 logger = logging.getLogger(__name__)
 
-_EXTRACT_CONCURRENCY = 4
+SEARCH_BATCH_SIZE = 4  # entities searched per round
+MAX_FETCH_URLS = 20  # hard cap on pages fetched per run
+LLM_CONCURRENCY = 4  # shared by every LLM stage in one pipeline run
+_TITLE_MAX = 200
+_EXCERPT_MAX = 500
+_CONTEXT_MAX = 500
 _DISPUTE_PROMPT = """\
 You compare what different sources say about the same named entity. \
 Decide whether two or more of the excerpts make materially contradictory \
@@ -52,12 +59,16 @@ exactly from that source's excerpt. Use only the excerpts provided.\
 class _Merged:
     entity: Entity
     source_ids: list[str] = field(default_factory=list)
+    story_index: int | None = None
+    discovery_index: int = 0
 
-_URL_PATTERN = re.compile(r"^https?://", re.IGNORECASE)
+
+MIN_STORY_CHARS = 50
+MIN_STORY_MESSAGE = "Input is too short. Please provide at least 50 characters."
 
 
 def _is_url(text: str) -> bool:
-    return bool(_URL_PATTERN.match(text.strip()))
+    return is_url_input(text)
 
 
 def _encode_sse(type_: str, data) -> str:
@@ -101,7 +112,12 @@ class ResearchPipeline:
         )
 
     async def _check_dispute(
-        self, card: Card, sources_by_id: dict[str, Source]
+        self,
+        card: Card,
+        sources_by_id: dict[str, Source],
+        *,
+        semaphore: asyncio.Semaphore | None = None,
+        deduper: RequestDeduper | None = None,
     ) -> None:
         """Mark ``card`` disputed when its sources materially conflict.
 
@@ -115,22 +131,31 @@ class ResearchPipeline:
         try:
             if self._dispute_client is None:
                 self._dispute_client = AsyncGroq(api_key=os.environ["LLM_API_KEY"])
-            listing = "\n\n".join(f"[{s.id}] {s.excerpt}" for s in cited)
-            data = await chat_json(
-                self._dispute_client,
-                stage="DisputeCheck",
-                messages=[
-                    {"role": "system", "content": _DISPUTE_PROMPT},
-                    {
-                        "role": "user",
-                        "content": f"Entity: {card.title}\n\nExcerpts:\n{listing}",
-                    },
-                ],
-                expected=dict,
-                max_tokens=1024,
-                temperature=0.1,
-                lenient_keys=["conflict", "accounts"],
+            listing = "\n\n".join(
+                f"[{s.id}] {s.excerpt[:_EXCERPT_MAX]}" for s in cited
             )
+            user_content = f"Entity: {card.title[:_TITLE_MAX]}\n\nExcerpts:\n{listing}"
+            client = self._dispute_client
+
+            async def call():
+                async with semaphore or asyncio.Semaphore(LLM_CONCURRENCY):
+                    return await chat_json(
+                        client,
+                        stage="DisputeCheck",
+                        messages=[
+                            {"role": "system", "content": _DISPUTE_PROMPT},
+                            {"role": "user", "content": user_content},
+                        ],
+                        expected=dict,
+                        max_tokens=1024,
+                        temperature=0.1,
+                        lenient_keys=["conflict", "accounts"],
+                    )
+
+            if deduper is not None:
+                data = await deduper.run(fingerprint("DisputeCheck", user_content), call)
+            else:
+                data = await call()
         except Exception as exc:  # noqa: BLE001
             self._log_stage_failure("DisputeCheck", exc)
             return
@@ -159,22 +184,38 @@ class ResearchPipeline:
             card.competing_accounts = accounts
 
     async def _extract_from_sources(
-        self, sources: list[Source]
+        self,
+        sources: list[Source],
+        *,
+        semaphore: asyncio.Semaphore | None = None,
+        deduper: RequestDeduper | None = None,
     ) -> dict[str, list[Entity]]:
         """Run entity extraction on each source excerpt (bounded concurrency).
+
+        Sources with identical excerpts share one extraction call.
 
         A failure for one source is logged and that source is skipped. Entities
         whose name does not appear in the source's retained text are discarded.
         """
-        semaphore = asyncio.Semaphore(_EXTRACT_CONCURRENCY)
+        semaphore = semaphore or asyncio.Semaphore(LLM_CONCURRENCY)
+        deduper = deduper or RequestDeduper()
 
-        async def one(src: Source) -> tuple[str, list[Entity]]:
+        async def extract(excerpt: str) -> list[Entity] | None:
             async with semaphore:
                 try:
-                    found = await asyncio.to_thread(self._extractor.extract, src.excerpt)
+                    return await asyncio.to_thread(self._extractor.extract, excerpt)
                 except Exception as exc:  # noqa: BLE001
                     self._log_stage_failure("EntityExtractor(source)", exc)
-                    return src.id, []
+                    return None
+
+        async def one(src: Source) -> tuple[str, list[Entity]]:
+            excerpt = src.excerpt[:_EXCERPT_MAX]
+            found = await deduper.run(
+                fingerprint("EntityExtractor(source)", excerpt),
+                lambda: extract(excerpt),
+            )
+            if found is None:
+                return src.id, []
             haystack = normalise_title(src.excerpt)
             supported: list[Entity] = []
             for ent in found or []:
@@ -201,18 +242,29 @@ class ResearchPipeline:
         order: list[str] = []
         story_haystack = normalise_title(story_text)
 
-        def add(entity: Entity, source_id: str | None) -> None:
+        def add(
+            entity: Entity, source_id: str | None, story_index: int | None = None
+        ) -> None:
             key = normalise_title(entity.name)
             if not key:
                 return
             if key not in merged:
-                merged[key] = _Merged(entity=entity, source_ids=[])
+                merged[key] = _Merged(
+                    entity=entity,
+                    source_ids=[],
+                    story_index=story_index,
+                    discovery_index=len(order),
+                )
                 order.append(key)
             if source_id and source_id not in merged[key].source_ids:
                 merged[key].source_ids.append(source_id)
 
-        for ent in story_entities:
-            add(ent, story_source.id if normalise_title(ent.name) in story_haystack else None)
+        for index, ent in enumerate(story_entities):
+            add(
+                ent,
+                story_source.id if normalise_title(ent.name) in story_haystack else None,
+                index,
+            )
         for src in sources:
             for ent in per_source.get(src.id, []):
                 add(ent, src.id)
@@ -242,6 +294,8 @@ class ResearchPipeline:
 
             data: {"type": "pipeline.step", "data": {"step": "EntityExtractor"}}\\n\\n
         """
+        llm_semaphore = asyncio.Semaphore(LLM_CONCURRENCY)
+        request_deduper = RequestDeduper(max_entries=512)
         try:
             # ── Step 1: Article fetch (URL only) ──────────────────────────
             if _is_url(story_input):
@@ -262,7 +316,10 @@ class ResearchPipeline:
                     return
             else:
                 # Non-URL input bypasses ArticleFetcher entirely (Requirement 1.4).
-                story_text = story_input
+                story_text = filter_story_text(story_input)
+                if len(story_text.strip()) < MIN_STORY_CHARS:
+                    yield _encode_sse("pipeline.error", {"message": MIN_STORY_MESSAGE})
+                    return
 
             # ── Step 2: Entity extraction ─────────────────────────────────
             yield _encode_sse("pipeline.step", {"step": "EntityExtractor"})
@@ -283,23 +340,63 @@ class ResearchPipeline:
             )
             yield _encode_sse("card.added", story_card)
 
-            # ── Step 3: Search ────────────────────────────────────────────
+            # ── Steps 3-4a: Search, retrieve and extract, only as needed ──
+            # Work proceeds in small batches and stops as soon as enough
+            # distinct entities exist to fill the card cap, so search, fetch
+            # and LLM usage stay bounded (provider rate limits).
             yield _encode_sse("pipeline.step", {"step": "SearchAgent"})
-            try:
-                search_results = self._search_agent.search(entities)
-            except Exception as exc:  # noqa: BLE001
-                self._log_stage_failure("SearchAgent", exc)
-                search_results = []
-
-            # ── Step 4: Source retrieval ──────────────────────────────────
             yield _encode_sse("pipeline.step", {"step": "SourceRetriever"})
-            try:
-                sources = await self._source_retriever.retrieve(search_results)
-            except Exception as exc:  # noqa: BLE001
-                self._log_stage_failure("SourceRetriever", exc)
-                sources = []
+
+            search_results: list = []
+            sources: list[Source] = []
+            usable_sources: list[Source] = []
+            per_source: dict[str, list[Entity]] = {}
+            seen_urls: set[str] = set()
+            fetch_budget = MAX_FETCH_URLS
+            needed = MAX_CARDS - 1  # non-story cards required
+
+            def _merged_now() -> list[_Merged]:
+                return self._merge_entities(
+                    entities, story_text, story_source, usable_sources, per_source
+                )
+
+            batch_start = 0
+            while batch_start < len(entities) and fetch_budget > 0:
+                batch = entities[batch_start : batch_start + SEARCH_BATCH_SIZE]
+                batch_start += SEARCH_BATCH_SIZE
+                try:
+                    found = await asyncio.to_thread(self._search_agent.search, batch)
+                except Exception as exc:  # noqa: BLE001
+                    self._log_stage_failure("SearchAgent", exc)
+                    found = []
+                fresh = []
+                for r in found:
+                    if r.url in seen_urls:
+                        continue
+                    seen_urls.add(r.url)
+                    fresh.append(r)
+                fresh = fresh[:fetch_budget]
+                fetch_budget -= len(fresh)
+                search_results.extend(fresh)
+                if not fresh:
+                    continue
+                try:
+                    got = await self._source_retriever.retrieve(fresh)
+                except Exception as exc:  # noqa: BLE001
+                    self._log_stage_failure("SourceRetriever", exc)
+                    got = []
+                sources.extend(got)
+                new_usable = [s for s in got if s.excerpt and s.excerpt.strip()]
+                usable_sources.extend(new_usable)
+                per_source.update(
+                    await self._extract_from_sources(
+                        new_usable, semaphore=llm_semaphore, deduper=request_deduper
+                    )
+                )
+                if len(_merged_now()) >= needed:
+                    break
+
             all_sources: list[Source] = [story_source, *sources]
-            usable_sources = [s for s in sources if s.excerpt and s.excerpt.strip()]
 
             if not usable_sources:
                 yield _encode_sse(
@@ -312,28 +409,16 @@ class ResearchPipeline:
                     },
                 )
 
-            # ── Step 4a: Extract entities from each Discovered_Source ─────
-            per_source = await self._extract_from_sources(usable_sources)
-
             # Merge by normalised title. Story entities come first so that the
             # story is the first cited source whenever it names the entity.
-            merged = self._merge_entities(
-                entities, story_text, story_source, usable_sources, per_source
-            )
-            entities = [m.entity for m in merged]
+            merged = _merged_now()
 
-            # Build entity → Card mappings.
-            entity_name_to_card: dict[str, Card] = {}
+            # Build every candidate first; selection decides what is emitted.
             sources_by_id = {s.id: s for s in all_sources}
-            all_cards: list[Card] = [story_card]
-            cards_per_source: dict[str, int] = {}
-
+            candidates: list[CardCandidate] = []
             for m in merged:
                 entity = m.entity
                 source_ids = m.source_ids
-                for sid in source_ids:
-                    cards_per_source[sid] = cards_per_source.get(sid, 0) + 1
-
                 card_type = {
                     "person": "person",
                     "organization": "organization",
@@ -345,15 +430,59 @@ class ResearchPipeline:
                     id=str(uuid.uuid4()),
                     type=card_type,  # type: ignore[arg-type]
                     title=entity.name,
-                    body=entity.context,
+                    body=entity.context[:_CONTEXT_MAX],
                     source_id=source_ids[0],
                     additional_source_ids=list(source_ids[1:]),
                 )
-                # Disputed-claim check (multi-source cards only), before emit.
-                await self._check_dispute(card, sources_by_id)
-                entity_name_to_card[entity.name] = card
-                all_cards.append(card)
-                yield _encode_sse("card.added", card)
+                candidates.append(
+                    CardCandidate(
+                        entity=entity,
+                        card=card,
+                        source_ids=tuple(source_ids),
+                        story_index=m.story_index,
+                        discovery_index=m.discovery_index,
+                    )
+                )
+
+            selection = select_cards(story_card, candidates, sources_by_id)
+            kept = selection.selected_candidates
+            entities = [c.entity for c in kept]
+            all_cards: list[Card] = list(selection.cards)
+            entity_name_to_card: dict[str, Card] = {}
+            cards_per_source: dict[str, int] = {}
+            for cand in kept:
+                entity_name_to_card[cand.entity.name] = cand.card
+                for sid in {cand.card.source_id, *cand.card.additional_source_ids}:
+                    cards_per_source[sid] = cards_per_source.get(sid, 0) + 1
+
+            logger.info(
+                "pipeline_selection_summary session_id=%s stage=CardSelection "
+                "candidates=%d retained=%d omitted=%d title_duplicates=%d "
+                "body_duplicates=%d type_counts=%s",
+                self.session_id,
+                len(candidates),
+                len(kept),
+                selection.omitted_count,
+                selection.title_duplicate_count,
+                selection.body_duplicate_count,
+                json.dumps(selection.type_counts),
+            )
+
+            # Emit only retained Cards (Story Card first). The disputed-claim
+            # check runs on retained multi-source Cards only, before emit.
+            await asyncio.gather(
+                *(
+                    self._check_dispute(
+                        cand.card,
+                        sources_by_id,
+                        semaphore=llm_semaphore,
+                        deduper=request_deduper,
+                    )
+                    for cand in kept
+                )
+            )
+            for cand in kept:
+                yield _encode_sse("card.added", cand.card)
 
             logger.info(
                 "pipeline_sourcing_summary session_id=%s stage=SourceRetriever "
@@ -419,6 +548,8 @@ class ResearchPipeline:
                 raw_links = await self._relationship_builder.build_links(
                     entities, sources or [story_source],
                     session_id=self.session_id,
+                    semaphore=llm_semaphore,
+                    deduper=request_deduper,
                 )
             except Exception as exc:  # noqa: BLE001
                 self._log_stage_failure("RelationshipBuilder", exc)
@@ -458,6 +589,13 @@ class ResearchPipeline:
                     c.id for c in all_cards
                 ]
 
+            # Referential integrity: the Trail may only name retained Cards.
+            retained_ids = {c.id for c in all_cards}
+            source_ids_all = {s.id for s in all_sources}
+            trail = list(dict.fromkeys(t for t in trail if t in retained_ids))
+            if not trail:
+                trail = [story_card.id]
+
             # ── Step 7: Turning point identification ──────────────────────
             yield _encode_sse("pipeline.step", {"step": "TurningPointIdentifier"})
             try:
@@ -473,6 +611,23 @@ class ResearchPipeline:
                     source_id=story_source.id,
                 )
                 runner_ups = []
+
+            if (
+                turning_point.card_id not in retained_ids
+                or turning_point.source_id not in source_ids_all
+            ):
+                self._log_unsupported_citation("TurningPointIdentifier")
+                turning_point = TurningPoint(
+                    card_id=trail[0],
+                    explanation="Analysis could not be completed.",
+                    source_id=story_source.id,
+                )
+            runner_ups = [
+                r
+                for r in runner_ups
+                if r.card_id in retained_ids
+                and r.source_id in source_ids_all
+            ]
 
             # Mark the turning point card.
             for card in all_cards:

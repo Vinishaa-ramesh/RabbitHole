@@ -73,8 +73,15 @@ function card(Inner: unknown) {
   function CardNode(props: NodeProps) {
     const actions = useContext(BoardActionsContext);
     const id = props.id;
+    const solo = useSessionStore((st) => st.soloHighlightCardId === id);
     return (
-      <div style={{ position: "relative" }}>
+      <div
+        data-solo-highlight={solo ? "true" : undefined}
+        style={{
+          position: "relative",
+          ...(solo ? { outline: "3px solid #ffd54a", outlineOffset: 3, borderRadius: 4, boxShadow: "0 0 14px 2px rgba(255,213,74,0.7)" } : {}),
+        }}
+      >
         <WithHandles {...props} />
         <div className="nodrag" style={{ position: "absolute", left: 0, right: 0, top: "100%", display: "flex", gap: 4, marginTop: 2 }}>
           <button
@@ -132,6 +139,16 @@ function cardTypeToNodeType(c: Card): keyof typeof nodeTypes {
   return map[c.type] ?? "documentCard";
 }
 
+/** Delay before a single click opens the drawer, so a double-click can cancel it. */
+export const DRAWER_OPEN_DELAY_MS = 220;
+
+function isTypingTarget(t: EventTarget | null): boolean {
+  const el = t as HTMLElement | null;
+  if (!el || !el.tagName) return false;
+  const tag = el.tagName.toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable === true || el.closest?.("[contenteditable]") != null;
+}
+
 type Draft = { cardId: string | null; position: { x: number; y: number } };
 
 export interface BoardProps {
@@ -140,9 +157,11 @@ export interface BoardProps {
    * visible area (used by the toolbar "Add note" button). 0 means no request.
    */
   addNoteRequest?: number;
+  /** Centre the board on a card; a new nonce re-centres even for the same card. */
+  focusRequest?: { cardId: string; nonce: number } | null;
 }
 
-export function Board({ addNoteRequest = 0 }: BoardProps = {}) {
+export function Board({ addNoteRequest = 0, focusRequest = null }: BoardProps = {}) {
   const cards = useSessionStore((s) => s.cards);
   const links = useSessionStore((s) => s.links);
   const notes = useSessionStore((s) => s.notes);
@@ -152,6 +171,7 @@ export function Board({ addNoteRequest = 0 }: BoardProps = {}) {
   const addAttachedNote = useSessionStore((s) => s.addAttachedNote);
   const drawUserLink = useSessionStore((s) => s.drawUserLink);
   const toggleSpotlight = useSessionStore((s) => s.toggleSpotlight);
+  const toggleSoloHighlight = useSessionStore((s) => s.toggleSoloHighlight);
   const dimmedIds = useSessionStore(selectDimmedCardIds);
   const reducedMotion = useReducedMotion();
 
@@ -164,6 +184,37 @@ export function Board({ addNoteRequest = 0 }: BoardProps = {}) {
   const draggingRef = useRef<string | null>(null);
   const viewportRef = useRef<Viewport | undefined>(undefined);
   const flowRef = useRef<ReactFlowInstance | null>(null);
+
+  const pendingDrawerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelPendingDrawer = useCallback(() => {
+    if (pendingDrawerRef.current !== null) {
+      clearTimeout(pendingDrawerRef.current);
+      pendingDrawerRef.current = null;
+    }
+  }, []);
+  useEffect(() => cancelPendingDrawer, [cancelPendingDrawer]);
+
+  // Track the plain "s" key for S+click SoloHighlight.
+  const sHeldRef = useRef(false);
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isTypingTarget(e.target)) return;
+      sHeldRef.current = true;
+    };
+    const up = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "s") sHeldRef.current = false;
+    };
+    const blur = () => { sHeldRef.current = false; };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", blur);
+    };
+  }, []);
 
   // Escape cancels an in-progress drag without touching the store.
   useEffect(() => {
@@ -193,6 +244,25 @@ export function Board({ addNoteRequest = 0 }: BoardProps = {}) {
 
   // Cards without a stored position get a collision-free slot.
   const layout = useMemo(() => autoLayout(Array.from(cards.values())), [cards]);
+
+  // Search selection: centre the viewport on the requested card.
+  const handledFocusRef = useRef<number>(0);
+  useEffect(() => {
+    if (!focusRequest || focusRequest.nonce === handledFocusRef.current) return;
+    handledFocusRef.current = focusRequest.nonce;
+    const flow = flowRef.current;
+    if (!flow || typeof flow.setCenter !== "function") return;
+    const c = useSessionStore.getState().cards.get(focusRequest.cardId);
+    if (!c) return;
+    const node = flow.getNode?.(focusRequest.cardId);
+    const pos = node?.position ?? layout.get(c.id) ?? { x: 0, y: 0 };
+    const w = node?.measured?.width ?? 220;
+    const hgt = node?.measured?.height ?? 120;
+    flow.setCenter(pos.x + w / 2, pos.y + hgt / 2, {
+      zoom: flow.getZoom?.() ?? 1,
+      duration: reducedMotion ? 0 : 250,
+    });
+  }, [focusRequest, layout, reducedMotion]);
 
   const nodes: Node[] = [];
   cards.forEach((c) => {
@@ -268,8 +338,9 @@ export function Board({ addNoteRequest = 0 }: BoardProps = {}) {
   );
 
   const onNodeDragStart = useCallback((_: unknown, node: Node) => {
+    cancelPendingDrawer();
     draggingRef.current = node.id;
-  }, []);
+  }, [cancelPendingDrawer]);
 
   const commitPosition = useCallback(
     (id: string, position: { x: number; y: number }) => {
@@ -304,18 +375,32 @@ export function Board({ addNoteRequest = 0 }: BoardProps = {}) {
   };
 
   const onNodeClick = useCallback(
-    (_: React.MouseEvent, node: Node) => {
+    (e: React.MouseEvent, node: Node) => {
       const c = cards.get(node.id);
-      if (c) setDrawerCard(c);
+      if (!c) return;
+      if (sHeldRef.current) {
+        cancelPendingDrawer();
+        toggleSoloHighlight(c.id);
+        return;
+      }
+      cancelPendingDrawer();
+      // Second (or later) click of a double-click: never open the drawer.
+      if (e.detail > 1) return;
+      pendingDrawerRef.current = setTimeout(() => {
+        pendingDrawerRef.current = null;
+        const latest = useSessionStore.getState().cards.get(c.id);
+        if (latest) setDrawerCard(latest);
+      }, DRAWER_OPEN_DELAY_MS);
     },
-    [cards]
+    [cards, cancelPendingDrawer, toggleSoloHighlight]
   );
 
   const onNodeDoubleClick = useCallback(
     (_: React.MouseEvent, node: Node) => {
+      cancelPendingDrawer();
       if (cards.has(node.id)) toggleSpotlight(node.id);
     },
-    [cards, toggleSpotlight]
+    [cards, toggleSpotlight, cancelPendingDrawer]
   );
 
   const onEdgeClick = useCallback(

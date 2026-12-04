@@ -66,3 +66,47 @@ def test_short_text_unchanged(text: str):
     """Text shorter than 500 chars is returned as-is."""
     result = _truncate(text)
     assert result == text
+
+
+# ---------------------------------------------------------------------------
+# Refinement 1.4 - fetch dedupe and bounded concurrency (exploration tests)
+# **Validates: Requirements 2.4**
+# ---------------------------------------------------------------------------
+
+
+def _retrieve_with_fakes(urls: list[str], delay: float = 0.0):
+    state = {"active": 0, "max_active": 0, "fetched": []}
+
+    async def fake_get(url: str, *args, **kwargs):
+        state["active"] += 1
+        state["max_active"] = max(state["max_active"], state["active"])
+        state["fetched"].append(url)
+        await asyncio.sleep(delay)
+        state["active"] -= 1
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.text = "<html>x</html>"
+        return resp
+
+    results = [SearchResult(url=u, title="t", snippet="s") for u in urls]
+    with (
+        patch("app.pipeline.source_retriever.httpx.AsyncClient.get", new=AsyncMock(side_effect=fake_get)),
+        patch("app.pipeline.source_retriever.trafilatura.extract", return_value="Some article text."),
+        patch("app.pipeline.source_retriever.trafilatura.extract_metadata", return_value=None),
+    ):
+        sources = asyncio.run(SourceRetriever().retrieve(results))
+    return sources, state
+
+
+def test_duplicate_urls_are_fetched_once_and_order_preserved():
+    urls = ["https://a.example/1", "https://a.example/2", "https://a.example/1", "https://a.example/3"]
+    sources, state = _retrieve_with_fakes(urls)
+    assert sorted(state["fetched"]) == ["https://a.example/1", "https://a.example/2", "https://a.example/3"]
+    assert [s.url for s in sources] == ["https://a.example/1", "https://a.example/2", "https://a.example/3"]
+
+
+def test_fetch_concurrency_never_exceeds_eight():
+    urls = [f"https://a.example/{i}" for i in range(20)]
+    sources, state = _retrieve_with_fakes(urls, delay=0.02)
+    assert len(sources) == 20
+    assert 2 <= state["max_active"] <= 8, state["max_active"]

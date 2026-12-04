@@ -1,7 +1,9 @@
+import { useEffect, useRef } from "react";
 import { useSessionStore } from "../store/sessionStore";
 import { useSSE } from "../hooks/useSSE";
 import { Board } from "../components/board/Board";
-import { FlashlightLayer } from "../components/building/FlashlightLayer";
+import { SearchVideoLayer } from "../components/building/SearchVideoLayer";
+import { playPop } from "../lib/popSound";
 import { COLORS } from "../components/board/cards/cardStyles";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
@@ -57,6 +59,21 @@ export function BuildingScreen() {
   // Lights_On_Transition, then swaps to the board screen.
   const lit = screen === "board" && !error;
 
+  // Pop once per strict increase of the found-card count (watermark never lowers).
+  const maxFoundRef = useRef(cards.size);
+  const active = !error && !lit;
+  useEffect(() => {
+    if (cards.size > maxFoundRef.current) {
+      maxFoundRef.current = cards.size;
+      if (active) {
+        try {
+          playPop();
+        } catch {
+          /* audio failure must never affect the pipeline */
+        }
+      }
+    }
+  }, [cards.size, active]);
   const stepLabel =
     pipelineStep
       ? getStepLabel(pipelineStep)
@@ -73,8 +90,8 @@ export function BuildingScreen() {
         display: "flex", flexDirection: "column", color: "#e8dcc8", position: "relative",
       }}
     >
-      {/* Flashlight only while the pipeline runs; unmounting clears its timers. */}
-      {!error && !lit && <FlashlightLayer />}
+      {/* Search video only while the pipeline runs. */}
+      {!error && !lit && <SearchVideoLayer />}
 
       {/* Status_Layer, above the dark layer */}
       <div

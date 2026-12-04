@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useSessionStore } from "../store/sessionStore";
+import { useMemo, useState } from "react";
+import { useSessionStore, selectSearchResults } from "../store/sessionStore";
 import { Board } from "../components/board/Board";
 import { TurningPointPanel } from "../components/TurningPointPanel";
 import { TimelineStrip } from "../components/TimelineStrip";
@@ -13,8 +13,17 @@ export function BoardScreen() {
   const setScreen = useSessionStore((s) => s.setScreen);
   const { canUndo, undo, canRedo, redo } = useUndoHistory();
   const [addNoteRequest, setAddNoteRequest] = useState(0);
-  const [_query, setQuery] = useState("");
-  const [_typeFilter, setTypeFilter] = useState<CardType | null>(null);
+  const cards = useSessionStore((s) => s.cards);
+  const setSpotlight = useSessionStore((s) => s.setSpotlight);
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<CardType | null>(null);
+  const [focusRequest, setFocusRequest] = useState<{ cardId: string; nonce: number } | null>(null);
+  const results = useMemo(() => selectSearchResults({ cards }, query, typeFilter), [cards, query, typeFilter]);
+
+  const onSelectResult = (cardId: string) => {
+    setSpotlight(cardId);
+    setFocusRequest((prev) => ({ cardId, nonce: (prev?.nonce ?? 0) + 1 }));
+  };
 
   return (
     <div style={{
@@ -30,7 +39,14 @@ export function BoardScreen() {
         <div style={{ fontFamily: "serif", fontWeight: 700, fontSize: 16, color: "#e8dcc8", marginRight: 8 }}>
           🐇
         </div>
-        <SearchFilter onQueryChange={setQuery} onTypeChange={setTypeFilter} />
+        <SearchFilter
+          query={query}
+          type={typeFilter}
+          results={results}
+          onQueryChange={setQuery}
+          onTypeChange={setTypeFilter}
+          onSelectResult={onSelectResult}
+        />
         <div style={{ flex: 1 }} />
         <button
           onClick={undo}
@@ -82,7 +98,7 @@ export function BoardScreen() {
 
       {/* Board */}
       <div style={{ flex: 1, position: "relative", overflow: "hidden", minHeight: 0 }}>
-        <Board addNoteRequest={addNoteRequest} />
+        <Board addNoteRequest={addNoteRequest} focusRequest={focusRequest} />
       </div>
 
       <TurningPointPanel />

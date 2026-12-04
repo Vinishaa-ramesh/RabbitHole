@@ -103,12 +103,9 @@ def test_search_handles_api_error_gracefully():
     """A Tavily API exception for one entity is logged but does not propagate."""
     entities = [_entity("Alice"), _entity("Bob")]
 
-    call_count = 0
-
     def side_effect(query, max_results):
-        nonlocal call_count
-        call_count += 1
-        if call_count == 1:
+        # Fail on query content, not call order (searches now run concurrently).
+        if "Alice" in query:
             raise RuntimeError("quota exceeded")
         return _make_tavily_response([
             {"url": "https://apnews.com/bob-story", "title": "Bob story", "content": "Snippet"},
@@ -149,3 +146,66 @@ def test_search_constructs_query_from_name_and_context():
     query_sent = call_args[0][0]  # first positional arg
     assert "Climate Summit" in query_sent
     assert "annual international meeting" in query_sent
+
+
+# ---------------------------------------------------------------------------
+# Refinement 1.4 - bounded concurrency and request dedupe (exploration tests)
+# **Validates: Requirements 2.4**
+# ---------------------------------------------------------------------------
+
+import threading  # noqa: E402
+import time  # noqa: E402
+
+
+class _InstrumentedTavily:
+    """Fake Tavily search that records max in-flight calls and the queries seen."""
+
+    def __init__(self, delay: float = 0.05) -> None:
+        self.delay = delay
+        self.active = 0
+        self.max_active = 0
+        self.queries: list[str] = []
+        self._lock = threading.Lock()
+
+    def search(self, query, max_results=5):
+        with self._lock:
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+            self.queries.append(query)
+        time.sleep(self.delay)
+        with self._lock:
+            self.active -= 1
+        return {"results": [{"url": f"https://apnews.com/{abs(hash(query))}", "title": "t", "content": "c"}]}
+
+
+def test_searches_run_concurrently_within_bound_of_four():
+    entities = [_entity(f"Entity{i}", f"context {i}") for i in range(8)]
+    fake = _InstrumentedTavily()
+    with patch("app.pipeline.search_agent.TavilyClient") as MockTavily:
+        MockTavily.return_value.search.side_effect = fake.search
+        SearchAgent(api_key="test-key").search(entities)
+    assert len(fake.queries) == 8
+    assert 2 <= fake.max_active <= 4, f"max in-flight searches: {fake.max_active}"
+
+
+def test_identical_queries_issue_one_underlying_call():
+    entities = [_entity("Alice", "same ctx"), _entity("Alice", "same ctx"), _entity("Bob", "other")]
+    fake = _InstrumentedTavily(delay=0.0)
+    with patch("app.pipeline.search_agent.TavilyClient") as MockTavily:
+        MockTavily.return_value.search.side_effect = fake.search
+        SearchAgent(api_key="test-key").search(entities)
+    assert len(fake.queries) == 2, fake.queries
+
+
+def test_search_results_keep_deterministic_query_order_when_concurrent():
+    entities = [_entity(f"E{i}", "ctx") for i in range(6)]
+
+    def side_effect(query, max_results=5):
+        idx = int(query.split()[0][1:])
+        time.sleep(0.03 * (6 - idx))  # earlier queries finish last
+        return {"results": [{"url": f"https://apnews.com/{idx}", "title": "t", "content": "c"}]}
+
+    with patch("app.pipeline.search_agent.TavilyClient") as MockTavily:
+        MockTavily.return_value.search.side_effect = side_effect
+        results = SearchAgent(api_key="test-key").search(entities)
+    assert [r.url for r in results] == [f"https://apnews.com/{i}" for i in range(6)]

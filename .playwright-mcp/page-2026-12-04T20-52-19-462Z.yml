@@ -1,0 +1,39 @@
+- generic [ref=f9e396]:
+  - generic [ref=f9e397]:
+    - generic [ref=f9e398]:
+      - generic [ref=f9e399]: Rabbit Hole
+      - generic [ref=f9e400]: Investigation File
+    - generic [ref=f9e401]:
+      - generic [ref=f9e402]:
+        - button "Export PDF" [ref=f9e403] [cursor=pointer]
+        - button "Export JSON" [ref=f9e404] [cursor=pointer]
+        - button "Import JSON" [ref=f9e405] [cursor=pointer]
+      - button "← Board" [ref=f9e406] [cursor=pointer]
+  - generic [ref=f9e407]:
+    - generic [ref=f9e409]:
+      - heading "All Sources (40) — 7/7" [level=2] [ref=f9e419]
+      - generic [ref=f9e420]:
+        - generic [ref=f9e421]:
+          - link "https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html" [ref=f9e422] [cursor=pointer]:
+            - /url: https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html
+          - generic [ref=f9e423]: 2024-04-29
+          - blockquote [ref=f9e424]: (This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6) By Zeba Siddiqui SAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week. UnitedHealth CEO Andrew Witty's testimony before t
+        - generic [ref=f9e425]:
+          - link "https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html" [ref=f9e426] [cursor=pointer]:
+            - /url: https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html
+          - generic [ref=f9e427]: 2024-04-29
+          - blockquote [ref=f9e428]: (This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6) By Zeba Siddiqui SAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week. UnitedHealth CEO Andrew Witty's testimony before t
+        - generic [ref=f9e429]:
+          - link "https://www.linkedin.com/posts/terry-williams-a6149a89_one-missing-checkbox-1927-million-americans-activity-7409978746289553408-9g9i" [ref=f9e430] [cursor=pointer]:
+            - /url: https://www.linkedin.com/posts/terry-williams-a6149a89_one-missing-checkbox-1927-million-americans-activity-7409978746289553408-9g9i
+          - generic [ref=f9e431]: 2025-12-25
+          - blockquote [ref=f9e432]: One missing checkbox. 192.7 million Americans. That's the story of 2025. In February 2024, hackers accessed Change Healthcare through a Citrix remote access portal. The portal had no multi-factor authentication. No second verification. No code sent to a phone. Nothing. Just a username and password. Nine days later, someone noticed. By then, the attackers had stolen the medical records of nearly two-thirds of America. Names. Social Security numbers. Diagnoses. Prescriptions. Insurance details. Th
+        - generic [ref=f9e433]:
+          - link "https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html" [ref=f9e434] [cursor=pointer]:
+            - /url: https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html
+          - generic [ref=f9e435]: 2024-02-12
+          - blockquote [ref=f9e436]: According to UnitedHealth CEO Andrew Witty’s congressional testimony, reported by BleepingComputer, criminals used compromised employee credentials on 12 February 2024 to reach a Change Healthcare Citrix portal used for remote desktop access. The portal did not have multi-factor authentication. Phishing-proof, device-bound MFA 2.0 on that workforce door would have blocked password-only sign-in and closed initial access. Lateral movement, exfiltration, and ransomware after a live session already
+    - generic [ref=f9e415]:
+      - button "← Previous" [active] [ref=f9e416] [cursor=pointer]
+      - status [ref=f9e417]: Page 14 of 15
+      - button "Next →" [ref=f9e418] [cursor=pointer]

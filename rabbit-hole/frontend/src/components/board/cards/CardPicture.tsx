@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { PlaceholderImage } from "./PlaceholderImage";
 import { INK } from "./cardStyles";
 import type { Card } from "../../../types";
+import { apiUrl } from "../../../lib/api";
 
 /** The only non-bundled image URL the board may request. */
 export function cardImageUrl(imageId: string): string {
-  return `/images/${encodeURIComponent(imageId)}`;
+  return apiUrl(`/images/${encodeURIComponent(imageId)}`);
 }
 
 /**

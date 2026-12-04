@@ -1,0 +1,294 @@
+- generic [ref=f9e20]:
+  - generic [ref=f9e21]:
+    - generic [ref=f9e22]: 🐇
+    - generic [ref=f9e23]:
+      - combobox "Search cards…" [ref=f9e25]
+      - combobox [ref=f9e26]:
+        - option "All types" [selected]
+        - option "Story"
+        - option "Person"
+        - option "Organization"
+        - option "Event"
+        - option "Quote"
+        - option "Document"
+        - option "Question"
+    - button "↩ Undo" [disabled] [ref=f9e27]
+    - button "↪ Redo" [disabled] [ref=f9e28]
+    - button "+ Add note" [active] [ref=f9e29] [cursor=pointer]
+    - generic [ref=f9e30]:
+      - button "Export PDF" [ref=f9e31] [cursor=pointer]
+      - button "Export JSON" [ref=f9e32] [cursor=pointer]
+      - button "Import JSON" [ref=f9e33] [cursor=pointer]
+    - button "Investigation File" [ref=f9e34] [cursor=pointer]
+  - generic [ref=f9e37]:
+    - application [ref=f9e38]:
+      - generic [ref=f9e40]:
+        - generic:
+          - generic:
+            - group [ref=f9e41]:
+              - generic [ref=f9e42]:
+                - generic [ref=f9e44]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e45]'
+                  - generic [ref=f9e46]: BREAKING
+                  - generic [ref=f9e47]: Original Story
+                  - paragraph [ref=f9e48]: In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a …
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e49]': ▪ Source
+                - button "Add note" [ref=f9e52] [cursor=pointer]
+            - group [ref=f9e53]:
+              - generic [ref=f9e54]:
+                - generic [ref=f9e56]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e57]'
+                  - generic [ref=f9e58]: ORGANIZATION
+                  - generic [ref=f9e59]: Change Healthcare
+                  - paragraph [ref=f9e60]: a subsidiary of UnitedHealth Group that was breached by hackers
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e61]': ▪ Source
+                - button "Add note" [ref=f9e64] [cursor=pointer]
+            - group [ref=f9e65]:
+              - generic [ref=f9e66]:
+                - generic [ref=f9e68]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e69]'
+                  - generic [ref=f9e70]: ORGANIZATION
+                  - generic [ref=f9e71]: UnitedHealth Group
+                  - paragraph [ref=f9e72]: parent company of Change Healthcare that paid a ransom
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e73]': ▪ Source
+                - button "Add note" [ref=f9e76] [cursor=pointer]
+            - group [ref=f9e77]:
+              - generic [ref=f9e78]:
+                - generic [ref=f9e80]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e81]'
+                  - generic [ref=f9e82]: ORGANIZATION
+                  - generic [ref=f9e83]: ALPHV/BlackCat
+                  - paragraph [ref=f9e84]: ransomware group that claimed responsibility for the breach
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e85]': ▪ Source
+                - button "Add note" [ref=f9e88] [cursor=pointer]
+            - group [ref=f9e89]:
+              - generic [ref=f9e90]:
+                - generic [ref=f9e92]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e93]'
+                  - generic [ref=f9e94]: ORGANIZATION
+                  - generic [ref=f9e95]: UnitedHealth
+                  - paragraph [ref=f9e96]: company that confirmed it paid a $22 million ransom
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e97]': ▪ Source
+                - button "Add note" [ref=f9e100] [cursor=pointer]
+            - group [ref=f9e101]:
+              - generic [ref=f9e102]:
+                - generic [ref=f9e104]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e105]'
+                  - generic [ref=f9e106]: ORGANIZATION
+                  - generic [ref=f9e107]: American Hospital Association
+                  - paragraph [ref=f9e108]: responded to the outage affecting pharmacies and hospitals
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e109]': ▪ Source
+                - button "Add note" [ref=f9e112] [cursor=pointer]
+            - group [ref=f9e113]:
+              - generic [ref=f9e114]:
+                - generic [ref=f9e116]:
+                  - 'img "Placeholder silhouette: no verified image available" [ref=f9e117]'
+                  - generic [ref=f9e118]:
+                    - generic [ref=f9e119]: AW
+                    - generic [ref=f9e120]: Andrew Witty
+                  - paragraph [ref=f9e121]: UnitedHealth CEO who testified before Congress in May 2024
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e122]': ▪ Source
+                - button "Add note" [ref=f9e125] [cursor=pointer]
+            - group [ref=f9e126]:
+              - generic [ref=f9e127]:
+                - generic [ref=f9e129]:
+                  - figure "Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. / Wikimedia Commons" [ref=f9e130]:
+                    - img "United States (illustrative image)" [ref=f9e131]
+                  - generic [ref=f9e133]: DOCUMENT
+                  - generic [ref=f9e134]: United States
+                  - paragraph [ref=f9e135]: the outage disrupted pharmacies and hospitals across the country
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e136]': ▪ Source
+                - button "Add note" [ref=f9e139] [cursor=pointer]
+            - group [ref=f9e140]:
+              - generic [ref=f9e141]:
+                - generic [ref=f9e143]:
+                  - figure "Snikkers / Anefo / Wikimedia Commons" [ref=f9e144]:
+                    - img "Congress (illustrative image)" [ref=f9e145]
+                  - generic [ref=f9e147]: ORGANIZATION
+                  - generic [ref=f9e148]: Congress
+                  - paragraph [ref=f9e149]: UnitedHealth CEO testified before Congress
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e150]': ▪ Source
+                - button "Add note" [ref=f9e153] [cursor=pointer]
+            - group [ref=f9e154]:
+              - generic [ref=f9e155]:
+                - generic [ref=f9e157]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e158]'
+                  - generic "Possible turning point" [ref=f9e159]: TURNING POINT
+                  - generic [ref=f9e160]: Citrix remote access portal
+                  - paragraph [ref=f9e161]: the portal used by hackers that lacked multi-factor authentication
+                  - 'generic "Source: c4e333ea-f8d5-4f09-931d-f1843b88f9d2" [ref=f9e162]': ▪ Source
+                - button "Add note" [ref=f9e165] [cursor=pointer]
+            - group [ref=f9e166]:
+              - generic [ref=f9e167]:
+                - generic [ref=f9e169]:
+                  - 'img "Placeholder silhouette: no verified image available" [ref=f9e170]'
+                  - generic [ref=f9e171]:
+                    - generic [ref=f9e172]: H
+                    - generic [ref=f9e173]: hackers
+                  - paragraph [ref=f9e174]: hackers who gained access to some of its systems
+                  - 'generic "Source: 0b50d1aa-8d06-4cdd-9de5-43b7f2bab423" [ref=f9e175]': ▪ Source
+                - button "Add note" [ref=f9e178] [cursor=pointer]
+            - group [ref=f9e179]:
+              - generic [ref=f9e180]:
+                - generic [ref=f9e182]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e183]'
+                  - generic [ref=f9e184]: 2024-02-23
+                  - generic [ref=f9e185]: cyberattack
+                  - paragraph [ref=f9e186]: cyberattack on a unit of UnitedHealth
+                  - 'generic "Source: 0b50d1aa-8d06-4cdd-9de5-43b7f2bab423" [ref=f9e187]': ▪ Source
+                - button "Add note" [ref=f9e190] [cursor=pointer]
+            - group [ref=f9e191]:
+              - generic [ref=f9e192]:
+                - generic [ref=f9e194]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e195]'
+                  - generic [ref=f9e196]: 2024-02-23
+                  - generic [ref=f9e197]: Wednesday
+                  - paragraph [ref=f9e198]: company became aware of the cyberattack Wednesday
+                  - 'generic "Source: 0b50d1aa-8d06-4cdd-9de5-43b7f2bab423" [ref=f9e199]': ▪ Source
+                - button "Add note" [ref=f9e202] [cursor=pointer]
+            - group [ref=f9e203]:
+              - generic [ref=f9e204]:
+                - generic [ref=f9e206]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e207]'
+                  - generic [ref=f9e208]: 2025-07-15
+                  - generic [ref=f9e209]: prescriptions
+                  - paragraph [ref=f9e210]: individuals paying out of pocket for prescriptions
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e211]': ▪ Source
+                - button "Add note" [ref=f9e214] [cursor=pointer]
+            - group [ref=f9e215]:
+              - generic [ref=f9e216]:
+                - generic [ref=f9e218]:
+                  - figure "Daniel Stockman / Wikimedia Commons" [ref=f9e219]:
+                    - img "pharmacies (illustrative image)" [ref=f9e220]
+                  - generic [ref=f9e222]: ORGANIZATION
+                  - generic [ref=f9e223]: pharmacies
+                  - paragraph [ref=f9e224]: Pharmacies across the United States are reporting difficulty getting prescriptions
+                  - 'generic "Source: 0b50d1aa-8d06-4cdd-9de5-43b7f2bab423" [ref=f9e225]': ▪ Source
+                - button "Add note" [ref=f9e228] [cursor=pointer]
+            - group [ref=f9e229]:
+              - generic [ref=f9e230]:
+                - generic [ref=f9e232]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e233]'
+                  - generic [ref=f9e234]: 2025-07-15
+                  - generic [ref=f9e235]: ransomware attack
+                  - paragraph [ref=f9e236]: Change Healthcare was down as a result of a ransomware attack
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e237]': ▪ Source
+                - button "Add note" [ref=f9e240] [cursor=pointer]
+            - group [ref=f9e241]:
+              - generic [ref=f9e242]:
+                - generic [ref=f9e244]:
+                  - figure "H501zalc / Wikimedia Commons" [ref=f9e245]:
+                    - img "hospitals (illustrative image)" [ref=f9e246]
+                  - generic [ref=f9e248]: ORGANIZATION
+                  - generic [ref=f9e249]: hospitals
+                  - paragraph [ref=f9e250]: Hospitals that couldn’t file claims
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e251]': ▪ Source
+                - button "Add note" [ref=f9e254] [cursor=pointer]
+            - group [ref=f9e255]:
+              - generic [ref=f9e256]:
+                - generic [ref=f9e258]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e259]'
+                  - generic [ref=f9e260]: 2024-02-23
+                  - generic [ref=f9e261]: Thursday
+                  - paragraph [ref=f9e262]: regulatory filing Thursday
+                  - 'generic "Source: 0b50d1aa-8d06-4cdd-9de5-43b7f2bab423" [ref=f9e263]': ▪ Source
+                - button "Add note" [ref=f9e266] [cursor=pointer]
+            - group [ref=f9e267]:
+              - generic [ref=f9e268]:
+                - generic [ref=f9e270]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e271]'
+                  - generic [ref=f9e272]: 2024-02-23
+                  - generic [ref=f9e273]: regulatory filing
+                  - paragraph [ref=f9e274]: company said in a regulatory filing Thursday
+                  - 'generic "Source: 0b50d1aa-8d06-4cdd-9de5-43b7f2bab423" [ref=f9e275]': ▪ Source
+                - button "Add note" [ref=f9e278] [cursor=pointer]
+            - group [ref=f9e279]:
+              - generic [ref=f9e280]:
+                - generic [ref=f9e282]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e283]'
+                  - generic [ref=f9e284]: ORGANIZATION
+                  - generic [ref=f9e285]: healthcare providers
+                  - paragraph [ref=f9e286]: hit healthcare providers across the nation
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e287]': ▪ Source
+                - button "Add note" [ref=f9e290] [cursor=pointer]
+            - group [ref=f9e291]:
+              - generic [ref=f9e292]:
+                - generic [ref=f9e294]:
+                  - 'img "Placeholder image: no verified image available" [ref=f9e295]'
+                  - generic [ref=f9e296]: 2025-07-15
+                  - generic [ref=f9e297]: February 21st
+                  - paragraph [ref=f9e298]: On February 21st, an unnatural disaster hit healthcare providers across the nation
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e299]': ▪ Source
+                - button "Add note" [ref=f9e302] [cursor=pointer]
+            - group [ref=f9e303]:
+              - generic [ref=f9e304]:
+                - generic [ref=f9e306]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e307]'
+                  - generic [ref=f9e308]: ORGANIZATION
+                  - generic [ref=f9e309]: healthcare practices
+                  - paragraph [ref=f9e310]: healthcare practices unable to pay their staff
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e311]': ▪ Source
+                - button "Add note" [ref=f9e314] [cursor=pointer]
+            - group [ref=f9e315]:
+              - generic [ref=f9e316]:
+                - generic [ref=f9e318]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f9e319]'
+                  - generic [ref=f9e320]: ORGANIZATION
+                  - generic [ref=f9e321]: CHC
+                  - paragraph [ref=f9e322]: Change Healthcare (CHC)
+                  - 'generic "Source: 07f195fb-309f-4b4e-ad1a-a25da49d322d" [ref=f9e323]': ▪ Source
+                - button "Add note" [ref=f9e326] [cursor=pointer]
+            - group [ref=f9e388] [cursor=pointer]:
+              - generic [ref=f9e389]:
+                - generic [ref=f9e390]:
+                  - generic [ref=f9e391]: user-written
+                  - button "Delete note" [ref=f9e392]: Delete
+                - textbox "Sticky note text (user-written)" [ref=f9e393]
+                - generic [ref=f9e394]: 2000 characters remaining
+      - generic "Control Panel" [ref=f9e327]:
+        - button "Zoom In" [ref=f9e328] [cursor=pointer]
+        - button "Zoom Out" [disabled]
+        - button "Fit View" [ref=f9e331] [cursor=pointer]
+        - button "Toggle Interactivity" [ref=f9e334] [cursor=pointer]
+      - img "Mini Map" [ref=f9e338]
+    - complementary "Thread colour legend" [ref=f9e340]:
+      - list [ref=f9e341]:
+        - listitem [ref=f9e342]: organisational
+        - listitem [ref=f9e344]: financial
+        - listitem [ref=f9e346]: communication
+        - listitem [ref=f9e348]: location
+        - listitem [ref=f9e350]: family
+        - listitem [ref=f9e352]: other
+        - listitem [ref=f9e354]: Neutral (no category)
+        - listitem [ref=f9e356]: Guess (user-drawn)
+      - paragraph [ref=f9e358]: Colour indicates relationship type only. It does not imply causation, coordination, or wrongdoing.
+  - generic [ref=f9e359]:
+    - generic [ref=f9e360]:
+      - generic [ref=f9e361]: TURNING POINT
+      - button "Remove" [ref=f9e362] [cursor=pointer]
+    - generic [ref=f9e363]: Citrix remote access portal
+    - paragraph [ref=f9e364]: Analysis could not be completed.
+    - link "user-input" [ref=f9e365] [cursor=pointer]:
+      - /url: user-input
+  - generic [ref=f9e366]:
+    - button "2024-02-23 cyberattack" [ref=f9e367] [cursor=pointer]:
+      - generic [ref=f9e368]: 2024-02-23
+      - generic [ref=f9e369]: cyberattack
+    - button "2024-02-23 Wednesday" [ref=f9e370] [cursor=pointer]:
+      - generic [ref=f9e371]: 2024-02-23
+      - generic [ref=f9e372]: Wednesday
+    - button "2024-02-23 Thursday" [ref=f9e373] [cursor=pointer]:
+      - generic [ref=f9e374]: 2024-02-23
+      - generic [ref=f9e375]: Thursday
+    - button "2024-02-23 regulatory filing" [ref=f9e376] [cursor=pointer]:
+      - generic [ref=f9e377]: 2024-02-23
+      - generic [ref=f9e378]: regulatory filing
+    - button "2025-07-15 prescriptions" [ref=f9e379] [cursor=pointer]:
+      - generic [ref=f9e380]: 2025-07-15
+      - generic [ref=f9e381]: prescriptions
+    - button "2025-07-15 ransomware attack" [ref=f9e382] [cursor=pointer]:
+      - generic [ref=f9e383]: 2025-07-15
+      - generic [ref=f9e384]: ransomware attack
+    - button "2025-07-15 February 21st" [ref=f9e385] [cursor=pointer]:
+      - generic [ref=f9e386]: 2025-07-15
+      - generic [ref=f9e387]: February 21st

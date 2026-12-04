@@ -117,6 +117,32 @@ describe("HomeScreen validation", () => {
   });
 });
 
+describe("HomeScreen paste filter (refinement 2.5)", () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+  it("shows the minimum-length message and makes no fetch when filtered text is under 50 characters", () => {
+    const f = vi.fn();
+    vi.stubGlobal("fetch", f);
+    render(<HomeScreen />);
+    const raw = "Advertisement\nWe use cookies to improve your experience. Accept all\n\nShort article text here.";
+    expect(raw.trim().length).toBeGreaterThanOrEqual(50);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: raw } });
+    fireEvent.click(screen.getByRole("button", { name: /start investigation/i }));
+    expect(screen.getByText("Please enter at least 50 characters")).toBeTruthy();
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("submits the original, unfiltered input when the filtered text is long enough", async () => {
+    const f = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ session_id: "s2" }) });
+    vi.stubGlobal("fetch", f);
+    render(<HomeScreen />);
+    const raw = "Advertisement\nAlice Smith founded Acme Corp in 2010 and later moved to Paris.";
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: raw } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /start investigation/i }));
+    });
+    expect(JSON.parse(f.mock.calls[0][1].body)).toEqual({ story: raw });
+    useSessionStore.getState().reset();
+  });
+});
 describe("HomeScreen submit still works (Req 11.15)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();

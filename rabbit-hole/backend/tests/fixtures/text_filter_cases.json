@@ -1,0 +1,62 @@
+[
+ {
+  "name": "clean article",
+  "input": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\n"
+ },
+ {
+  "name": "clean crlf",
+  "input": "Alice Smith founded Acme Corp in 2010.\r\nThe company later moved to Paris.\r\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\r\nThe company later moved to Paris.\r\n"
+ },
+ {
+  "name": "ad markers",
+  "input": "Advertisement\nAlice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\nSponsored Content\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "cookie notice",
+  "input": "We use cookies to improve your experience. Accept all\nAlice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "subscription prompts",
+  "input": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\nSubscribe to our newsletter\nAlready a subscriber? Log in\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "share/nav lines",
+  "input": "Skip to content\nShare this\nCopy link\nAlice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\nBack to top\nRelated articles\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "nav label list",
+  "input": "Home | News | Sports | Business\nAlice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "social list",
+  "input": "Facebook Twitter\nAlice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "signup consent",
+  "input": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris.\nBy signing up you agree to our Terms and Privacy Policy\n",
+  "output": "Alice Smith founded Acme Corp in 2010.\nThe company later moved to Paris."
+ },
+ {
+  "name": "blank runs",
+  "input": "First paragraph here.\n\n\n\n\nSecond paragraph here.\n",
+  "output": "First paragraph here.\n\nSecond paragraph here."
+ },
+ {
+  "name": "prose with keywords",
+  "input": "The advertisement campaign was praised, and readers subscribe to the paper in large numbers.\n",
+  "output": "The advertisement campaign was praised, and readers subscribe to the paper in large numbers.\n"
+ },
+ {
+  "name": "banner then short",
+  "input": "Advertisement\nWe use cookies. Accept all\n\nShort text\n",
+  "output": "Short text"
+ }
+]

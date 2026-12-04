@@ -267,3 +267,83 @@ def test_property_8_category_only_assigned_with_existing_source(sc):
         assert link.category in set(RelationshipCategory)
     # Legacy links without a source-backed build never gain a category.
     assert all(link.category is not None for link in links)
+
+
+# ---------------------------------------------------------------------------
+# Refinement 1.4 - bounded concurrency and request dedupe (exploration tests)
+# **Validates: Requirements 2.4**
+# ---------------------------------------------------------------------------
+
+
+class _SlowCompletions:
+    """Fake LLM that records max in-flight calls and the user payloads seen."""
+
+    def __init__(self, delay: float = 0.05) -> None:
+        self.delay = delay
+        self.active = 0
+        self.max_active = 0
+        self.calls = 0
+        self.payloads: list[str] = []
+
+    async def create(self, **kwargs):
+        self.calls += 1
+        self.active += 1
+        self.max_active = max(self.max_active, self.active)
+        self.payloads.append(kwargs["messages"][-1]["content"])
+        await asyncio.sleep(self.delay)
+        self.active -= 1
+        msg = SimpleNamespace(content=json.dumps({"has_relationship": False}))
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
+
+
+def _slow_builder(delay: float = 0.05):
+    builder = RelationshipBuilder(api_key="test-key")
+    fake = _SlowCompletions(delay)
+    builder._client = SimpleNamespace(chat=SimpleNamespace(completions=fake))
+    return builder, fake
+
+
+def test_relationship_calls_run_concurrently_within_bound_of_four():
+    names = [f"Name{chr(97 + i)}x" for i in range(8)]
+    entities = [Entity(name=n, type="person", context="x") for n in names]
+    source = Source(id="s1", url="https://example.com/a", excerpt=" ".join(names))
+    builder, fake = _slow_builder()
+    asyncio.run(builder.build_links(entities, [source]))
+    assert fake.calls == 13  # adjacent-pair window is unchanged
+    assert 2 <= fake.max_active <= 4, f"max in-flight LLM calls: {fake.max_active}"
+
+
+def test_identical_pair_payloads_issue_one_llm_call():
+    a = Entity(name="Alpha", type="person", context="x")
+    b = Entity(name="Bravo", type="person", context="y")
+    source = Source(id="s1", url="https://example.com/a", excerpt="Alpha and Bravo appear here.")
+    builder, fake = _slow_builder(0.0)
+    # Pairs: (A,B) (A,A) (B,A) (B,B) (A,B) -> 4 distinct payloads, (A,B) repeats.
+    asyncio.run(builder.build_links([a, b, a, b], [source]))
+    assert fake.calls == len(set(fake.payloads)) == 4, fake.payloads
+
+
+def test_concurrent_build_keeps_pair_order_and_verbatim_quote_check():
+    excerpt = "Alice Smith founded Acme Corp in 2010. Bob Lee joined Acme Corp later."
+    quotes = {"Alice Smith": "Alice Smith founded Acme Corp in 2010.", "Bob Lee": "Bob Lee joined Acme Corp later."}
+
+    class _ByPair:
+        async def create(self, **kwargs):
+            content = kwargs["messages"][-1]["content"]
+            await asyncio.sleep(0.05 if "Entity A: Alice Smith" in content else 0.0)
+            who = "Alice Smith" if "Entity A: Alice Smith" in content else "Bob Lee"
+            payload = {"has_relationship": True, "quoted_sentence": quotes[who], "label": "linked"}
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(payload)))])
+
+    builder = RelationshipBuilder(api_key="test-key")
+    builder._client = SimpleNamespace(chat=SimpleNamespace(completions=_ByPair()))
+    ents = [
+        Entity(name="Alice Smith", type="person", context="x"),
+        Entity(name="Bob Lee", type="person", context="x"),
+        Entity(name="Acme Corp", type="organization", context="x"),
+    ]
+    links = asyncio.run(builder.build_links(ents, [Source(id="s1", url="https://example.com/a", excerpt=excerpt)]))
+    assert [(l.source_card_id, l.target_card_id) for l in links] == [
+        ("Alice Smith", "Bob Lee"), ("Alice Smith", "Acme Corp"), ("Bob Lee", "Acme Corp"),
+    ]
+    assert all(l.evidence_quote in excerpt for l in links)

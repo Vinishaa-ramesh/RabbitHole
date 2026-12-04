@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSessionStore } from "../store/sessionStore";
 import type { SSEEvent } from "../types";
+import { apiUrl } from "../lib/api";
 
 export type SSEStatus = "connecting" | "open" | "closed" | "error";
 
@@ -23,7 +24,7 @@ export function useSSE(sessionId: string): { status: SSEStatus } {
     if (!sessionId) return;
 
     function connect() {
-      const es = new EventSource(`/story/stream/${sessionId}`);
+      const es = new EventSource(apiUrl(`/story/stream/${sessionId}`));
       esRef.current = es;
       setStatus("connecting");
 

@@ -1,0 +1,264 @@
+- generic [ref=f9e396]:
+  - generic [ref=f9e397]:
+    - generic [ref=f9e398]:
+      - generic [ref=f9e399]: Rabbit Hole
+      - generic [ref=f9e400]: Investigation File
+    - generic [ref=f9e401]:
+      - generic [ref=f9e402]:
+        - button "Export PDF" [ref=f9e403] [cursor=pointer]
+        - button "Export JSON" [active] [ref=f9e404] [cursor=pointer]
+        - button "Import JSON" [ref=f9e405] [cursor=pointer]
+      - button "← Board" [ref=f9e406] [cursor=pointer]
+  - generic [ref=f9e407]:
+    - generic [ref=f9e409]:
+      - heading "Board Cards (23) — 2/6" [level=2] [ref=f9e440]
+      - generic [ref=f9e441]:
+        - generic [ref=f9e442]:
+          - generic [ref=f9e443]:
+            - generic [ref=f9e444]: UnitedHealth
+            - generic [ref=f9e445]: organization
+          - paragraph [ref=f9e446]: company that confirmed it paid a $22 million ransom
+          - generic [ref=f9e447]:
+            - generic [ref=f9e448]: Sources (24)
+            - generic [ref=f9e449]:
+              - generic [ref=f9e450]: user-input
+              - blockquote [ref=f9e451]: In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a Citrix remote access portal that lacked multi-factor authentication. The ALPHV/BlackCat ransomware group claimed responsibility, and UnitedHealth later confirmed it paid a ransom of 22 million dollars. The outage disrupted pharmacies and hospitals across the United States, and the American Hospital Association and the Department of Health and Human Services responded. UnitedHea
+            - generic [ref=f9e452]:
+              - link "https://abc7.com/post/unitedhealth-change-healthcare-cyberattack-pharmacy-outage/14460194" [ref=f9e453] [cursor=pointer]:
+                - /url: https://abc7.com/post/unitedhealth-change-healthcare-cyberattack-pharmacy-outage/14460194
+              - generic [ref=f9e454]: 2024-02-23
+              - blockquote [ref=f9e455]: Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth. The company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. The company became aware of the cyberattack Wednesday, and, in a separate statement, said i
+            - generic [ref=f9e456]:
+              - link "https://me.pcmag.com/en/security/24263/heres-what-hackers-stole-from-users-of-change-healthcare" [ref=f9e457] [cursor=pointer]:
+                - /url: https://me.pcmag.com/en/security/24263/heres-what-hackers-stole-from-users-of-change-healthcare
+              - generic [ref=f9e458]: 2024-06-21
+              - blockquote [ref=f9e459]: The hackers behind a February breach of UnitedHealth Group subsidiary Change Healthcare appear to have stolen a huge trove of sensitive information. Change Healthcare on Thursday published an official notice about the hack, which may have affected "a third" of Americans. The company isn't offering an exact count of the number of affected consumers but admits the hackers stole a "substantial quantity of data." It's also unclear what kind of data was looted. But the company says the stolen informa
+            - generic [ref=f9e460]:
+              - link "https://www.corvusinsurance.com/blog/change-healthcare-hack-what-this-means-for-healthcare" [ref=f9e461] [cursor=pointer]:
+                - /url: https://www.corvusinsurance.com/blog/change-healthcare-hack-what-this-means-for-healthcare
+              - generic [ref=f9e462]: 2025-07-15
+              - blockquote [ref=f9e463]: "Change Healthcare Hack: Everything You Need To Know On February 21st, an unnatural disaster hit healthcare providers across the nation. The fallout: Hospitals that couldn’t file claims, healthcare practices unable to pay their staff, and individuals paying out of pocket for prescriptions. Change Healthcare (CHC), a healthcare technology and business management vendor, was down as a result of a ransomware attack. UnitedHealth Group, which acquired Change Healthcare in 2022, announced they discove"
+            - generic [ref=f9e464]:
+              - link "https://qz.com/unitedhealth-ransom-cyberattack-1851428905" [ref=f9e465] [cursor=pointer]:
+                - /url: https://qz.com/unitedhealth-ransom-cyberattack-1851428905
+              - generic [ref=f9e466]: 2024-04-23
+              - blockquote [ref=f9e467]: UnitedHealth $UNH Group, the parent company of the largest health insurer in the U.S., confirmed this week that it paid a ransom in relation to a cyberattack on its subsidiary Change Healthcare earlier this year. The company said that the compromised data "could cover a substantial portion of people in America" “A ransom was paid as part of the company’s commitment to do all it could to protect patient data from disclosure,” a United spokesperson told Quartz and other media outlets in an emailed
+            - generic [ref=f9e468]:
+              - link "https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack" [ref=f9e469] [cursor=pointer]:
+                - /url: https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack
+              - generic [ref=f9e470]: 2025-11-17
+              - blockquote [ref=f9e471]: Nebraska AG’s Lawsuit Against Change Healthcare Survives Motion to Dismiss A lawsuit filed by Nebraska Attorney General Mike Hilgers over the 2024 Change Healthcare data breach has been allowed to proceed after surviving a motion to dismiss. The lawsuit was filed in Lancaster County District Court in December 2024, naming Change Healthcare, UnitedHealth Group, and Optum as defendants. The lawsuit alleged the defendants violated Nebraska’s consumer protection, data privacy, and security laws. The
+            - generic [ref=f9e472]:
+              - link "https://www.itpro.com/security/ransomware/unitedhealth-group-admits-to-paying-ransom-after-change-healthcare-cyber-attack" [ref=f9e473] [cursor=pointer]:
+                - /url: https://www.itpro.com/security/ransomware/unitedhealth-group-admits-to-paying-ransom-after-change-healthcare-cyber-attack
+              - generic [ref=f9e474]: 2024-04-23
+              - blockquote [ref=f9e475]: UnitedHealth Group admits to paying ransom after Change Healthcare cyber attack UnitedHealth Group, the parent company of Change Healthcare, has confirmed it paid the ransom to protect millions of potentially exposed customers UnitedHealth Group has admitted it paid a ransom to threat actors who exfiltrated patient data in a breach affecting its subsidiary Change Healthcare. The major US healthcare provider said in a statement on 22 April that hackers were able to access sensitive data associate
+            - generic [ref=f9e476]:
+              - link "https://www.cnbc.com/amp/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html" [ref=f9e477] [cursor=pointer]:
+                - /url: https://www.cnbc.com/amp/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html
+              - generic [ref=f9e478]: 2024-05-01
+              - blockquote [ref=f9e479]: "UnitedHealth CEO tells lawmakers the company paid hackers a $22 million ransom - Senators questioned UnitedHealth Group CEO Andrew Witty on Wednesday about a cyberattack on its subsidiary Change Healthcare. - The fallout from the attack temporarily left many doctors without a way to fill prescriptions or get paid for their services. - During the hearing, Witty said UnitedHealth paid a ransom of $22 million to the cybercriminals. - \"To all those impacted, let me be very clear: I am deeply, deeply"
+            - generic [ref=f9e480]:
+              - link "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?msockid=0168809982a86f362c7f965083396e31" [ref=f9e481] [cursor=pointer]:
+                - /url: https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?msockid=0168809982a86f362c7f965083396e31
+              - generic [ref=f9e482]: 2024-05-01
+              - blockquote [ref=f9e483]: UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance. Change Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected
+            - generic [ref=f9e484]:
+              - link "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html" [ref=f9e485] [cursor=pointer]:
+                - /url: https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html
+              - generic [ref=f9e486]: 2024-05-01
+              - blockquote [ref=f9e487]: UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance. Change Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected
+            - generic [ref=f9e488]:
+              - link "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?par=OTS&doc=107408520" [ref=f9e489] [cursor=pointer]:
+                - /url: https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?par=OTS&doc=107408520
+              - generic [ref=f9e490]: 2024-05-01
+              - blockquote [ref=f9e491]: UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance. Change Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected
+            - generic [ref=f9e492]:
+              - link "https://therecord.media/healthcare-industry-needs-relief-after-change-cyber-incident-hospital-association" [ref=f9e493] [cursor=pointer]:
+                - /url: https://therecord.media/healthcare-industry-needs-relief-after-change-cyber-incident-hospital-association
+              - generic [ref=f9e494]: 2024-03-04
+              - blockquote [ref=f9e495]: Industry in need of ‘immediate relief’ following cyberattack on Change Healthcare, hospital group says The American Hospital Association is accusing the parent company of Change Healthcare — which for two weeks has dealt with a cybersecurity incident that has caused disruptions at pharmacies nationwide — of failing to adequately address the issues healthcare providers face getting reimbursed for services as a result of the attack. On Friday, UnitedHealth Group, which owns Change Healthcare, roll
+            - generic [ref=f9e496]:
+              - link "https://www.axios.com/2025/05/13/unitedhealth-group-ceo-andrew-witty-brian-thompson" [ref=f9e497] [cursor=pointer]:
+                - /url: https://www.axios.com/2025/05/13/unitedhealth-group-ceo-andrew-witty-brian-thompson
+              - generic [ref=f9e498]: 2025-05-13
+              - blockquote [ref=f9e499]: "Driving the news: Andrew Witty — who became CEO in 2021 — is leaving immediately \"for personal reasons,\" the company said Tuesday in a statement. - Chairman Steve Hemsley is returning to the company as CEO after serving in the role from 2006-17. He will remain chairman. - The announcement was paired with the suspension of the company's earnings guidance. The big picture: Witty was at the helm when UnitedHealthcare CEO Brian Thompson was shot and killed on a sidewalk outside of a Manhattan hotel."
+            - generic [ref=f9e500]:
+              - link "https://www.drugtopics.com/view/unitedhealth-ceo-testifies-before-congress-on-change-healthcare-cyberattack" [ref=f9e501] [cursor=pointer]:
+                - /url: https://www.drugtopics.com/view/unitedhealth-ceo-testifies-before-congress-on-change-healthcare-cyberattack
+              - generic [ref=f9e502]: 2024-05-01
+              - blockquote [ref=f9e503]: UnitedHealth CEO Testifies Before Congress on Change Healthcare Cyberattack In a testimony to the Senate Finance Committee, Andrew Witty discussed what led to the February Change Healthcare cyberattack and the organization’s response. During a Congressional hearing, UnitedHealth CEO Andrew Witty fielded questions from a series of senators on the February Change Healthcare cyberattack. The conversation mainly revolved around multi-factor authentication (MFA), interest-free loans given to health c
+            - generic [ref=f9e504]:
+              - link "https://finance.yahoo.com/news/1-unitedhealths-change-healthcare-network-210854577.html" [ref=f9e505] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/1-unitedhealths-change-healthcare-network-210854577.html
+              - generic [ref=f9e506]: 2024-02-22
+              - blockquote [ref=f9e507]: (Adds details of more companies reporting problems) By Raphael Satter and Sriparna Roy WASHINGTON, Feb 22 (Reuters) - Pharmacies across the United States are experiencing disruptions following a hack at UnitedHealth's technology unit, Change Healthcare, several pharmacy chains said in statements and on social media. The problems began on Wednesday after a "suspected nation-state associated cybersecurity threat actor" gained access to Change Healthcare's information technology systems, UnitedHeal
+            - generic [ref=f9e508]:
+              - link "https://www.wdsu.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796" [ref=f9e509] [cursor=pointer]:
+                - /url: https://www.wdsu.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796
+              - generic [ref=f9e510]: 2024-02-23
+              - blockquote [ref=f9e511]: Pharmacies across US having trouble processing some prescriptions because of cyberattack Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth. The company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. Th
+            - generic [ref=f9e512]:
+              - link "https://www.wbaltv.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796" [ref=f9e513] [cursor=pointer]:
+                - /url: https://www.wbaltv.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796
+              - generic [ref=f9e514]: 2024-02-23
+              - blockquote [ref=f9e515]: Pharmacies across US having trouble processing some prescriptions because of cyberattack Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth. The company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. Th
+            - generic [ref=f9e516]:
+              - link "https://finance.yahoo.com/video/unitedhealth-ceos-testimony-congress-hack-210128390.html" [ref=f9e517] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/video/unitedhealth-ceos-testimony-congress-hack-210128390.html
+              - generic [ref=f9e518]: 2024-05-01
+              - blockquote [ref=f9e519]: UnitedHealth Group (UNH) CEO Andrew Witty appeared before Congress on Wednesday to testify on the cyberattack that targeted the health insurance provider's subsidiary Change Healthcare. Witty made the executive decision to pay a ransom after hackers made off with a substantial amount of confidential user data. Yahoo Finance Health Reporter Anjalee Khemlani breaks down the latest news from the Capitol Hill hearing and the broader fallout from the hack. For more expert insight and the latest marke
+            - generic [ref=f9e520]:
+              - link "https://www.medicaleconomics.com/view/unitedhealth-ceo-to-testify-in-house-committee-about-change-healthcare-cyberattack" [ref=f9e521] [cursor=pointer]:
+                - /url: https://www.medicaleconomics.com/view/unitedhealth-ceo-to-testify-in-house-committee-about-change-healthcare-cyberattack
+              - generic [ref=f9e522]: 2024-04-19
+              - blockquote [ref=f9e523]: UnitedHealth CEO to testify in House committee about Change Healthcare cyberattack Energy & Commerce Committee announces hearing on May 1. UnitedHealth Group Inc. CEO Andrew Witty will appear before Congress to discuss the cyberattack on subsidiary Change Healthcare that continues to affect the U.S. health care system. House of Representatives Energy and Commerce Committee Chair Rep. Cathy McMorris Rodgers (R-Washington) and Oversight and Investigations Subcommittee Chair Rep. Morgan Griffith (R
+            - generic [ref=f9e524]:
+              - link "https://www.unitedhealthgroup.com/newsroom/2026/2026-01-22-uhg-provides-testimony-for-house-energy-commerce-ways-means-committee-hearings.html" [ref=f9e525] [cursor=pointer]:
+                - /url: https://www.unitedhealthgroup.com/newsroom/2026/2026-01-22-uhg-provides-testimony-for-house-energy-commerce-ways-means-committee-hearings.html
+              - generic [ref=f9e526]: 2026-01-22
+              - blockquote [ref=f9e527]: Today, UnitedHealth Group Chairman and CEO Stephen J. Hemsley will testify before both the House Energy & Commerce and Ways & Means Committees, discussing solutions to make high-quality health care easier to find, simpler to navigate and, most importantly, more accessible and more affordable. The U.S. health care system is the most expensive in the world, yet it delivers inconsistent quality, uneven outcomes and significant waste. For example, while America is fortunate to have some of the fines
+            - generic [ref=f9e528]:
+              - link "https://www.techtarget.com/news/Change-Healthcare-breached-via-Citrix-portal-with-no-MFA/837237" [ref=f9e529] [cursor=pointer]:
+                - /url: https://www.techtarget.com/news/Change-Healthcare-breached-via-Citrix-portal-with-no-MFA/837237
+              - generic [ref=f9e530]: 2024-04-30
+              - blockquote [ref=f9e531]: UnitedHealth Group confirmed that the BlackCat/Alphv ransomware group breached Change Healthcare in February by using compromised credentials for a Citrix remote access portal that did not have multifactor authentication enabled. On Monday, a prepared statement from UnitedHealth Group CEO Andrew Witty, titled "Examining the Change Healthcare Cyberattack," was released ahead of Wednesday's House Energy and Commerce Committee Subcommittee on Oversight and Investigations hearing. Witty reconfirmed
+            - generic [ref=f9e532]:
+              - link "https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html" [ref=f9e533] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html
+              - generic [ref=f9e534]: 2024-04-29
+              - blockquote [ref=f9e535]: (This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6) By Zeba Siddiqui SAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week. UnitedHealth CEO Andrew Witty's testimony before t
+            - generic [ref=f9e536]:
+              - link "https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html" [ref=f9e537] [cursor=pointer]:
+                - /url: https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html
+              - generic [ref=f9e538]: 2024-04-29
+              - blockquote [ref=f9e539]: (This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6) By Zeba Siddiqui SAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week. UnitedHealth CEO Andrew Witty's testimony before t
+            - generic [ref=f9e540]:
+              - link "https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html" [ref=f9e541] [cursor=pointer]:
+                - /url: https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html
+              - generic [ref=f9e542]: 2024-02-12
+              - blockquote [ref=f9e543]: According to UnitedHealth CEO Andrew Witty’s congressional testimony, reported by BleepingComputer, criminals used compromised employee credentials on 12 February 2024 to reach a Change Healthcare Citrix portal used for remote desktop access. The portal did not have multi-factor authentication. Phishing-proof, device-bound MFA 2.0 on that workforce door would have blocked password-only sign-in and closed initial access. Lateral movement, exfiltration, and ransomware after a live session already
+        - generic [ref=f9e544]:
+          - generic [ref=f9e545]:
+            - generic [ref=f9e546]: American Hospital Association
+            - generic [ref=f9e547]: organization
+          - paragraph [ref=f9e548]: responded to the outage affecting pharmacies and hospitals
+          - generic [ref=f9e549]:
+            - generic [ref=f9e550]: Sources (2)
+            - generic [ref=f9e551]:
+              - generic [ref=f9e552]: user-input
+              - blockquote [ref=f9e553]: In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a Citrix remote access portal that lacked multi-factor authentication. The ALPHV/BlackCat ransomware group claimed responsibility, and UnitedHealth later confirmed it paid a ransom of 22 million dollars. The outage disrupted pharmacies and hospitals across the United States, and the American Hospital Association and the Department of Health and Human Services responded. UnitedHea
+            - generic [ref=f9e554]:
+              - link "https://therecord.media/healthcare-industry-needs-relief-after-change-cyber-incident-hospital-association" [ref=f9e555] [cursor=pointer]:
+                - /url: https://therecord.media/healthcare-industry-needs-relief-after-change-cyber-incident-hospital-association
+              - generic [ref=f9e556]: 2024-03-04
+              - blockquote [ref=f9e557]: Industry in need of ‘immediate relief’ following cyberattack on Change Healthcare, hospital group says The American Hospital Association is accusing the parent company of Change Healthcare — which for two weeks has dealt with a cybersecurity incident that has caused disruptions at pharmacies nationwide — of failing to adequately address the issues healthcare providers face getting reimbursed for services as a result of the attack. On Friday, UnitedHealth Group, which owns Change Healthcare, roll
+        - generic [ref=f9e558]:
+          - generic [ref=f9e559]:
+            - generic [ref=f9e560]: Andrew Witty
+            - generic [ref=f9e561]: person
+          - paragraph [ref=f9e562]: UnitedHealth CEO who testified before Congress in May 2024
+          - generic [ref=f9e563]:
+            - generic [ref=f9e564]: Sources (13)
+            - generic [ref=f9e565]:
+              - generic [ref=f9e566]: user-input
+              - blockquote [ref=f9e567]: In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a Citrix remote access portal that lacked multi-factor authentication. The ALPHV/BlackCat ransomware group claimed responsibility, and UnitedHealth later confirmed it paid a ransom of 22 million dollars. The outage disrupted pharmacies and hospitals across the United States, and the American Hospital Association and the Department of Health and Human Services responded. UnitedHea
+            - generic [ref=f9e568]:
+              - link "https://www.cnbc.com/amp/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html" [ref=f9e569] [cursor=pointer]:
+                - /url: https://www.cnbc.com/amp/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html
+              - generic [ref=f9e570]: 2024-05-01
+              - blockquote [ref=f9e571]: "UnitedHealth CEO tells lawmakers the company paid hackers a $22 million ransom - Senators questioned UnitedHealth Group CEO Andrew Witty on Wednesday about a cyberattack on its subsidiary Change Healthcare. - The fallout from the attack temporarily left many doctors without a way to fill prescriptions or get paid for their services. - During the hearing, Witty said UnitedHealth paid a ransom of $22 million to the cybercriminals. - \"To all those impacted, let me be very clear: I am deeply, deeply"
+            - generic [ref=f9e572]:
+              - link "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?msockid=0168809982a86f362c7f965083396e31" [ref=f9e573] [cursor=pointer]:
+                - /url: https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?msockid=0168809982a86f362c7f965083396e31
+              - generic [ref=f9e574]: 2024-05-01
+              - blockquote [ref=f9e575]: UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance. Change Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected
+            - generic [ref=f9e576]:
+              - link "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html" [ref=f9e577] [cursor=pointer]:
+                - /url: https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html
+              - generic [ref=f9e578]: 2024-05-01
+              - blockquote [ref=f9e579]: UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance. Change Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected
+            - generic [ref=f9e580]:
+              - link "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?par=OTS&doc=107408520" [ref=f9e581] [cursor=pointer]:
+                - /url: https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?par=OTS&doc=107408520
+              - generic [ref=f9e582]: 2024-05-01
+              - blockquote [ref=f9e583]: UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance. Change Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected
+            - generic [ref=f9e584]:
+              - link "https://www.axios.com/2025/05/13/unitedhealth-group-ceo-andrew-witty-brian-thompson" [ref=f9e585] [cursor=pointer]:
+                - /url: https://www.axios.com/2025/05/13/unitedhealth-group-ceo-andrew-witty-brian-thompson
+              - generic [ref=f9e586]: 2025-05-13
+              - blockquote [ref=f9e587]: "Driving the news: Andrew Witty — who became CEO in 2021 — is leaving immediately \"for personal reasons,\" the company said Tuesday in a statement. - Chairman Steve Hemsley is returning to the company as CEO after serving in the role from 2006-17. He will remain chairman. - The announcement was paired with the suspension of the company's earnings guidance. The big picture: Witty was at the helm when UnitedHealthcare CEO Brian Thompson was shot and killed on a sidewalk outside of a Manhattan hotel."
+            - generic [ref=f9e588]:
+              - link "https://www.drugtopics.com/view/unitedhealth-ceo-testifies-before-congress-on-change-healthcare-cyberattack" [ref=f9e589] [cursor=pointer]:
+                - /url: https://www.drugtopics.com/view/unitedhealth-ceo-testifies-before-congress-on-change-healthcare-cyberattack
+              - generic [ref=f9e590]: 2024-05-01
+              - blockquote [ref=f9e591]: UnitedHealth CEO Testifies Before Congress on Change Healthcare Cyberattack In a testimony to the Senate Finance Committee, Andrew Witty discussed what led to the February Change Healthcare cyberattack and the organization’s response. During a Congressional hearing, UnitedHealth CEO Andrew Witty fielded questions from a series of senators on the February Change Healthcare cyberattack. The conversation mainly revolved around multi-factor authentication (MFA), interest-free loans given to health c
+            - generic [ref=f9e592]:
+              - link "https://finance.yahoo.com/video/unitedhealth-ceos-testimony-congress-hack-210128390.html" [ref=f9e593] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/video/unitedhealth-ceos-testimony-congress-hack-210128390.html
+              - generic [ref=f9e594]: 2024-05-01
+              - blockquote [ref=f9e595]: UnitedHealth Group (UNH) CEO Andrew Witty appeared before Congress on Wednesday to testify on the cyberattack that targeted the health insurance provider's subsidiary Change Healthcare. Witty made the executive decision to pay a ransom after hackers made off with a substantial amount of confidential user data. Yahoo Finance Health Reporter Anjalee Khemlani breaks down the latest news from the Capitol Hill hearing and the broader fallout from the hack. For more expert insight and the latest marke
+            - generic [ref=f9e596]:
+              - link "https://www.medicaleconomics.com/view/unitedhealth-ceo-to-testify-in-house-committee-about-change-healthcare-cyberattack" [ref=f9e597] [cursor=pointer]:
+                - /url: https://www.medicaleconomics.com/view/unitedhealth-ceo-to-testify-in-house-committee-about-change-healthcare-cyberattack
+              - generic [ref=f9e598]: 2024-04-19
+              - blockquote [ref=f9e599]: UnitedHealth CEO to testify in House committee about Change Healthcare cyberattack Energy & Commerce Committee announces hearing on May 1. UnitedHealth Group Inc. CEO Andrew Witty will appear before Congress to discuss the cyberattack on subsidiary Change Healthcare that continues to affect the U.S. health care system. House of Representatives Energy and Commerce Committee Chair Rep. Cathy McMorris Rodgers (R-Washington) and Oversight and Investigations Subcommittee Chair Rep. Morgan Griffith (R
+            - generic [ref=f9e600]:
+              - link "https://www.techtarget.com/news/Change-Healthcare-breached-via-Citrix-portal-with-no-MFA/837237" [ref=f9e601] [cursor=pointer]:
+                - /url: https://www.techtarget.com/news/Change-Healthcare-breached-via-Citrix-portal-with-no-MFA/837237
+              - generic [ref=f9e602]: 2024-04-30
+              - blockquote [ref=f9e603]: UnitedHealth Group confirmed that the BlackCat/Alphv ransomware group breached Change Healthcare in February by using compromised credentials for a Citrix remote access portal that did not have multifactor authentication enabled. On Monday, a prepared statement from UnitedHealth Group CEO Andrew Witty, titled "Examining the Change Healthcare Cyberattack," was released ahead of Wednesday's House Energy and Commerce Committee Subcommittee on Oversight and Investigations hearing. Witty reconfirmed
+            - generic [ref=f9e604]:
+              - link "https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html" [ref=f9e605] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html
+              - generic [ref=f9e606]: 2024-04-29
+              - blockquote [ref=f9e607]: (This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6) By Zeba Siddiqui SAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week. UnitedHealth CEO Andrew Witty's testimony before t
+            - generic [ref=f9e608]:
+              - link "https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html" [ref=f9e609] [cursor=pointer]:
+                - /url: https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html
+              - generic [ref=f9e610]: 2024-04-29
+              - blockquote [ref=f9e611]: (This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6) By Zeba Siddiqui SAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week. UnitedHealth CEO Andrew Witty's testimony before t
+            - generic [ref=f9e612]:
+              - link "https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html" [ref=f9e613] [cursor=pointer]:
+                - /url: https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html
+              - generic [ref=f9e614]: 2024-02-12
+              - blockquote [ref=f9e615]: According to UnitedHealth CEO Andrew Witty’s congressional testimony, reported by BleepingComputer, criminals used compromised employee credentials on 12 February 2024 to reach a Change Healthcare Citrix portal used for remote desktop access. The portal did not have multi-factor authentication. Phishing-proof, device-bound MFA 2.0 on that workforce door would have blocked password-only sign-in and closed initial access. Lateral movement, exfiltration, and ransomware after a live session already
+        - generic [ref=f9e616]:
+          - generic [ref=f9e617]:
+            - generic [ref=f9e618]: United States
+            - generic [ref=f9e619]: document
+          - paragraph [ref=f9e620]: the outage disrupted pharmacies and hospitals across the country
+          - generic [ref=f9e621]:
+            - generic [ref=f9e622]: Sources (6)
+            - generic [ref=f9e623]:
+              - generic [ref=f9e624]: user-input
+              - blockquote [ref=f9e625]: In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a Citrix remote access portal that lacked multi-factor authentication. The ALPHV/BlackCat ransomware group claimed responsibility, and UnitedHealth later confirmed it paid a ransom of 22 million dollars. The outage disrupted pharmacies and hospitals across the United States, and the American Hospital Association and the Department of Health and Human Services responded. UnitedHea
+            - generic [ref=f9e626]:
+              - link "https://abc7.com/post/unitedhealth-change-healthcare-cyberattack-pharmacy-outage/14460194" [ref=f9e627] [cursor=pointer]:
+                - /url: https://abc7.com/post/unitedhealth-change-healthcare-cyberattack-pharmacy-outage/14460194
+              - generic [ref=f9e628]: 2024-02-23
+              - blockquote [ref=f9e629]: Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth. The company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. The company became aware of the cyberattack Wednesday, and, in a separate statement, said i
+            - generic [ref=f9e630]:
+              - link "https://abcnews.com/Health/12-major-hospitals-health-systems-affected-global-outage/story?id=112103722" [ref=f9e631] [cursor=pointer]:
+                - /url: https://abcnews.com/Health/12-major-hospitals-health-systems-affected-global-outage/story?id=112103722
+              - generic [ref=f9e632]: 2024-07-19
+              - blockquote [ref=f9e633]: At least 12 major hospitals, health systems affected by global IT outage Some hospitals opted to cancel elective and non-emergency surgeries. Hospitals and health systems across the United States were among the industries affected by the global IT outage on Friday morning. The outages, which stalled internal and external systems on Microsoft-based computers, were caused by a faulty update from CrowdStrike -- an American cybersecurity technology firm that provides cloud workload protection, threa
+            - generic [ref=f9e634]:
+              - link "https://finance.yahoo.com/news/1-unitedhealths-change-healthcare-network-210854577.html" [ref=f9e635] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/1-unitedhealths-change-healthcare-network-210854577.html
+              - generic [ref=f9e636]: 2024-02-22
+              - blockquote [ref=f9e637]: (Adds details of more companies reporting problems) By Raphael Satter and Sriparna Roy WASHINGTON, Feb 22 (Reuters) - Pharmacies across the United States are experiencing disruptions following a hack at UnitedHealth's technology unit, Change Healthcare, several pharmacy chains said in statements and on social media. The problems began on Wednesday after a "suspected nation-state associated cybersecurity threat actor" gained access to Change Healthcare's information technology systems, UnitedHeal
+            - generic [ref=f9e638]:
+              - link "https://www.wdsu.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796" [ref=f9e639] [cursor=pointer]:
+                - /url: https://www.wdsu.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796
+              - generic [ref=f9e640]: 2024-02-23
+              - blockquote [ref=f9e641]: Pharmacies across US having trouble processing some prescriptions because of cyberattack Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth. The company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. Th
+            - generic [ref=f9e642]:
+              - link "https://www.wbaltv.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796" [ref=f9e643] [cursor=pointer]:
+                - /url: https://www.wbaltv.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796
+              - generic [ref=f9e644]: 2024-02-23
+              - blockquote [ref=f9e645]: Pharmacies across US having trouble processing some prescriptions because of cyberattack Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth. The company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. Th
+    - generic [ref=f9e415]:
+      - button "← Previous" [ref=f9e416] [cursor=pointer]
+      - status [ref=f9e417]: Page 3 of 15
+      - button "Next →" [ref=f9e418] [cursor=pointer]

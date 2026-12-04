@@ -1,0 +1,52 @@
+- generic [ref=f8e20]:
+  - generic [ref=f8e21]:
+    - generic [ref=f8e22]: 🐇
+    - generic [ref=f8e23]:
+      - generic [ref=f8e24]:
+        - combobox "Search cards…" [expanded] [active] [ref=f8e25]: a
+        - listbox "Matching cards" [ref=f8e215]:
+          - option "Andrew Wittyperson" [ref=f8e216] [cursor=pointer]
+      - combobox [ref=f8e26]:
+        - option "All types"
+        - option "Story"
+        - option "Person" [selected]
+        - option "Organization"
+        - option "Event"
+        - option "Quote"
+        - option "Document"
+        - option "Question"
+    - button "↩ Undo" [disabled] [ref=f8e27]
+    - button "↪ Redo" [disabled] [ref=f8e28]
+    - button "+ Add note" [ref=f8e29] [cursor=pointer]
+    - generic [ref=f8e30]:
+      - button "Export PDF" [ref=f8e31] [cursor=pointer]
+      - button "Export JSON" [ref=f8e32] [cursor=pointer]
+      - button "Import JSON" [ref=f8e33] [cursor=pointer]
+    - button "Investigation File" [ref=f8e34] [cursor=pointer]
+  - generic [ref=f8e37]:
+    - application [ref=f8e38]:
+      - generic "Control Panel" [ref=f8e166]:
+        - button "Zoom In" [ref=f8e167] [cursor=pointer]
+        - button "Zoom Out" [ref=f8e212] [cursor=pointer]
+        - button "Fit View" [ref=f8e170] [cursor=pointer]
+        - button "Toggle Interactivity" [ref=f8e173] [cursor=pointer]
+      - img "Mini Map" [ref=f8e177]
+    - complementary "Thread colour legend" [ref=f8e179]:
+      - list [ref=f8e180]:
+        - listitem [ref=f8e181]: organisational
+        - listitem [ref=f8e183]: financial
+        - listitem [ref=f8e185]: communication
+        - listitem [ref=f8e187]: location
+        - listitem [ref=f8e189]: family
+        - listitem [ref=f8e191]: other
+        - listitem [ref=f8e193]: Neutral (no category)
+        - listitem [ref=f8e195]: Guess (user-drawn)
+      - paragraph [ref=f8e197]: Colour indicates relationship type only. It does not imply causation, coordination, or wrongdoing.
+  - generic [ref=f8e198]:
+    - generic [ref=f8e199]:
+      - generic [ref=f8e200]: TURNING POINT
+      - button "Remove" [ref=f8e201] [cursor=pointer]
+    - generic [ref=f8e202]: Citrix remote access portal
+    - paragraph [ref=f8e203]: Analysis could not be completed.
+    - link "user-input" [ref=f8e204] [cursor=pointer]:
+      - /url: user-input

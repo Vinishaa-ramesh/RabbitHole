@@ -30,6 +30,7 @@ Do not include any commentary outside the JSON array.\
 
 
 _ATTEMPTS = 3
+STORY_PROMPT_MAX_CHARS = 12_000
 
 
 class EntityExtractor:
@@ -48,7 +49,7 @@ class EntityExtractor:
                     model="openai/gpt-oss-20b",
                     messages=[
                         {"role": "system", "content": _SYSTEM_PROMPT},
-                        {"role": "user", "content": story_text},
+                        {"role": "user", "content": story_text[:STORY_PROMPT_MAX_CHARS]},
                     ],
                     temperature=0.2,
                     max_tokens=4096,  # reasoning models spend tokens before the JSON

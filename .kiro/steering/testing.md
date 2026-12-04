@@ -47,6 +47,7 @@ Test malformed URLs, private IP access, unsafe redirects, oversized responses, p
 - Check browser console errors and failed network requests.
 - Verify changes after implementation.
 - Never claim tests passed unless they were actually executed.
+- Use Playwright only after all the current tasks are completely executed. Don't circle back multiple times.
 
 ## SSE and Data Integrity
 - Test connection failures and reconnections.

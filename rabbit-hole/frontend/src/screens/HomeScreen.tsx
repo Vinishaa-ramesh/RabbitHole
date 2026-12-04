@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useSessionStore } from "../store/sessionStore";
 import { isValidStoryInput } from "../lib/validators";
+import { filterStoryText, isUrlInput } from "../lib/textFilter";
 import { COLORS } from "../lib/designTokens";
 import inputBackground from "../../assets/input-background.png";
+import { apiUrl } from "../lib/api";
 
 // Input_Panel colours. Each text colour is at least 4.5:1 against PANEL_BG.
 export const PANEL_BG = "#155fca";
@@ -38,9 +40,13 @@ export function HomeScreen() {
       return;
     }
 
+    if (!isUrlInput(input) && filterStoryText(input).trim().length < 50) {
+      setError("Please enter at least 50 characters");
+      return;
+    }
     setLoading(true);
     try {
-      const res = await fetch("/story/submit", {
+      const res = await fetch(apiUrl("/story/submit"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ story: input }),

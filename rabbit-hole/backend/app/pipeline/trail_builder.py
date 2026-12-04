@@ -49,7 +49,7 @@ class TrailBuilder:
             event_cards = cards
 
         card_summaries = [
-            {"id": c.id, "title": c.title, "date": c.date}
+            {"id": c.id, "title": c.title[:200], "date": c.date}
             for c in event_cards
         ]
 

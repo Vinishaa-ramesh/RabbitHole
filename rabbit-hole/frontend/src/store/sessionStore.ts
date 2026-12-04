@@ -63,6 +63,8 @@ export interface SessionState {
   pipelineMessage: { message: string; failedOrEmptyCount: number } | null;
   error: string | null;
   spotlightCardId: string | null;
+  /** UI-only single-card outline; never exported or part of history. */
+  soloHighlightCardId: string | null;
 
   // Actions
   setSessionId(id: string): void;
@@ -83,6 +85,8 @@ export interface SessionState {
   importSession(json: string): { noteConversions: string[] };
   setScreen(screen: Screen): void;
   toggleSpotlight(cardId: string): void;
+  setSpotlight(cardId: string | null): void;
+  toggleSoloHighlight(cardId: string): void;
   reset(): void;
 }
 
@@ -164,6 +168,7 @@ export const useSessionStore = create<SessionState>((rawSet, get) => {
   pipelineMessage: null,
   error: null,
   spotlightCardId: null,
+  soloHighlightCardId: null,
 
   setSessionId(id) {
     const loaded = loadNotes();
@@ -493,6 +498,7 @@ export const useSessionStore = create<SessionState>((rawSet, get) => {
       history: [],
       future: [],
       spotlightCardId: null,
+      soloHighlightCardId: null,
     });
     return { noteConversions };
   },
@@ -504,6 +510,18 @@ export const useSessionStore = create<SessionState>((rawSet, get) => {
   toggleSpotlight(cardId) {
     set((state) => ({
       spotlightCardId: state.spotlightCardId === cardId ? null : cardId,
+      soloHighlightCardId: null,
+    }));
+  },
+
+  setSpotlight(cardId) {
+    set({ spotlightCardId: cardId, soloHighlightCardId: null });
+  },
+
+  toggleSoloHighlight(cardId) {
+    set((state) => ({
+      soloHighlightCardId: state.soloHighlightCardId === cardId ? null : cardId,
+      spotlightCardId: null,
     }));
   },
 
@@ -524,6 +542,7 @@ export const useSessionStore = create<SessionState>((rawSet, get) => {
       pipelineMessage: null,
       error: null,
       spotlightCardId: null,
+      soloHighlightCardId: null,
     });
   },
   };
@@ -576,6 +595,24 @@ export function selectFilteredCardIds(
       card.title.toLowerCase().includes(q) ||
       (card.body ?? "").toLowerCase().includes(q);
     if (matchesType && matchesQuery) result.add(card.id);
+  });
+  return result;
+}
+
+/** Cards matching a non-empty query (title/body, case-insensitive) and the type filter, in store order. */
+export function selectSearchResults(
+  state: Pick<SessionState, "cards">,
+  query: string,
+  typeFilter: string | null
+): Card[] {
+  if (query.length === 0) return [];
+  const q = query.toLowerCase();
+  const result: Card[] = [];
+  state.cards.forEach((card) => {
+    if (typeFilter && card.type !== typeFilter) return;
+    if (card.title.toLowerCase().includes(q) || (card.body ?? "").toLowerCase().includes(q)) {
+      result.push(card);
+    }
   });
   return result;
 }

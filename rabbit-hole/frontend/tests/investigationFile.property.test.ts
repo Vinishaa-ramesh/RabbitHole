@@ -11,6 +11,7 @@ import { render, cleanup } from "@testing-library/react";
 import { FileScreen } from "../src/screens/FileScreen";
 import { useSessionStore } from "../src/store/sessionStore";
 import type { Card, Source, StringLink, CardType } from "../src/types";
+import { collectAllPages } from "./fileScreenPages";
 
 const cardTypes: CardType[] = ["story", "person", "organization", "event", "quote", "document", "question"];
 const text = fc.stringMatching(/^[a-z][a-z0-9 ]{0,30}$/);
@@ -69,7 +70,8 @@ describe("Investigation file properties", () => {
       fc.property(sessionArb, (s) => {
         cleanup();
         load(s);
-        const { container } = render(createElement(FileScreen));
+        render(createElement(FileScreen));
+        const container = collectAllPages();
         const listed = new Set(
           Array.from(container.querySelectorAll('[data-testid="file-source"]')).map((e) => e.getAttribute("data-source-id")),
         );
@@ -86,7 +88,8 @@ describe("Investigation file properties", () => {
       fc.property(sessionArb, (s) => {
         cleanup();
         load(s);
-        const { container } = render(createElement(FileScreen));
+        render(createElement(FileScreen));
+        const container = collectAllPages();
         const rendered = container.querySelectorAll('[data-testid="file-card"]');
         expect(rendered.length).toBe(s.cards.length);
         rendered.forEach((el) => {

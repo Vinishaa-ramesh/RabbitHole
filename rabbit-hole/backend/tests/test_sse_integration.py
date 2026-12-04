@@ -227,3 +227,52 @@ async def test_sse_stream_unknown_session_emits_error():
     frames = _parse_sse_frames(raw_body.decode("utf-8"))
     assert len(frames) >= 1
     assert frames[0].get("type") == "pipeline.error"
+
+
+@pytest.mark.anyio
+async def test_sse_stream_caps_cards_at_35_and_complete_references_only_emitted_cards():
+    """Many extracted entities: event types unchanged, Story Card first, <= 35 Cards,
+    and pipeline.complete references only Cards that were emitted.
+
+    **Validates: Requirements 2.3, 3.5**
+    """
+    many = [
+        Entity(name=f"Zed{i:02d}", type="person" if i < 50 else "organization",
+               context=f"Context sentence number {i} about Zed{i:02d} here.")
+        for i in range(60)
+    ]
+    story = SAMPLE_STORY + " " + " ".join(e.name for e in many)
+    patches = _make_pipeline_patches()
+    with (
+        patch("app.pipeline.entity_extractor.EntityExtractor.extract", MagicMock(return_value=many)),
+        patch("app.pipeline.search_agent.SearchAgent.search", patches["app.pipeline.search_agent.SearchAgent.search"]),
+        patch("app.pipeline.source_retriever.SourceRetriever.retrieve", patches["app.pipeline.source_retriever.SourceRetriever.retrieve"]),
+        patch("app.pipeline.relationship_builder.RelationshipBuilder.build_links", patches["app.pipeline.relationship_builder.RelationshipBuilder.build_links"]),
+        patch("app.pipeline.trail_builder.TrailBuilder.build", patches["app.pipeline.trail_builder.TrailBuilder.build"]),
+        patch("app.pipeline.turning_point.TurningPointIdentifier.identify", patches["app.pipeline.turning_point.TurningPointIdentifier.identify"]),
+        patch("app.pipeline.image_resolver.ImageResolver.resolve", AsyncMock(return_value=[])),
+    ):
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            submit = await client.post("/story/submit", json={"story": story})
+            session_id = submit.json()["session_id"]
+            async with client.stream("GET", f"/story/stream/{session_id}") as resp:
+                raw = await resp.aread()
+
+    frames = _parse_sse_frames(raw.decode("utf-8"))
+    types = [f["type"] for f in frames]
+    assert "pipeline.error" not in types
+    assert types[-1] == "pipeline.complete"
+    for required in ("pipeline.step", "card.added", "turning_point.identified", "pipeline.complete"):
+        assert required in types
+
+    added = [f["data"] for f in frames if f["type"] == "card.added"]
+    assert added[0]["type"] == "story"
+    assert len(added) <= 35
+
+    complete = frames[-1]["data"]
+    emitted_ids = {c["id"] for c in added}
+    assert {c["id"] for c in complete["cards"]} == emitted_ids
+    for link in complete["links"]:
+        assert link["source_card_id"] in emitted_ids and link["target_card_id"] in emitted_ids
+    assert set(complete["trail"]) <= emitted_ids
+    assert complete["turning_point"]["card_id"] in emitted_ids

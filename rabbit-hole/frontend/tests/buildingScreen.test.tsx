@@ -105,11 +105,6 @@ function expectDark() {
   expect(screen.queryByTestId("flow-pane")).toBeNull();
 }
 
-function beamPos() {
-  const el = screen.getByTestId("flashlight-beam");
-  return `${el.dataset.beamX},${el.dataset.beamY}`;
-}
-
 beforeEach(() => {
   stubMatchMedia(false);
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance", "Date"] });
@@ -126,12 +121,12 @@ afterEach(() => {
 });
 
 describe("Property 34: Dark_Screen shows no board content while running", () => {
-  it("renders only the dark screen, status layer and flashlight at the start", () => {
+  it("renders only the dark screen, status layer and search video at the start", () => {
     render(<Host />);
     expectDark();
     expect(screen.getByTestId("building-screen")).toHaveAttribute("data-lit", "false");
     expect(screen.getByTestId("building-screen").style.background).toBe("rgb(5, 5, 5)");
-    expect(screen.getByTestId("flashlight-layer")).toBeInTheDocument();
+    expect(screen.getByTestId("search-video")).toBeInTheDocument();
     expect(screen.getByTestId("status-layer")).toBeInTheDocument();
     expect(screen.queryByTestId("detective-animation")).toBeNull();
   });
@@ -161,32 +156,28 @@ describe("Property 34: Dark_Screen shows no board content while running", () => 
     const layer = screen.getByTestId("status-layer");
     expect(layer.style.zIndex).toBe("10");
     expect(layer.contains(label)).toBe(true);
-    expect(screen.getByTestId("flashlight-layer").contains(label)).toBe(false);
+    expect(screen.getByTestId("search-video").contains(label)).toBe(false);
     expect(contrastRatio(COLORS.amber, "#050505")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(COLORS.grey, "#050505")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#ff8a80", "#050505")).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("beam moves while running", () => {
-    vi.spyOn(Math, "random").mockImplementation(((vals: number[]) => {
-      let i = 0;
-      return () => vals[i++ % vals.length];
-    })([0, 0.2, 0.8, 0.5, 0.9, 0.1]));
+  it("loops the muted search video while running (replaces the moving beam)", () => {
     render(<Host />);
-    const start = beamPos();
-    act(() => void vi.advanceTimersByTime(3000));
-    expect(beamPos()).not.toBe(start);
+    const video = screen.getByTestId("search-video") as HTMLVideoElement;
+    expect(video.loop).toBe(true);
+    expect(video.muted).toBe(true);
+    expect(screen.queryByTestId("flashlight-beam")).toBeNull();
   });
 });
-
 describe("Lights_On_Transition", () => {
-  it("unmounts the flashlight immediately and shows the board with its lighting layers", () => {
+  it("unmounts the search video immediately and shows the board with its lighting layers", () => {
     render(<Host />);
     act(() => {
       st().applySSEEvent({ type: "pipeline.complete", data: result([mkCard("a", "Alice"), mkCard("b", "Bob")]) });
     });
     expect(st().screen).toBe("board");
-    expect(screen.queryByTestId("flashlight-layer")).toBeNull();
+    expect(screen.queryByTestId("search-video")).toBeNull();
     expect(screen.getByTestId("building-screen")).toHaveAttribute("data-lit", "true");
     expect(screen.getByTestId("board")).toBeInTheDocument();
     expect(screen.getByTestId("ambient-dark")).toBeInTheDocument();
@@ -226,23 +217,23 @@ describe("Lights_On_Transition", () => {
   it("reduced motion swaps at once with no animation overlay", () => {
     stubMatchMedia(true);
     render(<Host />);
-    expect(screen.getByTestId("flashlight-layer")).toHaveAttribute("data-static", "true");
+    expect(screen.getByTestId("search-loading-static")).toBeInTheDocument();
+    expect(screen.queryByTestId("search-video")).toBeNull();
     act(() => st().applySSEEvent({ type: "pipeline.complete", data: result([mkCard("a", "Alice")]) }));
     expect(screen.queryByTestId("lights-on-overlay")).toBeNull();
-    expect(screen.queryByTestId("flashlight-layer")).toBeNull();
+    expect(screen.queryByTestId("search-video")).toBeNull();
     expect(screen.getByTestId("board")).toBeInTheDocument();
     expect(screen.getByTestId("overhead-glow")).toBeInTheDocument();
   });
 });
 
 describe("Error handling", () => {
-  it("stays dark, stops the beam, and keeps the message and Back button operable", () => {
+  it("stays dark, removes the search video, and keeps the message and Back button operable", () => {
     render(<Host />);
-    expect(vi.getTimerCount()).toBeGreaterThan(0);
+    expect(screen.getByTestId("search-video")).toBeInTheDocument();
     act(() => st().applySSEEvent({ type: "pipeline.error", data: { message: "Could not fetch article" } }));
     expectDark();
-    expect(screen.queryByTestId("flashlight-layer")).toBeNull();
-    expect(vi.getTimerCount()).toBe(0);
+    expect(screen.queryByTestId("search-video")).toBeNull();
     expect(screen.getByTestId("building-screen")).toHaveAttribute("data-lit", "false");
     expect(screen.queryByTestId("lights-on-overlay")).toBeNull();
     const alert = screen.getByRole("alert");
@@ -276,7 +267,7 @@ describe("Property 35: clues never reach the store or exports", () => {
         fetchMock.mockClear();
 
         const { unmount } = render(<Host />);
-        expect(screen.getByTestId("flashlight-layer")).toBeInTheDocument();
+        expect(screen.getByTestId("search-video")).toBeInTheDocument();
         const cards = names.map((n, i) => mkCard(`c${i}`, n));
         act(() => {
           cards.forEach((c) => st().applySSEEvent({ type: "card.added", data: c } as any));
@@ -309,13 +300,14 @@ describe("Property 35: clues never reach the store or exports", () => {
 });
 
 describe("Property 36: reduced motion freezes the Building_Screen", () => {
-  it("keeps one stationary beam and no timers while running", () => {
+  it("shows a static visual, no video and no timers while running", () => {
     stubMatchMedia(true);
     render(<Host />);
-    const start = beamPos();
+    expect(screen.getByTestId("search-loading-static")).toBeInTheDocument();
+    expect(screen.queryByTestId("search-video")).toBeNull();
     expect(vi.getTimerCount()).toBe(0);
     act(() => void vi.advanceTimersByTime(30_000));
-    expect(beamPos()).toBe(start);
+    expect(screen.getByTestId("search-loading-static")).toBeInTheDocument();
     expectDark();
   });
 });

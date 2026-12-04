@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: rabbithole
+    runtime: docker
+    rootDir: rabbit-hole/backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_API_KEY
+        sync: false
+      - key: SEARCH_API_KEY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://rabbit-hole-fawn-zeta.vercel.app

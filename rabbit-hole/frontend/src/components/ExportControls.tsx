@@ -5,6 +5,7 @@
 import { useRef, useState } from "react";
 import { useSessionStore } from "../store/sessionStore";
 import { COLORS } from "./board/cards/cardStyles";
+import { apiUrl } from "../lib/api";
 
 export function ExportControls() {
   const [pdfLoading, setPdfLoading] = useState(false);
@@ -52,7 +53,7 @@ export function ExportControls() {
         notes: Array.from(state.notes.values()),
       };
 
-      const response = await fetch("/export/pdf", {
+      const response = await fetch(apiUrl("/export/pdf"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

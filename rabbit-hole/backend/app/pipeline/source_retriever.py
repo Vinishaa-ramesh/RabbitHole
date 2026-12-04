@@ -36,6 +36,11 @@ class SourceRetriever:
     async def retrieve(self, search_results: list[SearchResult]) -> list[Source]:
         """Fetch results concurrently (bounded); result order is preserved."""
         semaphore = asyncio.Semaphore(_CONCURRENCY)
+        # One fetch per URL, first occurrence wins, order preserved.
+        unique: dict[str, SearchResult] = {}
+        for r in search_results:
+            unique.setdefault(r.url, r)
+        search_results = list(unique.values())
         async with httpx.AsyncClient(
             follow_redirects=True,
             timeout=_FETCH_TIMEOUT,

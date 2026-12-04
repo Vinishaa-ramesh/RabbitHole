@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import * as fc from "fast-check";
-import { selectFilteredCardIds, type SessionState } from "../src/store/sessionStore";
+import { selectFilteredCardIds, selectSearchResults, type SessionState } from "../src/store/sessionStore";
 import type { Card } from "../src/types";
 
 const TYPES = ["story", "person", "organization", "event", "quote", "document", "question"] as const;
@@ -63,3 +63,25 @@ describe("Property 16: search filter highlights exactly matching cards", () => {
 function base(id: string): Card {
   return { id, type: "event", title: "", body: null, date: null, source_id: "s1", is_turning_point: false, is_ghost: false };
 }
+
+describe("selectSearchResults (refinement 2.1)", () => {
+  it("equals the cards matching query and type, in store order; empty query returns none", () => {
+    fc.assert(
+      fc.property(cardsArb, text, fc.option(fc.constantFrom(...TYPES), { nil: null }), (cards, query, type) => {
+        const results = selectSearchResults(stateOf(cards), query, type);
+        if (query.length === 0) {
+          expect(results).toEqual([]);
+          return;
+        }
+        const q = query.toLowerCase();
+        const expected = cards.filter(
+          (c) =>
+            (type === null || c.type === type) &&
+            (c.title.toLowerCase().includes(q) || (c.body ?? "").toLowerCase().includes(q))
+        );
+        expect(results.map((c) => c.id)).toEqual(expected.map((c) => c.id));
+      }),
+      { numRuns: 100 }
+    );
+  });
+});

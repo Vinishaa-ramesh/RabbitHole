@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import uuid
@@ -11,8 +12,13 @@ from groq import AsyncGroq
 from app.models.schema import RelationshipCategory, Source, StringLink
 from app.pipeline.entity_extractor import Entity
 from app.pipeline.llm_json import chat_json
+from app.pipeline.request_dedupe import RequestDeduper, fingerprint
 
 logger = logging.getLogger(__name__)
+
+LLM_CONCURRENCY = 4
+_NAME_MAX = 200
+_EXCERPT_MAX = 500
 
 _SYSTEM_PROMPT = """\
 You are a relationship extraction assistant. \
@@ -67,17 +73,39 @@ class RelationshipBuilder:
         *,
         request_id: str | None = None,
         session_id: str | None = None,
+        semaphore: asyncio.Semaphore | None = None,
+        deduper: RequestDeduper | None = None,
     ) -> list[StringLink]:
-        """Return StringLink objects for entity pairs with an explicit relationship."""
-        links: list[StringLink] = []
-        # Avoid too many LLM calls — only check adjacent entity pairs.
+        """Return StringLink objects for entity pairs with an explicit relationship.
+
+        Unique LLM calls run concurrently under ``semaphore``; identical
+        prompts share one call via ``deduper``. Output follows pair order.
+        """
+        semaphore = semaphore or asyncio.Semaphore(LLM_CONCURRENCY)
+        deduper = deduper or RequestDeduper()
+        # Avoid too many LLM calls: only check adjacent entity pairs.
         pairs = [
             (entities[i], entities[j])
             for i in range(len(entities))
             for j in range(i + 1, min(i + 3, len(entities)))
         ]
 
-        for entity_a, entity_b in pairs:
+        async def call_llm(user_message: str):
+            async with semaphore:
+                return await chat_json(
+                    self._client,
+                    stage="RelationshipBuilder",
+                    messages=[
+                        {"role": "system", "content": _SYSTEM_PROMPT},
+                        {"role": "user", "content": user_message},
+                    ],
+                    expected=dict,
+                    max_tokens=1024,  # reasoning models spend tokens before the JSON
+                    temperature=0.1,
+                    lenient_keys=["has_relationship", "quoted_sentence", "label", "category"],
+                )
+
+        async def check_pair(entity_a: Entity, entity_b: Entity):
             # Find the most relevant source excerpt for this pair.
             relevant_source: Source | None = None
             for source in sources:
@@ -85,28 +113,27 @@ class RelationshipBuilder:
                 if entity_a.name.lower() in excerpt_lower and entity_b.name.lower() in excerpt_lower:
                     relevant_source = source
                     break
-
             if relevant_source is None:
-                continue
-
+                return None
             user_message = (
-                f"Entity A: {entity_a.name}\n"
-                f"Entity B: {entity_b.name}\n"
-                f"Excerpt: {relevant_source.excerpt}"
+                f"Entity A: {entity_a.name[:_NAME_MAX]}\n"
+                f"Entity B: {entity_b.name[:_NAME_MAX]}\n"
+                f"Excerpt: {(relevant_source.excerpt or '')[:_EXCERPT_MAX]}"
             )
+            data = await deduper.run(
+                fingerprint("RelationshipBuilder", user_message),
+                lambda: call_llm(user_message),
+            )
+            return entity_a, entity_b, relevant_source, data
 
-            data = await chat_json(
-                self._client,
-                stage="RelationshipBuilder",
-                messages=[
-                    {"role": "system", "content": _SYSTEM_PROMPT},
-                    {"role": "user", "content": user_message},
-                ],
-                expected=dict,
-                max_tokens=1024,  # reasoning models spend tokens before the JSON
-                temperature=0.1,
-                lenient_keys=["has_relationship", "quoted_sentence", "label", "category"],
-            )
+        outcomes = await asyncio.gather(*(check_pair(a, b) for a, b in pairs))
+
+        links: list[StringLink] = []
+        seen: set[tuple[str, str, str, str]] = set()
+        for outcome in outcomes:
+            if outcome is None:
+                continue
+            entity_a, entity_b, relevant_source, data = outcome
             if data is None:
                 logger.warning(
                     "RelationshipBuilder: no usable LLM output for pair; skipping "
@@ -114,7 +141,6 @@ class RelationshipBuilder:
                     len(entity_a.name), len(entity_b.name),
                 )
                 continue
-
             quote = data.get("quoted_sentence")
             label = data.get("label")
             if not isinstance(label, str) or not label.strip():
@@ -127,6 +153,10 @@ class RelationshipBuilder:
                 and quote.strip()
                 and quote in relevant_source.excerpt
             ):
+                key = (entity_a.name, entity_b.name, relevant_source.id, quote)
+                if key in seen:
+                    continue
+                seen.add(key)
                 # Placeholder card ids are entity names; the orchestrator
                 # reconciles them with actual Card ids.
                 category = _resolve_category(
@@ -144,5 +174,4 @@ class RelationshipBuilder:
                         category=category,
                     )
                 )
-
         return links

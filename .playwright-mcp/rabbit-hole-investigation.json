@@ -1,0 +1,852 @@
+{
+  "cards": [
+    {
+      "id": "4f384db1-9625-44ce-9424-88c0f7416426",
+      "type": "story",
+      "title": "Original Story",
+      "body": "In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a Citrix remote access portal that lacked multi-factor authentication. The ALPHV/BlackCat ransomware group claimed responsibility, and UnitedHealth later confirmed it paid a ransom o",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 690,
+        "y": 465
+      }
+    },
+    {
+      "id": "8261b9ce-cb6e-4103-9675-748d91c17d30",
+      "type": "organization",
+      "title": "Change Healthcare",
+      "body": "a subsidiary of UnitedHealth Group that was breached by hackers",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "18ee04cc-d330-4a3f-ad2e-971a8f75a19c",
+        "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+        "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+        "dfeef07b-4ee6-4fc8-8260-d4f516425157",
+        "ce17390d-efc5-4e9b-9f3f-763b7ba10c7e",
+        "3b72e70d-c157-4ea7-938a-3be075a364f3",
+        "6b9fd904-9817-47b3-9296-07115edbe677",
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+        "99410508-9486-4160-90d9-00d4aab0e787",
+        "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6",
+        "62c2691d-dd15-4f1e-acc2-9e6acbbc3841",
+        "e6660cd8-616d-4bee-9bee-686e71c50e7d",
+        "88e4f9e1-e992-4cbc-9d8f-97274bbfab4f",
+        "236989dc-f473-4543-bd00-8ba9e3f4f99a",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "c8d97509-b364-460b-8cab-ca9ac6694771",
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5",
+        "0c0bad21-ccd5-4171-af29-6e466a504e9a",
+        "1dc9f1ab-9e37-4bb2-830c-ec38bdf65296"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 715,
+        "y": 32
+      }
+    },
+    {
+      "id": "0c401305-88d3-4242-b5eb-14d7fce53488",
+      "type": "organization",
+      "title": "UnitedHealth Group",
+      "body": "parent company of Change Healthcare that paid a ransom",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "18ee04cc-d330-4a3f-ad2e-971a8f75a19c",
+        "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+        "3b72e70d-c157-4ea7-938a-3be075a364f3",
+        "6b9fd904-9817-47b3-9296-07115edbe677",
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+        "99410508-9486-4160-90d9-00d4aab0e787",
+        "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "c8d97509-b364-460b-8cab-ca9ac6694771",
+        "b43af135-565c-4b6f-84c0-e91fa79f812e",
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 298,
+        "y": 588
+      }
+    },
+    {
+      "id": "e8c0375a-d2a8-435e-bc78-4178c0a0b9d1",
+      "type": "organization",
+      "title": "ALPHV/BlackCat",
+      "body": "ransomware group that claimed responsibility for the breach",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 966,
+        "y": 779
+      }
+    },
+    {
+      "id": "fd4797ba-c7da-4224-a0f6-bd781da5aabe",
+      "type": "organization",
+      "title": "UnitedHealth",
+      "body": "company that confirmed it paid a $22 million ransom",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+        "18ee04cc-d330-4a3f-ad2e-971a8f75a19c",
+        "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+        "dfeef07b-4ee6-4fc8-8260-d4f516425157",
+        "3b72e70d-c157-4ea7-938a-3be075a364f3",
+        "6b9fd904-9817-47b3-9296-07115edbe677",
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+        "99410508-9486-4160-90d9-00d4aab0e787",
+        "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6",
+        "495a9b73-c708-4c60-87f1-948ad1b909f6",
+        "e6660cd8-616d-4bee-9bee-686e71c50e7d",
+        "236989dc-f473-4543-bd00-8ba9e3f4f99a",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "c8d97509-b364-460b-8cab-ca9ac6694771",
+        "b43af135-565c-4b6f-84c0-e91fa79f812e",
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5",
+        "0a3c2cc9-bb13-482d-bedb-010832b3797a",
+        "326dc64e-b540-4687-ac81-a435501307b3",
+        "1dc9f1ab-9e37-4bb2-830c-ec38bdf65296"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 983,
+        "y": 162
+      }
+    },
+    {
+      "id": "7dab0067-d1c2-4476-b54f-e4c32447b1a8",
+      "type": "organization",
+      "title": "American Hospital Association",
+      "body": "responded to the outage affecting pharmacies and hospitals",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 692,
+        "y": 867
+      }
+    },
+    {
+      "id": "b6c53a90-f655-4cbe-a3ad-676f83d5e10b",
+      "type": "person",
+      "title": "Andrew Witty",
+      "body": "UnitedHealth CEO who testified before Congress in May 2024",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+        "99410508-9486-4160-90d9-00d4aab0e787",
+        "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+        "495a9b73-c708-4c60-87f1-948ad1b909f6",
+        "e6660cd8-616d-4bee-9bee-686e71c50e7d",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "c8d97509-b364-460b-8cab-ca9ac6694771",
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5",
+        "0a3c2cc9-bb13-482d-bedb-010832b3797a",
+        "326dc64e-b540-4687-ac81-a435501307b3",
+        "1dc9f1ab-9e37-4bb2-830c-ec38bdf65296"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": -37,
+        "y": 465
+      }
+    },
+    {
+      "id": "1c0f88f4-c23f-4685-b8d3-f38ec7c661e0",
+      "type": "document",
+      "title": "United States",
+      "body": "the outage disrupted pharmacies and hospitals across the country",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": {
+        "image_id": "lonWEaroPN9rhxkzWO6PQg",
+        "kind": "photo",
+        "entity_name": "United States",
+        "credit": "Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion. / Wikimedia Commons",
+        "licence": "Public domain",
+        "source_page_url": "https://en.wikipedia.org/wiki/United_States",
+        "origin_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/330px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "retrieved_at": "2026-12-04T20:41:59.098318+00:00"
+      },
+      "additional_source_ids": [
+        "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+        "560217f0-be03-417f-99bf-ca1891b13836",
+        "236989dc-f473-4543-bd00-8ba9e3f4f99a",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 663,
+        "y": -725
+      }
+    },
+    {
+      "id": "3285c19a-d265-4b86-aaf1-331aa844ec27",
+      "type": "organization",
+      "title": "Congress",
+      "body": "UnitedHealth CEO testified before Congress",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": {
+        "image_id": "egVa9CMo-tzp7pprwiEy5Q",
+        "kind": "logo",
+        "entity_name": "Congress",
+        "credit": "Snikkers / Anefo / Wikimedia Commons",
+        "licence": "CC0",
+        "source_page_url": "https://en.wikipedia.org/wiki/Congress",
+        "origin_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Europa_Congres_Ridderzaal_Den_Haag._Overzicht%2C_Bestanddeelnr_902-7379.jpg/330px-Europa_Congres_Ridderzaal_Den_Haag._Overzicht%2C_Bestanddeelnr_902-7379.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "retrieved_at": "2026-12-04T20:41:59.042361+00:00"
+      },
+      "additional_source_ids": [
+        "e6660cd8-616d-4bee-9bee-686e71c50e7d",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "c8d97509-b364-460b-8cab-ca9ac6694771",
+        "1dc9f1ab-9e37-4bb2-830c-ec38bdf65296"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 131,
+        "y": 47
+      }
+    },
+    {
+      "id": "33b7440f-5ab3-45ae-be32-b226cd3af456",
+      "type": "event",
+      "title": "Citrix remote access portal",
+      "body": "the portal used by hackers that lacked multi-factor authentication",
+      "date": null,
+      "source_id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "is_turning_point": true,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5",
+        "0c0bad21-ccd5-4171-af29-6e466a504e9a"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1383,
+        "y": 1344
+      }
+    },
+    {
+      "id": "25e2ef33-f066-4242-b9ec-b579bf36b414",
+      "type": "person",
+      "title": "hackers",
+      "body": "hackers who gained access to some of its systems",
+      "date": null,
+      "source_id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "18ee04cc-d330-4a3f-ad2e-971a8f75a19c",
+        "6b9fd904-9817-47b3-9296-07115edbe677",
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+        "99410508-9486-4160-90d9-00d4aab0e787",
+        "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "0a3c2cc9-bb13-482d-bedb-010832b3797a",
+        "326dc64e-b540-4687-ac81-a435501307b3",
+        "0c0bad21-ccd5-4171-af29-6e466a504e9a"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 748,
+        "y": -390
+      }
+    },
+    {
+      "id": "41733783-5653-4d41-bd13-3ea51e7e404c",
+      "type": "event",
+      "title": "cyberattack",
+      "body": "cyberattack on a unit of UnitedHealth",
+      "date": "2024-02-23",
+      "source_id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "dfeef07b-4ee6-4fc8-8260-d4f516425157",
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6",
+        "e6660cd8-616d-4bee-9bee-686e71c50e7d",
+        "88e4f9e1-e992-4cbc-9d8f-97274bbfab4f",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "c8d97509-b364-460b-8cab-ca9ac6694771",
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": -440,
+        "y": 237
+      }
+    },
+    {
+      "id": "ae5af27b-0ecb-4f3e-8279-03ff4ffcf3b3",
+      "type": "event",
+      "title": "Wednesday",
+      "body": "company became aware of the cyberattack Wednesday",
+      "date": "2024-02-23",
+      "source_id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+        "99410508-9486-4160-90d9-00d4aab0e787",
+        "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+        "236989dc-f473-4543-bd00-8ba9e3f4f99a",
+        "f5bd347d-707b-4441-bb0e-44101ed6933f",
+        "8d19c1a2-4175-4bfe-916e-37fcaa268da5"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1873,
+        "y": -198
+      }
+    },
+    {
+      "id": "7a5d84a0-32ec-4095-aa51-9fb653f7cef6",
+      "type": "event",
+      "title": "prescriptions",
+      "body": "individuals paying out of pocket for prescriptions",
+      "date": "2025-07-15",
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+        "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906",
+        "0c0bad21-ccd5-4171-af29-6e466a504e9a"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 337,
+        "y": 1601
+      }
+    },
+    {
+      "id": "dcb3687d-bad0-45d7-b64c-3963a0028ca8",
+      "type": "organization",
+      "title": "pharmacies",
+      "body": "Pharmacies across the United States are reporting difficulty getting prescriptions",
+      "date": null,
+      "source_id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": {
+        "image_id": "PSegTRrGcswkerP--s11rA",
+        "kind": "logo",
+        "entity_name": "pharmacies",
+        "credit": "Daniel Stockman / Wikimedia Commons",
+        "licence": "CC BY-SA 2.0",
+        "source_page_url": "https://en.wikipedia.org/wiki/Pharmacy_(shop)",
+        "origin_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Pharmacie%2C_Paris_2010.jpg/330px-Pharmacie%2C_Paris_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "retrieved_at": "2026-12-04T20:41:59.599185+00:00"
+      },
+      "additional_source_ids": [
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6",
+        "62c2691d-dd15-4f1e-acc2-9e6acbbc3841",
+        "236989dc-f473-4543-bd00-8ba9e3f4f99a",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 387,
+        "y": 153
+      }
+    },
+    {
+      "id": "3ca3a0d6-7f18-45d4-a157-b75e681a0e9d",
+      "type": "event",
+      "title": "ransomware attack",
+      "body": "Change Healthcare was down as a result of a ransomware attack",
+      "date": "2025-07-15",
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "760c6533-35a2-47c8-b7c7-65c7b323d102",
+        "a8408eea-f6ab-45aa-b098-f7ad6e497457",
+        "954730f4-6c26-4c15-84ae-ccb1beb546de",
+        "8911390e-5209-4319-baba-e1ef8951de1c"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 184,
+        "y": -700
+      }
+    },
+    {
+      "id": "34448f67-9022-4dc5-8424-e82ffbbd3e03",
+      "type": "organization",
+      "title": "hospitals",
+      "body": "Hospitals that couldn’t file claims",
+      "date": null,
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": {
+        "image_id": "Ph42y1EG5wbxHZbpHYevrg",
+        "kind": "logo",
+        "entity_name": "hospitals",
+        "credit": "H501zalc / Wikimedia Commons",
+        "licence": "CC BY-SA 3.0",
+        "source_page_url": "https://en.wikipedia.org/wiki/Hospital",
+        "origin_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital-de-Bellvitge.jpg/330px-Hospital-de-Bellvitge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "retrieved_at": "2026-12-04T20:41:59.599476+00:00"
+      },
+      "additional_source_ids": [
+        "00eb958d-cda9-45ab-b59b-3d019bb20657",
+        "4485b53b-5ee2-43ce-b703-a29e75930fb3",
+        "560217f0-be03-417f-99bf-ca1891b13836",
+        "0f2e6dd0-df16-4991-8721-6882e0ad9da3"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1288,
+        "y": 1061
+      }
+    },
+    {
+      "id": "ecec3708-f08d-4b7b-abd6-88756455bb53",
+      "type": "event",
+      "title": "Thursday",
+      "body": "regulatory filing Thursday",
+      "date": "2024-02-23",
+      "source_id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "18ee04cc-d330-4a3f-ad2e-971a8f75a19c",
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1662,
+        "y": -137
+      }
+    },
+    {
+      "id": "717a7604-aada-459e-b9fb-33306e22b26e",
+      "type": "event",
+      "title": "regulatory filing",
+      "body": "company said in a regulatory filing Thursday",
+      "date": "2024-02-23",
+      "source_id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+        "839f0cf8-f0e0-4aaf-9a41-b8f49f149906"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1701,
+        "y": 1015
+      }
+    },
+    {
+      "id": "1c4debb0-c9fa-4147-afe4-aeb1fd0ba5ec",
+      "type": "organization",
+      "title": "healthcare providers",
+      "body": "hit healthcare providers across the nation",
+      "date": null,
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [
+        "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6"
+      ],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 790,
+        "y": 1162
+      }
+    },
+    {
+      "id": "91731fe8-3ac7-4eb6-988d-b3b72acc9b47",
+      "type": "event",
+      "title": "February 21st",
+      "body": "On February 21st, an unnatural disaster hit healthcare providers across the nation",
+      "date": "2025-07-15",
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": -384,
+        "y": 745
+      }
+    },
+    {
+      "id": "151284c3-6fae-4221-85f3-cae9e1924261",
+      "type": "organization",
+      "title": "healthcare practices",
+      "body": "healthcare practices unable to pay their staff",
+      "date": null,
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1237,
+        "y": -196
+      }
+    },
+    {
+      "id": "1ef9404e-da78-49af-87bb-e316fafbf230",
+      "type": "organization",
+      "title": "CHC",
+      "body": "Change Healthcare (CHC)",
+      "date": null,
+      "source_id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "is_turning_point": false,
+      "is_ghost": false,
+      "image": null,
+      "additional_source_ids": [],
+      "claim_classification": null,
+      "competing_accounts": [],
+      "position": {
+        "x": 1474,
+        "y": 250
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "id": "c4e333ea-f8d5-4f09-931d-f1843b88f9d2",
+      "url": "user-input",
+      "excerpt": "In February 2024, hackers breached Change Healthcare, a subsidiary of UnitedHealth Group, using stolen credentials on a Citrix remote access portal that lacked multi-factor authentication. The ALPHV/BlackCat ransomware group claimed responsibility, and UnitedHealth later confirmed it paid a ransom of 22 million dollars. The outage disrupted pharmacies and hospitals across the United States, and the American Hospital Association and the Department of Health and Human Services responded. UnitedHea",
+      "publication_date": null
+    },
+    {
+      "id": "e4a6ab6b-eb94-4346-9a69-21e3e9e115c0",
+      "url": "https://www.youtube.com/watch?v=p_-DbYvPdCI",
+      "excerpt": "About\nPress\nCopyright\nContact us\nCreator\nAdvertise\nDevelopers\nTerms\nPrivacy\nPolicy & Safety\nHow YouTube works\nTest new features\n© 2026 Google LLC",
+      "publication_date": "2026-08-03"
+    },
+    {
+      "id": "18ee04cc-d330-4a3f-ad2e-971a8f75a19c",
+      "url": "https://me.pcmag.com/en/security/24263/heres-what-hackers-stole-from-users-of-change-healthcare",
+      "excerpt": "The hackers behind a February breach of UnitedHealth Group subsidiary Change Healthcare appear to have stolen a huge trove of sensitive information.\nChange Healthcare on Thursday published an official notice about the hack, which may have affected \"a third\" of Americans. The company isn't offering an exact count of the number of affected consumers but admits the hackers stole a \"substantial quantity of data.\"\nIt's also unclear what kind of data was looted. But the company says the stolen informa",
+      "publication_date": "2024-06-21"
+    },
+    {
+      "id": "07f195fb-309f-4b4e-ad1a-a25da49d322d",
+      "url": "https://www.corvusinsurance.com/blog/change-healthcare-hack-what-this-means-for-healthcare",
+      "excerpt": "Change Healthcare Hack: Everything You Need To Know\nOn February 21st, an unnatural disaster hit healthcare providers across the nation. The fallout: Hospitals that couldn’t file claims, healthcare practices unable to pay their staff, and individuals paying out of pocket for prescriptions.\nChange Healthcare (CHC), a healthcare technology and business management vendor, was down as a result of a ransomware attack. UnitedHealth Group, which acquired Change Healthcare in 2022, announced they discove",
+      "publication_date": "2025-07-15"
+    },
+    {
+      "id": "dfeef07b-4ee6-4fc8-8260-d4f516425157",
+      "url": "https://qz.com/unitedhealth-ransom-cyberattack-1851428905",
+      "excerpt": "UnitedHealth $UNH Group, the parent company of the largest health insurer in the U.S., confirmed this week that it paid a ransom in relation to a cyberattack on its subsidiary Change Healthcare earlier this year.\nThe company said that the compromised data \"could cover a substantial portion of people in America\"\n“A ransom was paid as part of the company’s commitment to do all it could to protect patient data from disclosure,” a United spokesperson told Quartz and other media outlets in an emailed",
+      "publication_date": "2024-04-23"
+    },
+    {
+      "id": "ce17390d-efc5-4e9b-9f3f-763b7ba10c7e",
+      "url": "https://fortune.com/2024/04/23/change-healthcare-cyberattack-unitedhealth-hack-ransomware",
+      "excerpt": "In early March, Joe Martin, the owner of Function Better, a physical therapy clinic in Yorkville, N.Y., looked at his business bank account and thought he’d been hacked. After more than 22 years in operation, Martin, an orthopedic clinical specialist, had a good sense of the revenue that came in the door each week, and so he was alarmed when his statement showed the account had been severely depleted.\nMartin hadn’t been hacked, but Change Healthcare—the clearinghouse that touches from one-third ",
+      "publication_date": "2024-04-23"
+    },
+    {
+      "id": "3b72e70d-c157-4ea7-938a-3be075a364f3",
+      "url": "https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack",
+      "excerpt": "Nebraska AG’s Lawsuit Against Change Healthcare Survives Motion to Dismiss\nA lawsuit filed by Nebraska Attorney General Mike Hilgers over the 2024 Change Healthcare data breach has been allowed to proceed after surviving a motion to dismiss. The lawsuit was filed in Lancaster County District Court in December 2024, naming Change Healthcare, UnitedHealth Group, and Optum as defendants. The lawsuit alleged the defendants violated Nebraska’s consumer protection, data privacy, and security laws.\nThe",
+      "publication_date": "2025-11-17"
+    },
+    {
+      "id": "760c6533-35a2-47c8-b7c7-65c7b323d102",
+      "url": "https://www.investing.com/news/stock-market-news/seiko-endures-major-data-breach-implements-robust-cybersecurity-measures-93CH-3210602",
+      "excerpt": "Renowned Japanese watchmaker Seiko has suffered a major data breach following a ransomware attack by the BlackCat and ALPHV cybercriminal group. The breach, which was first detected in July 2023, led to the theft of over 2Tb of sensitive data, including employee records, production technology insights, management meeting recordings, emails, and passport copies.\nFollowing the company's refusal to meet extortion demands, the cybercriminals made all the stolen data publicly available on a Tor-based",
+      "publication_date": "2023-10-26"
+    },
+    {
+      "id": "a8408eea-f6ab-45aa-b098-f7ad6e497457",
+      "url": "https://ca.investing.com/news/stock-market-news/seiko-endures-major-data-breach-implements-robust-cybersecurity-measures-93CH-3151973",
+      "excerpt": "Renowned Japanese watchmaker Seiko has suffered a major data breach following a ransomware attack by the BlackCat and ALPHV cybercriminal group. The breach, which was first detected in July 2023, led to the theft of over 2Tb of sensitive data, including employee records, production technology insights, management meeting recordings, emails, and passport copies.\nFollowing the company's refusal to meet extortion demands, the cybercriminals made all the stolen data publicly available on a Tor-based",
+      "publication_date": "2023-10-26"
+    },
+    {
+      "id": "954730f4-6c26-4c15-84ae-ccb1beb546de",
+      "url": "https://in.investing.com/news/seiko-endures-major-data-breach-implements-robust-cybersecurity-measures-93CH-3869167",
+      "excerpt": "Renowned Japanese watchmaker Seiko has suffered a major data breach following a ransomware attack by the BlackCat and ALPHV cybercriminal group. The breach, which was first detected in July 2023, led to the theft of over 2Tb of sensitive data, including employee records, production technology insights, management meeting recordings, emails, and passport copies.\nFollowing the company's refusal to meet extortion demands, the cybercriminals made all the stolen data publicly available on a Tor-based",
+      "publication_date": "2023-10-26"
+    },
+    {
+      "id": "8911390e-5209-4319-baba-e1ef8951de1c",
+      "url": "https://uk.investing.com/news/stock-market-news/seiko-endures-major-data-breach-implements-robust-cybersecurity-measures-93CH-3207559",
+      "excerpt": "Renowned Japanese watchmaker Seiko has suffered a major data breach following a ransomware attack by the BlackCat and ALPHV cybercriminal group. The breach, which was first detected in July 2023, led to the theft of over 2Tb of sensitive data, including employee records, production technology insights, management meeting recordings, emails, and passport copies.\nFollowing the company's refusal to meet extortion demands, the cybercriminals made all the stolen data publicly available on a Tor-based",
+      "publication_date": "2023-10-26"
+    },
+    {
+      "id": "7882d59b-ac0b-49aa-afe4-94558b89282b",
+      "url": "https://breached.company/blackcat-alphv-a-new-age-ransomware-threat",
+      "excerpt": "BlackCat, also known as ALPHV or Noberus, emerged in November 2021 as a ransomware-as-a-service (RaaS) operation. The group responsible for exploiting BlackCat ransomware is considered a significant threat in the cybercriminal world. This article examines the history, tactics, and impact of the BlackCat/ALPHV ransomware group.\nBlackCat / ALPHV: A New Age Ransomware Menace — Introduction: BlackCat, also known as ALPHV, represents a sophisticated and formidable force in the cybercriminal world. Em",
+      "publication_date": "2024-10-02"
+    },
+    {
+      "id": "6b9fd904-9817-47b3-9296-07115edbe677",
+      "url": "https://www.itpro.com/security/ransomware/unitedhealth-group-admits-to-paying-ransom-after-change-healthcare-cyber-attack",
+      "excerpt": "UnitedHealth Group admits to paying ransom after Change Healthcare cyber attack\nUnitedHealth Group, the parent company of Change Healthcare, has confirmed it paid the ransom to protect millions of potentially exposed customers\nUnitedHealth Group has admitted it paid a ransom to threat actors who exfiltrated patient data in a breach affecting its subsidiary Change Healthcare.\nThe major US healthcare provider said in a statement on 22 April that hackers were able to access sensitive data associate",
+      "publication_date": "2024-04-23"
+    },
+    {
+      "id": "599b75d9-bc49-46f4-8fd4-3858b28994d5",
+      "url": "https://www.cnbc.com/amp/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html",
+      "excerpt": "UnitedHealth CEO tells lawmakers the company paid hackers a $22 million ransom\n- Senators questioned UnitedHealth Group CEO Andrew Witty on Wednesday about a cyberattack on its subsidiary Change Healthcare.\n- The fallout from the attack temporarily left many doctors without a way to fill prescriptions or get paid for their services.\n- During the hearing, Witty said UnitedHealth paid a ransom of $22 million to the cybercriminals.\n- \"To all those impacted, let me be very clear: I am deeply, deeply",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "b74e54f1-4cf1-4333-92b7-6929b9317db6",
+      "url": "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?msockid=0168809982a86f362c7f965083396e31",
+      "excerpt": "UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance.\nChange Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "99410508-9486-4160-90d9-00d4aab0e787",
+      "url": "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html",
+      "excerpt": "UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance.\nChange Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "feb3c83e-ee28-4af1-946a-1954e7eb8969",
+      "url": "https://www.cnbc.com/2024/05/01/unitedhealth-ceo-says-company-paid-hackers-22-million-ransom.html?par=OTS&doc=107408520",
+      "excerpt": "UnitedHealth Group CEO Andrew Witty confirmed for the first time that the company paid a $22 million ransom to hackers who breached its subsidiary Change Healthcare and caused widespread fallout across the health-care sector. Witty's comments were made during a Wednesday hearing before the U.S. Senate Committee on Finance.\nChange Healthcare provides payment, revenue management and other solutions like e-prescription software. The company disconnected affected systems when the threat was detected",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "e0c39819-9ccc-4e0c-928c-b385d8f7c3b6",
+      "url": "https://therecord.media/healthcare-industry-needs-relief-after-change-cyber-incident-hospital-association",
+      "excerpt": "Industry in need of ‘immediate relief’ following cyberattack on Change Healthcare, hospital group says\nThe American Hospital Association is accusing the parent company of Change Healthcare — which for two weeks has dealt with a cybersecurity incident that has caused disruptions at pharmacies nationwide — of failing to adequately address the issues healthcare providers face getting reimbursed for services as a result of the attack.\nOn Friday, UnitedHealth Group, which owns Change Healthcare, roll",
+      "publication_date": "2024-03-04"
+    },
+    {
+      "id": "c5098e8f-eac4-42fb-83aa-492467c6bf67",
+      "url": "https://www.aha.org/news/headline/2024-07-25-crowdstrike-posts-preliminary-post-incident-report-recent-global-it-outage",
+      "excerpt": "CrowdStrike posts preliminary post-incident report on recent global IT outage\nThe cybersecurity firm CrowdStrike July 24 posted online a preliminary post-incident report  following a non-malicious global technology outage which began July 19 and affected many industries, including health care. The outage, which was caused by an undetected error in a rapid response content configuration update to CrowdStrike’s Falcon platform, impacted millions of Microsoft computers and had varying effects on ho",
+      "publication_date": "2024-07-25"
+    },
+    {
+      "id": "00eb958d-cda9-45ab-b59b-3d019bb20657",
+      "url": "https://www.the-independent.com/news/ap-kentucky-new-york-buffalo-american-hospital-association-b2582836.html",
+      "excerpt": "Tech outage halts surgeries, medical treatments across the US\nA global technology outage has curtailed treatment at hospitals across the country\n- Bookmark\nBecome an Independent member to bookmark this article\nWant to bookmark your favourite articles and stories to read or reference later? Start your Independent Membership today.\nJoin today\nAlready a member? Log in\nAlison Baulos says her 73-year-old father was about to head to a Kentucky hospital for open-heart surgery when it was abruptly cance",
+      "publication_date": "2024-07-19"
+    },
+    {
+      "id": "4485b53b-5ee2-43ce-b703-a29e75930fb3",
+      "url": "https://www.the-independent.com/topic/american-hospital-association",
+      "excerpt": "News A large US health care tech company was hacked. It's leading to billing delays and security concerns\nNews Rural hospitals are closing maternity wards. People are seeking options to give birth closer to home",
+      "publication_date": "2022-05-01"
+    },
+    {
+      "id": "62c2691d-dd15-4f1e-acc2-9e6acbbc3841",
+      "url": "https://www.maine.gov/dhhs/news/mainecare-announces-interim-payments-local-pharmacies-during-vendor-network-disruption-mon-03042024-1200",
+      "excerpt": "Plans to temporarily pay independent and safety-net pharmacies to support MaineCare members' access to medications in response to Change Healthcare outage\nAUGUSTA– The Department of Health and Human Services (DHHS) announced today that it has developed an interim payment system for independent and safety net pharmacies in response to the continued disruption of the pharmacy claims system for MaineCare, Maine’s Medicaid program.\nThis disruption results from a cybersecurity issue affecting Change ",
+      "publication_date": "2024-03-04"
+    },
+    {
+      "id": "560217f0-be03-417f-99bf-ca1891b13836",
+      "url": "https://abcnews.com/Health/12-major-hospitals-health-systems-affected-global-outage/story?id=112103722",
+      "excerpt": "At least 12 major hospitals, health systems affected by global IT outage\nSome hospitals opted to cancel elective and non-emergency surgeries.\nHospitals and health systems across the United States were among the industries affected by the global IT outage on Friday morning.\nThe outages, which stalled internal and external systems on Microsoft-based computers, were caused by a faulty update from CrowdStrike -- an American cybersecurity technology firm that provides cloud workload protection, threa",
+      "publication_date": "2024-07-19"
+    },
+    {
+      "id": "0f2e6dd0-df16-4991-8721-6882e0ad9da3",
+      "url": "https://www.cnbc.com/2025/04/28/oracle-engineers-caused-days-long-software-outage-at-us-hospitals.html?msockid=2a36c6157abc6e970e9ad0c27bdf6f0f",
+      "excerpt": "Oracle engineers mistakenly triggered a five-day software outage at a number of Community Health Systems hospitals, causing the facilities to temporarily return to paper-based patient records.\nCHS told CNBC that the outage involving Oracle Health, the company's electronic health record (EHR) system, affected \"several\" hospitals, leading them to activate \"downtime procedures.\" Trade publication Becker's Hospital Review reported that 45 hospitals were hit.\nThe outage began on April 23, after engin",
+      "publication_date": "2025-04-28"
+    },
+    {
+      "id": "495a9b73-c708-4c60-87f1-948ad1b909f6",
+      "url": "https://www.axios.com/2025/05/13/unitedhealth-group-ceo-andrew-witty-brian-thompson",
+      "excerpt": "Driving the news: Andrew Witty — who became CEO in 2021 — is leaving immediately \"for personal reasons,\" the company said Tuesday in a statement.\n- Chairman Steve Hemsley is returning to the company as CEO after serving in the role from 2006-17. He will remain chairman.\n- The announcement was paired with the suspension of the company's earnings guidance.\nThe big picture: Witty was at the helm when UnitedHealthcare CEO Brian Thompson was shot and killed on a sidewalk outside of a Manhattan hotel.",
+      "publication_date": "2025-05-13"
+    },
+    {
+      "id": "e6660cd8-616d-4bee-9bee-686e71c50e7d",
+      "url": "https://www.drugtopics.com/view/unitedhealth-ceo-testifies-before-congress-on-change-healthcare-cyberattack",
+      "excerpt": "UnitedHealth CEO Testifies Before Congress on Change Healthcare Cyberattack\nIn a testimony to the Senate Finance Committee, Andrew Witty discussed what led to the February Change Healthcare cyberattack and the organization’s response.\nDuring a Congressional hearing, UnitedHealth CEO Andrew Witty fielded questions from a series of senators on the February Change Healthcare cyberattack. The conversation mainly revolved around multi-factor authentication (MFA), interest-free loans given to health c",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "88e4f9e1-e992-4cbc-9d8f-97274bbfab4f",
+      "url": "https://www.pymnts.com/news/security-and-risk/2024/unitedhealth-ceo-andrew-witty-to-testify-before-congress-on-cyberattack",
+      "excerpt": "The Senate hearing is titled “Hacking America’s Health Care: Assessing the Change Healthcare Cyber Attack and What’s Next,” while the House hearing is called “Examining the Change Healthcare Cyberattack.”\nWhen announcing the upcoming House hearing, House Energy and Commerce Committee Chair Cathy McMorris Rodgers (R-Wash.) and Subcommittee on Oversight and Investigations Chair Morgan Griffith (R-Va.) said in an April 19 press release that they “look forward to learning more on what happened in th",
+      "publication_date": "2024-04-29"
+    },
+    {
+      "id": "508f4cb7-6777-4bd4-bf03-5711267abb06",
+      "url": "https://www.youtube.com/watch?v=KMW0ZetZuxk",
+      "excerpt": "About\nPress\nCopyright\nContact us\nCreator\nAdvertise\nDevelopers\nTerms\nPrivacy\nPolicy & Safety\nHow YouTube works\nTest new features\n© 2026 Google LLC",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "236989dc-f473-4543-bd00-8ba9e3f4f99a",
+      "url": "https://finance.yahoo.com/news/1-unitedhealths-change-healthcare-network-210854577.html",
+      "excerpt": "(Adds details of more companies reporting problems)\nBy Raphael Satter and Sriparna Roy\nWASHINGTON, Feb 22 (Reuters) - Pharmacies across the United States are experiencing disruptions following a hack at UnitedHealth's technology unit, Change Healthcare, several pharmacy chains said in statements and on social media.\nThe problems began on Wednesday after a \"suspected nation-state associated cybersecurity threat actor\" gained access to Change Healthcare's information technology systems, UnitedHeal",
+      "publication_date": "2024-02-22"
+    },
+    {
+      "id": "c3a9ddb7-41a5-445c-be39-decea9d2c17c",
+      "url": "https://www.wdsu.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796",
+      "excerpt": "Pharmacies across US having trouble processing some prescriptions because of cyberattack\nPharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth.\nThe company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. Th",
+      "publication_date": "2024-02-23"
+    },
+    {
+      "id": "839f0cf8-f0e0-4aaf-9a41-b8f49f149906",
+      "url": "https://www.wbaltv.com/article/pharmacies-across-us-trouble-processing-prescriptions-cyberattack/46927796",
+      "excerpt": "Pharmacies across US having trouble processing some prescriptions because of cyberattack\nPharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth.\nThe company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. Th",
+      "publication_date": "2024-02-23"
+    },
+    {
+      "id": "0b50d1aa-8d06-4cdd-9de5-43b7f2bab423",
+      "url": "https://abc7.com/post/unitedhealth-change-healthcare-cyberattack-pharmacy-outage/14460194",
+      "excerpt": "Pharmacies across the United States are reporting that they are having difficulty getting prescriptions to patients because of a cyberattack on a unit of UnitedHealth.\nThe company said in a regulatory filing Thursday its Change Healthcare business, which processes prescriptions to insurance for tens of thousands of pharmacies nationwide, was compromised by hackers who gained access to some of its systems. The company became aware of the cyberattack Wednesday, and, in a separate statement, said i",
+      "publication_date": "2024-02-23"
+    },
+    {
+      "id": "f5bd347d-707b-4441-bb0e-44101ed6933f",
+      "url": "https://finance.yahoo.com/video/unitedhealth-ceos-testimony-congress-hack-210128390.html",
+      "excerpt": "UnitedHealth Group (UNH) CEO Andrew Witty appeared before Congress on Wednesday to testify on the cyberattack that targeted the health insurance provider's subsidiary Change Healthcare. Witty made the executive decision to pay a ransom after hackers made off with a substantial amount of confidential user data.\nYahoo Finance Health Reporter Anjalee Khemlani breaks down the latest news from the Capitol Hill hearing and the broader fallout from the hack.\nFor more expert insight and the latest marke",
+      "publication_date": "2024-05-01"
+    },
+    {
+      "id": "c8d97509-b364-460b-8cab-ca9ac6694771",
+      "url": "https://www.medicaleconomics.com/view/unitedhealth-ceo-to-testify-in-house-committee-about-change-healthcare-cyberattack",
+      "excerpt": "UnitedHealth CEO to testify in House committee about Change Healthcare cyberattack\nEnergy & Commerce Committee announces hearing on May 1.\nUnitedHealth Group Inc. CEO Andrew Witty will appear before Congress to discuss the cyberattack on subsidiary Change Healthcare that continues to affect the U.S. health care system.\nHouse of Representatives Energy and Commerce Committee Chair Rep. Cathy McMorris Rodgers (R-Washington) and Oversight and Investigations Subcommittee Chair Rep. Morgan Griffith (R",
+      "publication_date": "2024-04-19"
+    },
+    {
+      "id": "b43af135-565c-4b6f-84c0-e91fa79f812e",
+      "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-01-22-uhg-provides-testimony-for-house-energy-commerce-ways-means-committee-hearings.html",
+      "excerpt": "Today, UnitedHealth Group Chairman and CEO Stephen J. Hemsley will testify before both the House Energy & Commerce and Ways & Means Committees, discussing solutions to make high-quality health care easier to find, simpler to navigate and, most importantly, more accessible and more affordable.\nThe U.S. health care system is the most expensive in the world, yet it delivers inconsistent quality, uneven outcomes and significant waste. For example, while America is fortunate to have some of the fines",
+      "publication_date": "2026-01-22"
+    },
+    {
+      "id": "8d19c1a2-4175-4bfe-916e-37fcaa268da5",
+      "url": "https://www.techtarget.com/news/Change-Healthcare-breached-via-Citrix-portal-with-no-MFA/837237",
+      "excerpt": "UnitedHealth Group confirmed that the BlackCat/Alphv ransomware group breached Change Healthcare in February by using compromised credentials for a Citrix remote access portal that did not have multifactor authentication enabled.\nOn Monday, a prepared statement from UnitedHealth Group CEO Andrew Witty, titled \"Examining the Change Healthcare Cyberattack,\" was released ahead of Wednesday's House Energy and Commerce Committee Subcommittee on Oversight and Investigations hearing. Witty reconfirmed ",
+      "publication_date": "2024-04-30"
+    },
+    {
+      "id": "0a3c2cc9-bb13-482d-bedb-010832b3797a",
+      "url": "https://finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122715.html",
+      "excerpt": "(This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6)\nBy Zeba Siddiqui\nSAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week.\nUnitedHealth CEO Andrew Witty's testimony before t",
+      "publication_date": "2024-04-29"
+    },
+    {
+      "id": "326dc64e-b540-4687-ac81-a435501307b3",
+      "url": "https://ca.finance.yahoo.com/news/unitedhealth-hackers-took-advantage-citrix-210122077.html",
+      "excerpt": "(This April 29 story has been corrected to fix the headline and paragraph 1, and updated to clarify the breach occurred due to stolen credentials, not a Citrix vulnerability, in paragraphs 5 and 6)\nBy Zeba Siddiqui\nSAN FRANCISCO (Reuters) - Hackers breached UnitedHealth's tech unit on Feb. 12 by using stolen login credentials that gave them remote access to its network, the largest U.S. health insurer will testify before a House panel this week.\nUnitedHealth CEO Andrew Witty's testimony before t",
+      "publication_date": "2024-04-29"
+    },
+    {
+      "id": "0c0bad21-ccd5-4171-af29-6e466a504e9a",
+      "url": "https://www.linkedin.com/posts/terry-williams-a6149a89_one-missing-checkbox-1927-million-americans-activity-7409978746289553408-9g9i",
+      "excerpt": "One missing checkbox. 192.7 million Americans. That's the story of 2025. In February 2024, hackers accessed Change Healthcare through a Citrix remote access portal. The portal had no multi-factor authentication. No second verification. No code sent to a phone. Nothing. Just a username and password. Nine days later, someone noticed. By then, the attackers had stolen the medical records of nearly two-thirds of America. Names. Social Security numbers. Diagnoses. Prescriptions. Insurance details. Th",
+      "publication_date": "2025-12-25"
+    },
+    {
+      "id": "1dc9f1ab-9e37-4bb2-830c-ec38bdf65296",
+      "url": "https://www.mfa2point0.com/posts/2024-02-12-change-healthcare-citrix-mfa-blocks-initial-access.html",
+      "excerpt": "According to UnitedHealth CEO Andrew Witty’s congressional testimony, reported by BleepingComputer, criminals used compromised employee credentials on 12 February 2024 to reach a Change Healthcare Citrix portal used for remote desktop access. The portal did not have multi-factor authentication. Phishing-proof, device-bound MFA 2.0 on that workforce door would have blocked password-only sign-in and closed initial access. Lateral movement, exfiltration, and ransomware after a live session already ",
+      "publication_date": "2024-02-12"
+    }
+  ],
+  "notes": []
+}

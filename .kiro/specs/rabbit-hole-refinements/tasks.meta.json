@@ -1,0 +1,284 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write bug condition exploration tests": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908552
+      },
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409919454
+      },
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796410354262
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908588
+      },
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796410361814
+      },
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796410992183
+      }
+    ],
+    "3.1 Add deterministic card selection and content dedupe (backend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908619
+      },
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796411000107
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796411560901
+      }
+    ],
+    "3.2 Enforce referential integrity in the orchestrator": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908642
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796411567382
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796411735992
+      }
+    ],
+    "3.3 Add bounded parallel work, request dedupe and prompt bounds (backend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908660
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796411743680
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796412487435
+      }
+    ],
+    "3.4 Add the deterministic local paste filter (backend and frontend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908678
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796412502922
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413262219
+      }
+    ],
+    "3.5 Implement search dropdown and Board focus (frontend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908701
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413269778
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413370753
+      }
+    ],
+    "3.6 Implement double-click Spotlight and S+click SoloHighlight (frontend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908721
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413378749
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413513971
+      }
+    ],
+    "3.7 Implement bundled loading video and found-card pop (frontend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908742
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413521194
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413652615
+      }
+    ],
+    "3.8 Implement the paginated paper Investigation File (frontend)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908761
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413659472
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413920955
+      }
+    ],
+    "3.9 Verify bug condition exploration tests now pass": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908784
+      },
+      {
+        "executionId": "62fe13b6-5429-4078-b6d8-116e7e3b3fe9",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796413928407
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796414121494
+      }
+    ],
+    "3.10 Verify preservation tests still pass": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908800
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796414128729
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796414446283
+      }
+    ],
+    "4. Write remaining unit, property and integration tests": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908818
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796414454238
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796415077628
+      }
+    ],
+    "5. Run linting and type checks": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908839
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796415085391
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796415138067
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908859
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796415145566
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796415248605
+      }
+    ],
+    "7. Browser verification with Playwright MCP (only after tasks 1-6 are complete)": [
+      {
+        "executionId": "8bbd6645-d7f8-4ecc-a8b3-3122cac8004d",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796409908877
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796415255903
+      },
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796417841750
+      }
+    ],
+    "3. Fix the eight Rabbit Hole refinement defects": [
+      {
+        "executionId": "92fb9b6f-27ad-4c9c-8cc5-098a8a687194",
+        "chatSessionId": "sess_e26313eb-5513-42a1-b6d5-e67afea2cd0c",
+        "timestamp": 1796414446358
+      }
+    ]
+  }
+}

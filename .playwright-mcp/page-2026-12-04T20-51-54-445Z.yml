@@ -1,0 +1,23 @@
+- generic [ref=f9e396]:
+  - generic [ref=f9e397]:
+    - generic [ref=f9e398]:
+      - generic [ref=f9e399]: Rabbit Hole
+      - generic [ref=f9e400]: Investigation File
+    - generic [ref=f9e401]:
+      - generic [ref=f9e402]:
+        - button "Export PDF" [ref=f9e403] [cursor=pointer]
+        - button "Export JSON" [ref=f9e404] [cursor=pointer]
+        - button "Import JSON" [ref=f9e405] [cursor=pointer]
+      - button "← Board" [ref=f9e406] [cursor=pointer]
+  - generic [ref=f9e407]:
+    - generic [ref=f9e409]:
+      - heading "Turning Point" [level=2] [ref=f9e410]
+      - generic [ref=f9e411]:
+        - generic [ref=f9e412]: Citrix remote access portal
+        - paragraph [ref=f9e413]: Analysis could not be completed.
+        - link "user-input" [ref=f9e414] [cursor=pointer]:
+          - /url: user-input
+    - generic [ref=f9e415]:
+      - button "← Previous" [disabled] [ref=f9e416]
+      - status [ref=f9e417]: Page 1 of 15
+      - button "Next →" [ref=f9e418] [cursor=pointer]

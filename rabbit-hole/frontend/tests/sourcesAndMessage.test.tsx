@@ -8,6 +8,7 @@ import { exportJSON, importJSON } from "../src/lib/exportJson";
 import { FileScreen } from "../src/screens/FileScreen";
 import { BuildingScreen } from "../src/screens/BuildingScreen";
 import type { Card, Source } from "../src/types";
+import { goToPageKind } from "./fileScreenPages";
 
 vi.mock("../src/hooks/useSSE", () => ({ useSSE: () => ({ status: "open" }) }));
 beforeEach(() => { vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {}); });
@@ -114,6 +115,7 @@ describe("File screen sources for multi-source and disputed cards (Req 14.4, 14.
   });
   it("lists every source of the card inside that card and both competing accounts", () => {
     render(<FileScreen />);
+    goToPageKind("cards");
     const fc1 = screen.getByTestId("file-card");
     const ids = within(fc1).getAllByTestId("card-source").map((e) => e.getAttribute("data-source-id"));
     expect(ids).toEqual(["s1", "s2"]); // "missing" skipped, s3 not cited by this card
@@ -121,6 +123,7 @@ describe("File screen sources for multi-source and disputed cards (Req 14.4, 14.
     expect(accounts.map((e) => e.getAttribute("data-source-id"))).toEqual(["s1", "s2"]);
     expect(accounts[0].textContent).toContain("Alpha says A");
     expect(accounts[1].textContent).toContain("Beta says B");
+    goToPageKind("sources");
     expect(screen.getAllByTestId("file-source")).toHaveLength(3);
   });
 });

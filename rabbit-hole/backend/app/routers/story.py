@@ -12,6 +12,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from app.pipeline.orchestrator import ResearchPipeline
+from app.pipeline.text_clean import filter_story_text, is_url_input
 
 router = APIRouter()
 
@@ -44,6 +45,11 @@ async def submit_story(body: SubmitRequest) -> SubmitResponse:
             detail="Input is too short. Please provide at least 50 characters.",
         )
 
+    if not is_url_input(text) and len(filter_story_text(text).strip()) < 50:
+        raise HTTPException(
+            status_code=422,
+            detail="Input is too short. Please provide at least 50 characters.",
+        )
     session_id = str(uuid.uuid4())
     _session_inputs[session_id] = body.story
 

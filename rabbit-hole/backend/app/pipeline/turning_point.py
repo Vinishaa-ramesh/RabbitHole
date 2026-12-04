@@ -105,10 +105,10 @@ class TurningPointIdentifier:
             source = source_map.get(card.source_id)
             trail_data.append({
                 "id": card.id,
-                "title": card.title,
+                "title": card.title[:200],
                 "date": card.date,
-                "body": card.body,
-                "excerpt": (source.excerpt if source else "") or "",
+                "body": (card.body or "")[:500],
+                "excerpt": ((source.excerpt if source else "") or "")[:500],
                 "source_id": card.source_id,
             })
 
