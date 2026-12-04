@@ -21,7 +21,7 @@ export function TimelineStrip({ onSelectCard }: TimelineStripProps) {
       display: "flex", alignItems: "center", gap: 12,
       padding: "8px 16px", overflowX: "auto", zIndex: 80,
     }}>
-      {events.map((card, i) => (
+      {events.map((card) => (
         <button
           key={card.id}
           onClick={() => onSelectCard?.(card.id)}

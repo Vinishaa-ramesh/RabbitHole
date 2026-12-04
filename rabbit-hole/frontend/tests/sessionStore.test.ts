@@ -9,7 +9,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import * as fc from "fast-check";
 import { useSessionStore } from "../src/store/sessionStore";
-import type { Card, StringLink, SSEEvent } from "../src/types";
+import type { Card, StringLink } from "../src/types";
 
 function makeCard(overrides: Partial<Card> = {}): Card {
   return {

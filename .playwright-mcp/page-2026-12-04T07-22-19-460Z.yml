@@ -1,0 +1,16 @@
+- generic [ref=f5e13]:
+  - generic [ref=f5e14]:
+    - generic [ref=f5e16]: Retrieving sources
+    - generic [ref=f5e17]: · 1 card found
+  - application [ref=f5e20]:
+    - group [ref=f5e23]:
+      - generic [ref=f5e25]:
+        - generic [ref=f5e26]: BREAKING
+        - generic [ref=f5e27]: Original Story
+        - paragraph [ref=f5e28]: In June 2023, the submersible Titan, operated by OceanGate and led by CEO Stockton Rush, imploded during a dive to the T…
+    - generic "Control Panel" [ref=f5e30]:
+      - button "Zoom In" [disabled]
+      - button "Zoom Out" [ref=f5e31] [cursor=pointer]
+      - button "Fit View" [ref=f5e34] [cursor=pointer]
+      - button "Toggle Interactivity" [ref=f5e37] [cursor=pointer]
+    - img "Mini Map" [ref=f5e41]

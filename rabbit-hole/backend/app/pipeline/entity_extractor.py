@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-import json
 import logging
 import os
 
 from groq import Groq
 from pydantic import BaseModel
+
+from app.pipeline.llm_json import extract_json, message_content
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +29,9 @@ Do not include any commentary outside the JSON array.\
 """
 
 
+_ATTEMPTS = 3
+
+
 class EntityExtractor:
     def __init__(self, api_key: str | None = None) -> None:
         self._client = Groq(api_key=api_key or os.environ["LLM_API_KEY"])
@@ -37,25 +41,64 @@ class EntityExtractor:
 
         Returns a list of Entity objects (person, organization, place, event).
         """
-        response = self._client.chat.completions.create(
-            model="openai/gpt-oss-20b",
-            messages=[
-                {"role": "system", "content": _SYSTEM_PROMPT},
-                {"role": "user", "content": story_text},
-            ],
-            temperature=0.2,
-            max_tokens=1024,
-        )
-        raw = response.choices[0].message.content or "[]"
-        # Strip markdown code fences if present.
-        raw = raw.strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
-        try:
-            entities_data: list[dict] = json.loads(raw)
-        except json.JSONDecodeError:
-            logger.warning("EntityExtractor: failed to parse LLM response as JSON; returning empty list")
+        data = None
+        for attempt in range(1, _ATTEMPTS + 1):
+            try:
+                response = self._client.chat.completions.create(
+                    model="openai/gpt-oss-20b",
+                    messages=[
+                        {"role": "system", "content": _SYSTEM_PROMPT},
+                        {"role": "user", "content": story_text},
+                    ],
+                    temperature=0.2,
+                    max_tokens=4096,  # reasoning models spend tokens before the JSON
+                    reasoning_effort="low",
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(
+                    "llm_call_failed stage=EntityExtractor attempt=%d category=api_error error=%s",
+                    attempt, type(exc).__name__,
+                )
+                continue
+
+            raw = message_content(response)
+            data = extract_json(raw, list)
+            if data is None and isinstance(raw, str):
+                # Some models wrap the array: {"entities": [...]}.
+                wrapped = extract_json(raw, dict)
+                if wrapped:
+                    data = next((v for v in wrapped.values() if isinstance(v, list)), None)
+            if data is not None:
+                break
+            try:
+                finish = response.choices[0].finish_reason
+            except (AttributeError, IndexError, TypeError):
+                finish = None
+            logger.warning(
+                "llm_bad_response stage=EntityExtractor attempt=%d category=%s finish_reason=%s",
+                attempt, "empty" if not raw else "malformed_json", finish,
+            )
+        if data is None:
+            logger.warning("EntityExtractor: no usable LLM output; returning empty list")
             return []
-        return [Entity(**item) for item in entities_data]
+
+        entities: list[Entity] = []
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("name")
+            if not isinstance(name, str) or not name.strip():
+                continue
+            etype = item.get("type")
+            context = item.get("context")
+            try:
+                entities.append(
+                    Entity(
+                        name=name.strip(),
+                        type=etype.strip().lower() if isinstance(etype, str) and etype.strip() else "unknown",
+                        context=context.strip() if isinstance(context, str) else "",
+                    )
+                )
+            except Exception:  # noqa: BLE001
+                logger.warning("EntityExtractor: dropped an invalid entity item")
+        return entities

@@ -9,25 +9,28 @@
  */
 
 import { useCallback } from "react";
-import type { BoardSnapshot } from "../types";
 import { useSessionStore } from "../store/sessionStore";
 
-// BoardSnapshot is imported for type documentation purposes; the store
-// manages snapshot creation and restoration internally.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-type _BoardSnapshotRef = BoardSnapshot;
 
 export function useUndoHistory() {
   const undo = useSessionStore((s) => s.undo);
+  const redo = useSessionStore((s) => s.redo);
   const historyLength = useSessionStore((s) => s.history.length);
+  const futureLength = useSessionStore((s) => s.future.length);
 
   const handleUndo = useCallback(() => {
     undo();
   }, [undo]);
 
+  const handleRedo = useCallback(() => {
+    redo();
+  }, [redo]);
+
   return {
     undo: handleUndo,
+    redo: handleRedo,
     historyLength,
     canUndo: historyLength > 0,
+    canRedo: futureLength > 0,
   };
 }

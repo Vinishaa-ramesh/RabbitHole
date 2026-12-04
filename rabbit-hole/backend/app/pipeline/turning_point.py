@@ -9,6 +9,7 @@ import os
 from groq import AsyncGroq
 
 from app.models.schema import Card, RunnerUp, Source, TurningPoint
+from app.pipeline.llm_json import chat_json
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +72,15 @@ def _valid_source_id(source_id: str, card: Card | None, sources: list[Source]) -
     return sources[0].id if sources else source_id
 
 
+def _as_dict(value: object) -> dict:
+    """Return ``value`` if it is a dict, else an empty dict (None-safe)."""
+    return value if isinstance(value, dict) else {}
+
+
+def _as_str(value: object) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
 class TurningPointIdentifier:
     def __init__(self, api_key: str | None = None) -> None:
         self._client = AsyncGroq(api_key=api_key or os.environ["LLM_API_KEY"])
@@ -84,90 +94,119 @@ class TurningPointIdentifier:
         card_map = {c.id: c for c in cards}
         source_map = {s.id: s for s in sources}
 
+        # Only keep trail ids that resolve to real cards; fall back to the
+        # card list so an empty/invalid trail still yields a valid result.
+        valid_trail = [cid for cid in (trail or []) if cid in card_map]
+        candidate_ids = valid_trail or [c.id for c in cards]
+
         trail_data = []
-        for card_id in trail:
-            card = card_map.get(card_id)
-            if not card:
-                continue
+        for card_id in candidate_ids:
+            card = card_map[card_id]
             source = source_map.get(card.source_id)
             trail_data.append({
                 "id": card.id,
                 "title": card.title,
                 "date": card.date,
                 "body": card.body,
-                "excerpt": source.excerpt if source else "",
+                "excerpt": (source.excerpt if source else "") or "",
                 "source_id": card.source_id,
             })
 
+        if not trail_data:
+            logger.warning("TurningPointIdentifier: no cards to analyse; using fallback")
+            return self._fallback(candidate_ids, card_map, sources), []
+
+        data = await chat_json(
+            self._client,
+            stage="TurningPointIdentifier",
+            messages=[
+                {"role": "system", "content": _SYSTEM_PROMPT},
+                {"role": "user", "content": json.dumps(trail_data)},
+            ],
+            expected=dict,
+            max_tokens=2048,  # reasoning models spend tokens before the JSON
+            temperature=0.3,
+        )
+        if data is None:
+            logger.warning("TurningPointIdentifier: no usable LLM output; using fallback")
+            return self._fallback(candidate_ids, card_map, sources), []
+
         try:
-            response = await self._client.chat.completions.create(
-                model="openai/gpt-oss-20b",
-                messages=[
-                    {"role": "system", "content": _SYSTEM_PROMPT},
-                    {"role": "user", "content": json.dumps(trail_data)},
-                ],
-                temperature=0.3,
-                max_tokens=1024,
+            return self._build_result(data, candidate_ids, card_map, sources)
+        except Exception as exc:  # noqa: BLE001 - never break downstream stages
+            logger.error(
+                "TurningPointIdentifier: could not interpret LLM output "
+                "category=invalid_structure error=%s", type(exc).__name__,
             )
-            raw = response.choices[0].message.content or "{}"
-            raw = raw.strip()
-            if raw.startswith("```"):
-                raw = raw.split("```")[1]
-                if raw.startswith("json"):
-                    raw = raw[4:]
-            data: dict = json.loads(raw)
+            return self._fallback(candidate_ids, card_map, sources), []
 
-            tp_data = data.get("turning_point", {})
-            tp_card_id = tp_data.get("card_id", "")
-            if tp_card_id not in card_map:
-                tp_card_id = trail[0] if trail else ""
-            tp_explanation = (tp_data.get("explanation") or "").strip()
-            if not tp_explanation or contains_forbidden_language(tp_explanation):
-                tp_explanation = _WITHHELD_EXPLANATION
-            turning_point = TurningPoint(
-                card_id=tp_card_id,
-                explanation=tp_explanation,
-                source_id=_valid_source_id(
-                    tp_data.get("source_id", ""), card_map.get(tp_card_id), sources
-                ),
-            )
+    def _build_result(
+        self,
+        data: dict,
+        candidate_ids: list[str],
+        card_map: dict[str, Card],
+        sources: list[Source],
+    ) -> tuple[TurningPoint, list[RunnerUp]]:
+        # ``turning_point`` may be missing, null, or the wrong type.
+        tp_data = _as_dict(data.get("turning_point"))
+        tp_card_id = tp_data.get("card_id")
+        if not isinstance(tp_card_id, str) or tp_card_id not in card_map:
+            tp_card_id = candidate_ids[0]
+        tp_explanation = _as_str(tp_data.get("explanation"))
+        if not tp_explanation or contains_forbidden_language(tp_explanation):
+            tp_explanation = _WITHHELD_EXPLANATION
+        turning_point = TurningPoint(
+            card_id=tp_card_id,
+            explanation=tp_explanation,
+            source_id=_valid_source_id(
+                _as_str(tp_data.get("source_id")), card_map.get(tp_card_id), sources
+            ),
+        )
 
-            runner_ups: list[RunnerUp] = []
-            for ru in data.get("runner_ups", []):
-                ru_card_id = ru.get("card_id", "")
-                ru_explanation = (ru.get("explanation") or "").strip()
-                if (
-                    ru_card_id not in card_map
-                    or ru_card_id == tp_card_id
-                    or not ru_explanation
-                    or contains_forbidden_language(ru_explanation)
-                ):
-                    continue  # drop unusable / non-neutral runner-ups
-                runner_ups.append(
-                    RunnerUp(
-                        card_id=ru_card_id,
-                        explanation=ru_explanation,
-                        source_id=_valid_source_id(
-                            ru.get("source_id", ""), card_map.get(ru_card_id), sources
-                        ),
-                    )
+        raw_runner_ups = data.get("runner_ups")
+        if not isinstance(raw_runner_ups, list):
+            raw_runner_ups = []
+
+        runner_ups: list[RunnerUp] = []
+        seen: set[str] = {tp_card_id}
+        for item in raw_runner_ups:
+            ru = _as_dict(item)  # items may be null / strings
+            ru_card_id = ru.get("card_id")
+            ru_explanation = _as_str(ru.get("explanation"))
+            if (
+                not isinstance(ru_card_id, str)
+                or ru_card_id not in card_map
+                or ru_card_id in seen
+                or not ru_explanation
+                or contains_forbidden_language(ru_explanation)
+            ):
+                continue  # drop unusable / non-neutral runner-ups
+            seen.add(ru_card_id)
+            runner_ups.append(
+                RunnerUp(
+                    card_id=ru_card_id,
+                    explanation=ru_explanation,
+                    source_id=_valid_source_id(
+                        _as_str(ru.get("source_id")), card_map.get(ru_card_id), sources
+                    ),
                 )
-                if len(runner_ups) == 2:
-                    break
-
-            return turning_point, runner_ups
-
-        except Exception as exc:  # noqa: BLE001
-            logger.error("TurningPointIdentifier failed: %s", exc)
-            # Return minimal valid result using the first trail card.
-            first_id = trail[0] if trail else ""
-            first_card = card_map.get(first_id)
-            source_id = _valid_source_id("", first_card, sources)
-            return (
-                TurningPoint(
-                    card_id=first_id,
-                    explanation="Analysis could not be completed.",
-                    source_id=source_id,
-                ),
-                [],
             )
+            if len(runner_ups) == 2:
+                break
+
+        return turning_point, runner_ups
+
+    @staticmethod
+    def _fallback(
+        candidate_ids: list[str],
+        card_map: dict[str, Card],
+        sources: list[Source],
+    ) -> TurningPoint:
+        """Minimal valid result that makes no causal claim."""
+        first_id = candidate_ids[0] if candidate_ids else ""
+        source_id = _valid_source_id("", card_map.get(first_id), sources)
+        return TurningPoint(
+            card_id=first_id,
+            explanation="Analysis could not be completed.",
+            source_id=source_id,
+        )

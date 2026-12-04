@@ -1,0 +1,161 @@
+- generic [ref=f36e4]:
+  - generic [ref=f36e5]:
+    - generic [ref=f36e6]: 🐇
+    - generic [ref=f36e7]:
+      - textbox "Search cards…" [ref=f36e8]
+      - combobox [ref=f36e9]:
+        - option "All types" [selected]
+        - option "Story"
+        - option "Person"
+        - option "Organization"
+        - option "Event"
+        - option "Quote"
+        - option "Document"
+        - option "Question"
+    - button "↩ Undo" [disabled] [ref=f36e10]
+    - button "↪ Redo" [disabled] [ref=f36e11]
+    - button "+ Add note" [ref=f36e12] [cursor=pointer]
+    - generic [ref=f36e13]:
+      - button "Export PDF" [ref=f36e14] [cursor=pointer]
+      - button "Export JSON" [ref=f36e15] [cursor=pointer]
+      - button "Import JSON" [active] [ref=f36e16] [cursor=pointer]
+    - button "Investigation File" [ref=f36e17] [cursor=pointer]
+  - generic [ref=f36e20]:
+    - application [ref=f36e21]:
+      - generic [ref=f36e23]:
+        - generic:
+          - generic:
+            - img:
+              - group "Edge from c1 to c2" [ref=f36e187] [cursor=pointer]:
+                - img "communication relationship" [ref=f36e188]
+            - img:
+              - group "Edge from c1 to c3" [ref=f36e190] [cursor=pointer]:
+                - img "organisational relationship" [ref=f36e191]
+            - img:
+              - group "Edge from c3 to c4" [ref=f36e193] [cursor=pointer]:
+                - img "financial relationship" [ref=f36e194]
+            - img:
+              - group "Edge from c4 to c5" [ref=f36e196] [cursor=pointer]:
+                - img "User-created connection, maybe linked (guess)" [ref=f36e197]:
+                  - generic [ref=f36e199]: maybe linked (guess)
+          - generic:
+            - group [ref=f36e37]:
+              - generic [ref=f36e38]:
+                - generic [ref=f36e40]:
+                  - 'img "Placeholder silhouette: no verified image available" [ref=f36e41]'
+                  - generic [ref=f36e42]:
+                    - generic [ref=f36e43]: AL
+                    - generic [ref=f36e44]: Ada Lovelace
+                  - paragraph [ref=f36e45]: Mathematician who wrote notes on the Analytical Engine.
+                  - 'generic "Source: s1" [ref=f36e46]': ▪ Source
+                - generic [ref=f36e48]:
+                  - button "Add note" [ref=f36e49] [cursor=pointer]
+                  - button "Place on map" [ref=f36e50] [cursor=pointer]
+            - group [ref=f36e51]:
+              - generic [ref=f36e52]:
+                - generic [ref=f36e54]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f36e55]'
+                  - generic [ref=f36e56]: ORGANIZATION
+                  - generic [ref=f36e57]: Royal Society
+                  - paragraph [ref=f36e58]: Learned society.
+                  - 'generic "Source: s1" [ref=f36e59]': ▪ Source
+                - generic [ref=f36e61]:
+                  - button "Add note" [ref=f36e62] [cursor=pointer]
+                  - button "Place on map" [ref=f36e63] [cursor=pointer]
+            - group [ref=f36e64]:
+              - generic [ref=f36e65]:
+                - generic [ref=f36e67]:
+                  - 'img "Placeholder image: no verified image available" [ref=f36e68]'
+                  - generic "Possible turning point" [ref=f36e69]: TURNING POINT
+                  - generic [ref=f36e70]: 1843-01-01
+                  - generic [ref=f36e71]: Publication of the Notes
+                  - paragraph [ref=f36e72]: Notes published in Taylor's Scientific Memoirs.
+                  - 'generic "Source: s2" [ref=f36e73]': ▪ Source
+                - generic [ref=f36e75]:
+                  - button "Add note" [ref=f36e76] [cursor=pointer]
+                  - button "Place on map" [ref=f36e77] [cursor=pointer]
+            - group [ref=f36e78]:
+              - generic [ref=f36e79]:
+                - generic [ref=f36e81]:
+                  - 'img "Placeholder image: no verified image available" [ref=f36e82]'
+                  - generic [ref=f36e83]: BREAKING
+                  - generic [ref=f36e84]: Analytical Engine story
+                  - paragraph [ref=f36e85]: Overview article.
+                  - generic [ref=f36e86]: 2020-05-01
+                  - 'generic "Source: s2" [ref=f36e87]': ▪ Source
+                - generic [ref=f36e89]:
+                  - button "Add note" [ref=f36e90] [cursor=pointer]
+                  - button "Place on map" [ref=f36e91] [cursor=pointer]
+            - group [ref=f36e92]:
+              - generic [ref=f36e93]:
+                - generic [ref=f36e95]:
+                  - 'img "Placeholder image: no verified image available" [ref=f36e96]'
+                  - generic [ref=f36e97]: QUESTION
+                  - generic [ref=f36e98]: "?"
+                  - generic [ref=f36e99]: Who funded the work?
+                  - paragraph [ref=f36e100]: Unknown from sources.
+                  - 'generic "Source: s2" [ref=f36e101]': ▪ Source
+                - generic [ref=f36e103]:
+                  - button "Add note" [ref=f36e104] [cursor=pointer]
+                  - button "Place on map" [ref=f36e105] [cursor=pointer]
+            - group [ref=f36e106]:
+              - generic [ref=f36e107]:
+                - generic [ref=f36e109]:
+                  - 'img "Placeholder logo: no verified image available" [ref=f36e110]'
+                  - generic [ref=f36e111]: DOCUMENT
+                  - generic [ref=f36e112]: Ghost Org
+                  - paragraph [ref=f36e113]: Suggested lead.
+                  - 'generic "Source: s2" [ref=f36e114]': ▪ Source
+                - generic [ref=f36e116]:
+                  - button "Add note" [ref=f36e117] [cursor=pointer]
+                  - button "Place on map" [ref=f36e118] [cursor=pointer]
+            - group [ref=f36e119]:
+              - generic [ref=f36e120]:
+                - generic [ref=f36e122]:
+                  - 'img "Placeholder image: no verified image available" [ref=f36e123]'
+                  - generic [ref=f36e124]: 1842-06-01
+                  - generic [ref=f36e125]: Location event London
+                  - paragraph [ref=f36e126]: Meeting in London.
+                  - 'generic "Source: s1" [ref=f36e127]': ▪ Source
+                - generic [ref=f36e129]:
+                  - button "Add note" [ref=f36e130] [cursor=pointer]
+                  - button "Place on map" [ref=f36e131] [cursor=pointer]
+            - group [ref=f36e132]:
+              - generic [ref=f36e133]:
+                - generic [ref=f36e134]:
+                  - generic [ref=f36e135]: user-written
+                  - button "Delete note" [ref=f36e136] [cursor=pointer]: Delete
+                - textbox "Sticky note text (user-written)" [ref=f36e137]: Imported attached note
+                - generic [ref=f36e138]: 1978 characters remaining
+      - generic "Control Panel" [ref=f36e139]:
+        - button "Zoom In" [ref=f36e140] [cursor=pointer]
+        - button "Zoom Out" [ref=f36e143] [cursor=pointer]
+        - button "Fit View" [ref=f36e146] [cursor=pointer]
+        - button "Toggle Interactivity" [ref=f36e149] [cursor=pointer]
+      - img "Mini Map" [ref=f36e153]
+    - complementary "Thread colour legend" [ref=f36e155]:
+      - list [ref=f36e156]:
+        - listitem [ref=f36e157]: organisational
+        - listitem [ref=f36e159]: financial
+        - listitem [ref=f36e161]: communication
+        - listitem [ref=f36e163]: location
+        - listitem [ref=f36e165]: family
+        - listitem [ref=f36e167]: other
+        - listitem [ref=f36e169]: Neutral (no category)
+        - listitem [ref=f36e171]: Guess (user-drawn)
+      - paragraph [ref=f36e173]: Colour indicates relationship type only. It does not imply causation, coordination, or wrongdoing.
+  - generic [ref=f36e174]:
+    - generic [ref=f36e175]:
+      - generic [ref=f36e176]: TURNING POINT
+      - button "Remove" [ref=f36e177] [cursor=pointer]
+    - generic [ref=f36e178]: Publication of the Notes
+    - paragraph
+    - link "https://example.com/b" [ref=f36e179] [cursor=pointer]:
+      - /url: https://example.com/b
+  - generic [ref=f36e180]:
+    - button "1842-06-01 Location event London" [ref=f36e181] [cursor=pointer]:
+      - generic [ref=f36e182]: 1842-06-01
+      - generic [ref=f36e183]: Location event London
+    - button "1843-01-01 Publication of the Notes" [ref=f36e184] [cursor=pointer]:
+      - generic [ref=f36e185]: 1843-01-01
+      - generic [ref=f36e186]: Publication of the Notes

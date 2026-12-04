@@ -180,3 +180,149 @@ def test_pdf_export_slow_renderer_returns_504(client: TestClient, monkeypatch):
 
     response = client.post("/export/pdf", json=SAMPLE_PAYLOAD)
     assert response.status_code == 504
+
+
+# ---------------------------------------------------------------------------
+# Task 1.5: "My notes" section in the export (Requirements 9.7, 9.11)
+# ---------------------------------------------------------------------------
+
+
+def _payload_with_notes(notes: list[dict]) -> dict:
+    return {**SAMPLE_PAYLOAD, "notes": notes}
+
+
+def _html_for(payload: dict) -> str:
+    from app.models.schema import PipelineResult
+    from app.services.pdf_export import _build_html
+
+    return _build_html(PipelineResult.model_validate(payload))
+
+
+def test_notes_section_rendered_after_sources_and_labelled_user_written():
+    """Notes appear after All Sources, labelled user-written, not as evidence.
+
+    Validates: Requirements 9.7, 9.11
+    """
+    html_out = _html_for(
+        _payload_with_notes(
+            [{"id": "n1", "text": "Check the staffing records", "created_at": "2024-01-01T00:00:00Z"}]
+        )
+    )
+    assert "My notes" in html_out
+    assert "user-written" in html_out
+    assert "not sourced evidence" in html_out
+    assert html_out.index("All Sources") < html_out.index("My notes")
+    assert "Check the staffing records" in html_out
+
+
+def test_note_markup_is_escaped():
+    """HTML/script markup in note text is escaped, never rendered.
+
+    Validates: Requirements 9.7
+    """
+    html_out = _html_for(
+        _payload_with_notes(
+            [
+                {
+                    "id": "n1",
+                    "text": "<script>alert('x')</script><b>bold</b>",
+                    "created_at": "2024-01-01T00:00:00Z",
+                }
+            ]
+        )
+    )
+    assert "<script>alert" not in html_out
+    assert "<b>bold</b>" not in html_out
+    assert "&lt;script&gt;" in html_out
+    assert "&lt;b&gt;bold&lt;/b&gt;" in html_out
+
+
+def test_attached_note_shows_card_title_and_unattached_does_not():
+    """A note attached to a card shows that card's title; others say not attached.
+
+    Validates: Requirements 9.7
+    """
+    html_out = _html_for(
+        _payload_with_notes(
+            [
+                {"id": "n1", "text": "a", "created_at": "2024-01-01T00:00:00Z", "card_id": "card-1"},
+                {"id": "n2", "text": "b", "created_at": "2024-01-01T00:00:00Z"},
+            ]
+        )
+    )
+    notes_part = html_out[html_out.index("My notes") :]
+    assert "Attached to card: Factory Inspection Skipped" in notes_part
+    assert "Not attached to a card" in notes_part
+
+
+def test_attached_note_card_title_is_escaped():
+    """Card titles shown in the notes section are escaped."""
+    payload = _payload_with_notes(
+        [{"id": "n1", "text": "a", "created_at": "2024-01-01T00:00:00Z", "card_id": "card-1"}]
+    )
+    payload["cards"] = [{**SAMPLE_PAYLOAD["cards"][0], "title": "T<i>x</i>"}]
+    notes_part = _html_for(payload)
+    notes_part = notes_part[notes_part.index("My notes") :]
+    assert "T&lt;i&gt;x&lt;/i&gt;" in notes_part
+
+
+def test_html_without_notes_has_no_notes_section():
+    html_out = _html_for(SAMPLE_PAYLOAD)
+    assert "My notes" not in html_out
+
+
+def test_pdf_export_with_notes_succeeds_and_passes_notes_to_renderer(client: TestClient, stub_render_pdf):
+    """Endpoint accepts notes and forwards them to the renderer."""
+    payload = _payload_with_notes(
+        [{"id": "n1", "text": "hello", "created_at": "2024-01-01T00:00:00Z", "card_id": "card-1"}]
+    )
+    response = client.post("/export/pdf", json=payload)
+    assert response.status_code == 200
+    passed = stub_render_pdf.call_args.args[0]
+    assert [n.text for n in passed.notes] == ["hello"]
+
+
+def test_pdf_export_without_notes_still_succeeds(client: TestClient, stub_render_pdf):
+    """Requests with no notes field (or empty list) still succeed.
+
+    Validates: Requirements 9.7
+    """
+    assert client.post("/export/pdf", json=SAMPLE_PAYLOAD).status_code == 200
+    assert client.post("/export/pdf", json=_payload_with_notes([])).status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# Task 12.5: the map / location-marker feature is removed (Requirements 7.1-7.11)
+# ---------------------------------------------------------------------------
+
+_LEGACY_MARKERS = [{"id": "m1", "card_id": "card-1", "position": {"x": 3, "y": 4}}]
+
+
+def test_pdf_html_contains_no_map_image_marker_or_marker_section():
+    """The exported HTML has no map backdrop, marker or marker section.
+
+    Validates: Requirements 7.3, 7.6, 7.7
+    """
+    html_out = _html_for(_payload_with_notes([{"id": "n1", "text": "a", "created_at": "2024-01-01T00:00:00Z"}]))
+    lowered = html_out.lower()
+    assert "marker" not in lowered
+    assert "place on map" not in lowered
+    assert "<img" not in lowered
+    assert "map" not in lowered.replace("sitemap", "")
+
+
+def test_pdf_export_with_legacy_marker_data_still_succeeds_and_ignores_it(client: TestClient, stub_render_pdf):
+    """A request carrying legacy marker data succeeds and the data never reaches the renderer.
+
+    Validates: Requirements 7.7, 11.20
+    """
+    payload = {**SAMPLE_PAYLOAD, "location_markers": _LEGACY_MARKERS, "locationMarkers": _LEGACY_MARKERS}
+    response = client.post("/export/pdf", json=payload)
+    assert response.status_code == 200
+    passed = stub_render_pdf.call_args.args[0]
+    dumped = passed.model_dump()
+    assert "location_markers" not in dumped
+    assert "locationMarkers" not in dumped
+
+    html_out = _html_for(payload)
+    assert "marker" not in html_out.lower()

@@ -1,0 +1,1374 @@
+{
+  "pbtResults": {
+    "3.3 Write `rabbit-hole/frontend/tests/colourLegend.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796383065726
+    },
+    "3.5 Write `rabbit-hole/frontend/tests/boardDerivation.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796383192098
+    },
+    "4.2 Write `rabbit-hole/frontend/tests/sessionStore.redo.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796383195046
+    },
+    "4.4 Write `rabbit-hole/frontend/tests/sessionStore.notes.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796383282537
+    },
+    "4.10 Write round-trip tests in `rabbit-hole/frontend/tests/exportJson.roundtrip.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796383869782
+    },
+    "6.10 Write board interaction tests in `rabbit-hole/frontend/tests/board.dragNotes.test.tsx` and `sessionStore.drag.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796387051736
+    },
+    "7.4 Write `rabbit-hole/frontend/tests/detectiveAnimation.test.tsx`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796387242340
+    }
+  },
+  "executionHistory": {
+    "1.1 Add category, note and card image models to `rabbit-hole/backend/app/models/schema.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231073
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381249495
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381406144
+      }
+    ],
+    "1.2 Assign and validate category in `rabbit-hole/backend/app/pipeline/relationship_builder.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231106
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381443459
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382426028
+      }
+    ],
+    "1.3 Write backend tests in `rabbit-hole/backend/tests/test_relationship_builder.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231132
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382943597
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383094988
+      }
+    ],
+    "1.4 Render \"My notes\" in `rabbit-hole/backend/app/services/pdf_export.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231162
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381444010
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382425218
+      }
+    ],
+    "1.5 Write backend tests in `rabbit-hole/backend/tests/test_export.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231184
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382943631
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383097792
+      }
+    ],
+    "2.1 Create `rabbit-hole/backend/app/services/image_guard.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231208
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381249966
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381405606
+      }
+    ],
+    "2.2 Create `rabbit-hole/backend/app/pipeline/image_resolver.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231230
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381445156
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382425062
+      }
+    ],
+    "2.3 Create `rabbit-hole/backend/app/services/image_store.py` and `rabbit-hole/backend/app/routers/images.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231251
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382446207
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382931470
+      }
+    ],
+    "2.4 Add the `ImageResolver` step to `rabbit-hole/backend/app/pipeline/orchestrator.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231274
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382943696
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383099181
+      }
+    ],
+    "2.5 Write backend tests in `rabbit-hole/backend/tests/test_image_guard.py`, `test_image_resolver.py` and `test_images_router.py`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231297
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383223541
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383486220
+      }
+    ],
+    "3.1 Extend `rabbit-hole/frontend/src/types/index.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231317
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381250826
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381404807
+      }
+    ],
+    "3.2 Add colour, asset and motion helpers": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231340
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381445590
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382426576
+      }
+    ],
+    "3.3 Write `rabbit-hole/frontend/tests/colourLegend.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231359
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382944217
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383096544
+      }
+    ],
+    "3.4 Add `autoLayout` and clamp tilt in `rabbit-hole/frontend/src/lib/boardDerivation.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231379
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381446159
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382427606
+      }
+    ],
+    "3.5 Write `rabbit-hole/frontend/tests/boardDerivation.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231401
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383109195
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383213210
+      }
+    ],
+    "3.6 Create `rabbit-hole/frontend/src/lib/paperStyle.ts` and `rabbit-hole/frontend/src/lib/flickerPlan.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231423
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381251641
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381406932
+      }
+    ],
+    "3.7 Write `rabbit-hole/frontend/tests/paperStyle.property.test.ts` and `flickerPlan.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231441
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382446235
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382931866
+      }
+    ],
+    "4.1 Add redo to `rabbit-hole/frontend/src/store/sessionStore.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231461
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382446818
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382932565
+      }
+    ],
+    "4.2 Write `rabbit-hole/frontend/tests/sessionStore.redo.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231482
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383109228
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383214260
+      }
+    ],
+    "4.3 Add notes slice to `sessionStore.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231501
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796382944881
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383099947
+      }
+    ],
+    "4.4 Write `rabbit-hole/frontend/tests/sessionStore.notes.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231524
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383223763
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383486909
+      }
+    ],
+    "4.5 Add location marker slice to `sessionStore.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231546
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383224328
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383485297
+      }
+    ],
+    "4.6 Write `rabbit-hole/frontend/tests/sessionStore.locationMarkers.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231566
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383495432
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383641577
+      }
+    ],
+    "4.7 Create `rabbit-hole/frontend/src/lib/notesPersistence.ts` and wire into `sessionStore.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231588
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383496131
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383642392
+      }
+    ],
+    "4.8 Write `rabbit-hole/frontend/tests/notesPersistence.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231608
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383650779
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383772542
+      }
+    ],
+    "4.9 Extend `rabbit-hole/frontend/src/lib/exportJson.ts` and add `importSession` to `sessionStore.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231628
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383651429
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383771693
+      }
+    ],
+    "4.10 Write round-trip tests in `rabbit-hole/frontend/tests/exportJson.roundtrip.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231650
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383781074
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383900777
+      }
+    ],
+    "4.11 Apply `card.image` events in `applySSEEvent` in `sessionStore.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231676
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383781593
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383900809
+      }
+    ],
+    "4.12 Write `rabbit-hole/frontend/tests/sessionStore.cardImage.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231734
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383909076
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384108006
+      }
+    ],
+    "5. Checkpoint - Store and backend layers": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231763
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384115962
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384183640
+      }
+    ],
+    "6.1 Apply cork, paper styles and push pins to cards": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231783
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384193866
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384508346
+      }
+    ],
+    "6.2 Create `CardPicture.tsx` and `PlaceholderImage.tsx` and compose them into every card": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231807
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384519540
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386263697
+      }
+    ],
+    "6.3 Write `rabbit-hole/frontend/tests/cardPicture.test.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231829
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386274328
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386599677
+      }
+    ],
+    "6.4 Category-coloured, textured threads, legend and category prompt": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231850
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384194004
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384509204
+      }
+    ],
+    "6.5 Extend `rabbit-hole/frontend/tests/edgeRender.test.tsx` and add `threadTexture.test.tsx` and `colourLegend.property.test.ts` cases": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231874
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384520594
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386265762
+      }
+    ],
+    "6.6 Create `OverheadLight.tsx` and `src/hooks/useOverheadLight.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231897
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384194928
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384510218
+      }
+    ],
+    "6.7 Write `rabbit-hole/frontend/tests/overheadLight.test.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231917
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384521538
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386266378
+      }
+    ],
+    "6.8 Create sticky note, location marker and map backdrop components": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231941
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384522707
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386263751
+      }
+    ],
+    "6.9 Wire everything into `rabbit-hole/frontend/src/components/board/Board.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231963
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386275095
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386599709
+      }
+    ],
+    "6.10 Write board interaction tests in `rabbit-hole/frontend/tests/board.dragNotes.test.tsx` and `sessionStore.drag.property.test.ts`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381231983
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386607583
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387089037
+      }
+    ],
+    "6.11 Update toolbar, File screen and export controls": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232005
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386608377
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387088005
+      }
+    ],
+    "6.12 Write `rabbit-hole/frontend/tests/fileScreen.notes.test.tsx` and `board.network.test.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232024
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387098564
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387370074
+      }
+    ],
+    "7.1 Create `DeskScene.tsx`, `useEntryAnimation.ts` and update `rabbit-hole/frontend/src/screens/HomeScreen.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232045
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384195796
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384510940
+      }
+    ],
+    "7.2 Write `rabbit-hole/frontend/tests/homeScreen.test.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232067
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384523137
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386264645
+      }
+    ],
+    "7.3 Create `DetectiveAnimation.tsx` and update `rabbit-hole/frontend/src/screens/BuildingScreen.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232091
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796386609310
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387089862
+      }
+    ],
+    "7.4 Write `rabbit-hole/frontend/tests/detectiveAnimation.test.tsx`": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232113
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387099630
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387369434
+      }
+    ],
+    "8.1 Update `rabbit-hole/frontend/tests/__snapshots__/cards.snapshot.test.tsx.snap` and any other affected snapshots": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232131
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387100749
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387368117
+      }
+    ],
+    "9. Final checkpoint - Full test suites and Playwright check of the running app": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796381232151
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387378669
+      },
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796391519499
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392470734
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392834499
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796393118681
+      }
+    ],
+    "1. Backend: relationship category, notes in exports, card image model": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383097828
+      }
+    ],
+    "3. Frontend foundations: types, colour map, assets, layout, paper style, flicker plan": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383213237
+      }
+    ],
+    "2. Backend: card image resolution and serving": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796383486258
+      }
+    ],
+    "4. Session store: redo, notes, markers, persistence, import/export, card images": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796384108040
+      }
+    ],
+    "8. Deliberate snapshot updates": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387368162
+      }
+    ],
+    "7. Home and building screens": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387369475
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392833894
+      }
+    ],
+    "6. Board UI: theme, pictures, threads, light, notes, markers": [
+      {
+        "executionId": "90519f29-a97b-4830-899a-766cb8695a22",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796387370115
+      }
+    ],
+    "7.1 Replace the home desk scene with the background image in `rabbit-hole/frontend/src/screens/HomeScreen.tsx`": [
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392470678
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392478909
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392720594
+      }
+    ],
+    "7.2 Update `rabbit-hole/frontend/tests/homeScreen.test.tsx`": [
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392470715
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392728166
+      },
+      {
+        "executionId": "95574a8a-d1c5-438e-9ece-b5af14cdf80f",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796392833868
+      }
+    ],
+    "10.1 Tighten flicker bounds in `rabbit-hole/frontend/src/lib/flickerPlan.ts`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939793
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397952272
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398214696
+      }
+    ],
+    "10.2 Create `rabbit-hole/frontend/src/components/AmbientDarkLayer.tsx` and mount it in `Board.tsx`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939832
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398229814
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399216130
+      }
+    ],
+    "11.1 Replace `autoLayout` in `rabbit-hole/frontend/src/lib/boardDerivation.ts` and update `nextPosition` in `sessionStore.ts`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939868
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397952576
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398215340
+      }
+    ],
+    "12.1 Delete the frontend map and marker components and the board hooks into them": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939896
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397952869
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398215412
+      }
+    ],
+    "12.2 Remove marker state from types, the store and persistence": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939926
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398230527
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399216809
+      }
+    ],
+    "12.3 Remove markers from export, import, PDF, assets and asset generation": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939960
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399228442
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399461072
+      }
+    ],
+    "13.1 Create `rabbit-hole/frontend/src/lib/flashlightPlan.ts`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397939988
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397952914
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398218083
+      }
+    ],
+    "13.2 Create `rabbit-hole/frontend/src/components/building/FlashlightLayer.tsx`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940017
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398230890
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399217438
+      }
+    ],
+    "13.3 Rework `rabbit-hole/frontend/src/screens/BuildingScreen.tsx` and remove the detective": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940044
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399228478
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399461181
+      }
+    ],
+    "14.1 Add the schema fields in `rabbit-hole/backend/app/models/schema.py`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940074
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397953734
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398218645
+      }
+    ],
+    "14.2 Extract entities from each Discovered_Source in `rabbit-hole/backend/app/pipeline/orchestrator.py`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940102
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398232497
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399217683
+      }
+    ],
+    "14.3 Add the disputed-claim check in `orchestrator.py`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940126
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399228703
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399461914
+      }
+    ],
+    "14.4 Surface the new fields in the frontend": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940153
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399474164
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400033095
+      }
+    ],
+    "15.1 Fix the acceptance predicate in `rabbit-hole/backend/app/pipeline/image_resolver.py`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940183
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397954150
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398219260
+      }
+    ],
+    "15.2 Fix log levels and add the aggregated summary": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940213
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399474198
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400033903
+      }
+    ],
+    "16. Review snapshots after the layout, theme and removal changes": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940242
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400605499
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400832274
+      }
+    ],
+    "17. Final checkpoint - Full test suites and Playwright check of the running app": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796397940270
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400833117
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796405748055
+      }
+    ],
+    "11. Ring layout replaces the grid `autoLayout` (Requirement 2)": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796398215382
+      }
+    ],
+    "10. Ambient dark layer and flicker visibility (Requirement 1)": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399216175
+      }
+    ],
+    "12. Remove the map, location markers and user pin placement (Requirement 7)": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399461143
+      }
+    ],
+    "13. Flashlight and dark-until-loaded Building_Screen (Requirement 13)": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796399461207
+      }
+    ],
+    "14. Multi-source card derivation in the backend pipeline (Requirement 14)": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400033135
+      }
+    ],
+    "15. Wikipedia image resolution and log level fix (Requirement 15)": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400033936
+      }
+    ],
+    "12.4 Update and remove tests for the removed feature": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400066448
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400599631
+      }
+    ],
+    "10.3 Update `rabbit-hole/frontend/tests/flickerPlan.property.test.ts` and `overheadLight.test.tsx`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400067253
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400596640
+      }
+    ],
+    "13.4 Write `rabbit-hole/frontend/tests/flashlightPlan.property.test.ts`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400068571
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400600901
+      }
+    ],
+    "14.5 Extend `rabbit-hole/backend/tests/test_orchestrator.py` and `test_source_integrity.py`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400068929
+      },
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400603033
+      }
+    ],
+    "10.4 Write `rabbit-hole/frontend/tests/ambientDarkLayer.test.tsx`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400597380
+      }
+    ],
+    "11.2 Write `rabbit-hole/frontend/tests/boardDerivation.ring.property.test.ts` and update `boardDerivation.property.test.ts`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400598232
+      }
+    ],
+    "12.5 Write absence and legacy-data tests": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400600232
+      }
+    ],
+    "13.5 Write `rabbit-hole/frontend/tests/flashlightLayer.test.tsx` and update `buildingScreen.test.tsx`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400602225
+      }
+    ],
+    "14.6 Write frontend tests for the new fields": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400603617
+      }
+    ],
+    "15.3 Extend `rabbit-hole/backend/tests/test_image_resolver.py`": [
+      {
+        "executionId": "793ae7a8-e08a-4dcd-9306-1e36e824385e",
+        "chatSessionId": "sess_4f6684b4-0342-4ee7-9c71-c735e6b5f98e",
+        "timestamp": 1796400604760
+      }
+    ]
+  }
+}

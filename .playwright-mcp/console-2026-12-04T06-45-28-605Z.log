@@ -1,0 +1,8 @@
+[     376ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[     394ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/favicon.ico:1
+[  108116ms] [WARNING] [React Flow]: The parent container needs a width and a height to render the graph. Help: https://reactflow.dev/error#004 @ http://localhost:5173/node_modules/.vite/deps/@xyflow_react.js?v=ad4f9f64:3513
+[  108119ms] [WARNING] [React Flow]: The parent container needs a width and a height to render the graph. Help: https://reactflow.dev/error#004 @ http://localhost:5173/node_modules/.vite/deps/@xyflow_react.js?v=ad4f9f64:3513
+[  108122ms] [WARNING] [React Flow]: The parent container needs a width and a height to render the graph. Help: https://reactflow.dev/error#004 @ http://localhost:5173/node_modules/.vite/deps/@xyflow_react.js?v=ad4f9f64:3513
+[  109120ms] [WARNING] React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr
+%cYou can ignore this warning if you are subscribed. font-style: italic; @ http://localhost:5173/node_modules/.vite/deps/@xyflow_react.js?v=ad4f9f64:3704
+[  421821ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549

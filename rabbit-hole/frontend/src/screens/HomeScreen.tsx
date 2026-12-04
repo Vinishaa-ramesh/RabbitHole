@@ -1,12 +1,25 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSessionStore } from "../store/sessionStore";
 import { isValidStoryInput } from "../lib/validators";
 import { COLORS } from "../lib/designTokens";
+import inputBackground from "../../assets/input-background.png";
+
+// Input_Panel colours. Each text colour is at least 4.5:1 against PANEL_BG.
+export const PANEL_BG = "#155fca";
+export const PANEL_TEXT = "#f2e9d8";
+export const PANEL_MUTED = "#e8e2d6";
+export const PANEL_ERROR = "#ffe0dd";
+const PAGE_FALLBACK = "#171615";
 
 export function HomeScreen() {
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
 
   const setSessionId = useSessionStore((s) => s.setSessionId);
   const setScreen = useSessionStore((s) => s.setScreen);
@@ -59,26 +72,51 @@ export function HomeScreen() {
 
   return (
     <div
+      data-testid="home-screen"
       style={{
         minHeight: "100vh",
-        background: COLORS.corkSurface,
+        backgroundColor: PAGE_FALLBACK,
+        backgroundImage: `url(${inputBackground})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         fontFamily: "serif",
-        color: "#e8dcc8",
+        color: PANEL_TEXT,
+        padding: "24px 0",
+        boxSizing: "border-box",
       }}
     >
-      <div style={{ maxWidth: 600, width: "100%", padding: "0 24px" }}>
+      <div
+        data-testid="input-panel"
+        style={{
+          maxWidth: 400,
+          width: "calc(100% - 48px)",
+          maxHeight: 280,
+          padding: "28px 24px",
+          background: PANEL_BG,
+          color: PANEL_TEXT,
+          border: `1px solid ${COLORS.screenblue}`,
+          borderRadius: 4,
+          boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
+          boxSizing: "border-box",
+          position: "fixed",
+          top: "40.5%",
+          left: "51%",
+          transform: "translate(-50%, -50%)",
+        }}
+      >
         {/* Logo / title */}
-        <div style={{ marginBottom: 40, textAlign: "center" }}>
+        <div style={{ marginBottom: 28, textAlign: "center" }}>
           <div
             style={{
-              fontSize: 48,
+              fontSize: 28,
               fontWeight: 700,
               letterSpacing: 2,
-              color: "#e8dcc8",
+              color: PANEL_TEXT,
               lineHeight: 1,
             }}
           >
@@ -86,8 +124,8 @@ export function HomeScreen() {
           </div>
           <div
             style={{
-              fontSize: 15,
-              color: COLORS.grey,
+              fontSize: 12,
+              color: PANEL_MUTED,
               marginTop: 8,
               fontFamily: "sans-serif",
             }}
@@ -106,7 +144,7 @@ export function HomeScreen() {
               borderRadius: 2,
               fontSize: 13,
               fontFamily: "sans-serif",
-              background: "rgba(0,0,0,0.25)",
+              background: "rgba(255,255,255,0.05)",
             }}
           >
             <span style={{ color: COLORS.amber }}>
@@ -149,34 +187,40 @@ export function HomeScreen() {
 
         {/* Story input */}
         <textarea
+          ref={inputRef}
+          aria-label="Story or article URL"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Paste a news article URL or the article text here…"
           rows={6}
           style={{
+            display: "block",
             width: "100%",
-            background: COLORS.agedPaper,
-            color: "#1a1510",
-            border: `1px solid ${error ? COLORS.redAccent : COLORS.grey}`,
+            background: "#0f0e0d",
+            color: PANEL_TEXT,
+            border: `1px solid ${error ? PANEL_ERROR : COLORS.grey}`,
             borderRadius: 2,
-            padding: "12px 14px",
+            padding: "8px 10px",
             fontSize: 14,
-            fontFamily: "serif",
+            fontFamily: "monospace",
             resize: "vertical",
-            outline: "none",
             boxSizing: "border-box",
             lineHeight: 1.6,
+            caretColor: PANEL_TEXT,
+            marginTop: -10
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) handleSubmit();
           }}
         />
+        <style>{`textarea::placeholder { color: ${PANEL_MUTED}; opacity: 1; }`}</style>
 
         {/* Inline validation message */}
         {error && (
           <div
+            role="alert"
             style={{
-              color: COLORS.redAccent,
+              color: PANEL_ERROR,
               fontSize: 12,
               marginTop: 8,
               fontFamily: "sans-serif",
@@ -190,7 +234,7 @@ export function HomeScreen() {
           onClick={handleSubmit}
           disabled={loading}
           style={{
-            marginTop: 16,
+            marginTop: 12,
             width: "100%",
             background: COLORS.redAccent,
             color: "#fff",
@@ -209,10 +253,10 @@ export function HomeScreen() {
 
         <div
           style={{
-            marginTop: 12,
+            marginTop: 2,
             textAlign: "center",
             fontSize: 11,
-            color: COLORS.grey,
+            color: PANEL_MUTED,
             fontFamily: "sans-serif",
           }}
         >

@@ -111,3 +111,159 @@ def test_no_llm_call_or_link_when_entities_do_not_co_occur():
     builder, fake = _builder({"has_relationship": True, "quoted_sentence": "Only Alice appears here."})
     assert _run(builder, [a, b], [source]) == []
     assert fake.calls == 0
+
+
+# ---------------------------------------------------------------------------
+# Relationship category (detective-board-redesign)
+# **Validates: Requirements 6.6, 10.5, 10.6, 11.1, 11.10**
+# ---------------------------------------------------------------------------
+
+import logging  # noqa: E402
+
+import pytest  # noqa: E402
+
+from app.models.schema import RelationshipCategory, StringLink  # noqa: E402
+
+_EXCERPT = "Alice Smith founded Acme Corp in 2010. The firm later moved."
+_QUOTE = "Alice Smith founded Acme Corp in 2010."
+_ALICE = Entity(name="Alice Smith", type="person", context="x")
+_ACME = Entity(name="Acme Corp", type="organization", context="y")
+_VALID = [c.value for c in RelationshipCategory]
+_LOGGER_NAME = "app.pipeline.relationship_builder"
+
+
+def _payload(**extra) -> dict:
+    return {"has_relationship": True, "quoted_sentence": _QUOTE, "label": "founded", **extra}
+
+
+def _one_link(payload: dict, **kwargs):
+    source = Source(id="s1", url="https://example.com/a", excerpt=_EXCERPT)
+    builder, _ = _builder(payload)
+    links = asyncio.run(builder.build_links([_ALICE, _ACME], [source], **kwargs))
+    assert len(links) == 1
+    return links[0]
+
+
+@pytest.mark.parametrize("value", _VALID)
+def test_valid_category_passes_through(value):
+    assert _one_link(_payload(category=value)).category == RelationshipCategory(value)
+
+
+def test_missing_category_becomes_other():
+    assert _one_link(_payload()).category == RelationshipCategory.OTHER
+
+
+def test_null_category_becomes_other():
+    assert _one_link(_payload(category=None)).category == RelationshipCategory.OTHER
+
+
+def test_invalid_category_becomes_other():
+    assert _one_link(_payload(category="romantic")).category == RelationshipCategory.OTHER
+
+
+def test_legacy_string_link_without_category_loads_as_null():
+    legacy = {
+        "id": "l1", "source_card_id": "a", "target_card_id": "b",
+        "label": "founded", "source_id": "s1", "is_user_guess": False,
+    }
+    assert StringLink(**legacy).category is None
+    assert StringLink.model_validate_json(json.dumps(legacy)).category is None
+
+
+def test_invalid_category_logs_required_fields_without_raw_value(caplog):
+    secret = "ZZ-SECRET-INVALID-VALUE"
+    with caplog.at_level(logging.WARNING, logger=_LOGGER_NAME):
+        link = _one_link(_payload(category=secret), request_id="req-123", session_id="sess-456")
+    assert link.category == RelationshipCategory.OTHER
+    records = [r for r in caplog.records if "invalid_category" in r.getMessage()]
+    assert len(records) == 1
+    message = records[0].getMessage()
+    assert "request_id=req-123" in message
+    assert "session_id=sess-456" in message
+    assert "stage=RelationshipBuilder" in message
+    assert "error_category=invalid_category" in message
+    assert secret not in message
+    assert secret not in caplog.text
+
+
+def test_valid_or_missing_category_does_not_log_invalid_category(caplog):
+    with caplog.at_level(logging.WARNING, logger=_LOGGER_NAME):
+        _one_link(_payload(category="financial"))
+    assert "invalid_category" not in caplog.text
+
+
+class _ListHandler(logging.Handler):
+    def __init__(self) -> None:
+        super().__init__(logging.WARNING)
+        self.messages: list[str] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.messages.append(record.getMessage())
+
+
+_invalid_values = st.one_of(
+    st.text(max_size=30).filter(lambda s: s.strip().lower() not in _VALID),
+    st.integers(),
+    st.booleans(),
+    st.lists(st.text(max_size=5), max_size=3),
+    st.dictionaries(st.text(max_size=5), st.text(max_size=5), max_size=2),
+)
+_labels = st.text(alphabet=st.characters(whitelist_categories=("Lu", "Ll")), min_size=1, max_size=40)
+
+
+# Feature: detective-board-redesign, Property 7: Backend rewrites invalid categories to "other" without altering other StringLink fields
+@settings(max_examples=100, deadline=None)
+@given(invalid=_invalid_values, label=_labels)
+def test_property_7_invalid_category_rewritten_to_other_other_fields_unchanged(invalid, label):
+    """**Validates: Requirements 6.6, 10.5, 10.6, 11.10**"""
+    handler = _ListHandler()
+    lg = logging.getLogger(_LOGGER_NAME)
+    lg.addHandler(handler)
+    try:
+        bad = _one_link(_payload(category=invalid, label=label), request_id="r", session_id="s")
+    finally:
+        lg.removeHandler(handler)
+    baseline = _one_link(_payload(category="other", label=label))
+
+    assert bad.category == RelationshipCategory.OTHER
+    for field in ("source_card_id", "target_card_id", "label", "source_id", "is_user_guess", "evidence_quote"):
+        assert getattr(bad, field) == getattr(baseline, field)
+    # Invalid (non-null) values are logged, never with the raw value.
+    if invalid is not None:
+        assert any("error_category=invalid_category" in m for m in handler.messages)
+        if isinstance(invalid, str) and len(invalid) >= 4:
+            assert all(invalid not in m for m in handler.messages)
+
+
+@st.composite
+def _scenario(draw):
+    a = draw(_names)
+    b = draw(_names.filter(lambda n: n.lower() != a.lower() and n.lower() not in a.lower() and a.lower() not in n.lower()))
+    cooccurs = draw(st.booleans())
+    excerpt = f"{a} hired {b}." if cooccurs else f"Only {a} appears here."
+    category = draw(st.one_of(st.none(), st.sampled_from(_VALID), _invalid_values))
+    return a, b, excerpt, cooccurs, category
+
+
+# Feature: detective-board-redesign, Property 8: Category is only assigned alongside an existing source
+@settings(max_examples=100, deadline=None)
+@given(sc=_scenario())
+def test_property_8_category_only_assigned_with_existing_source(sc):
+    """**Validates: Requirements 6.6, 11.1**"""
+    a, b, excerpt, cooccurs, category = sc
+    source = Source(id="s1", url="https://example.com/a", excerpt=excerpt)
+    payload = {"has_relationship": True, "quoted_sentence": excerpt, "label": "hired"}
+    if category is not None:
+        payload["category"] = category
+    builder, _ = _builder(payload)
+    entities = [Entity(name=a, type="person", context="x"), Entity(name=b, type="person", context="y")]
+    links = asyncio.run(builder.build_links(entities, [source]))
+
+    if not cooccurs:
+        assert links == []  # no source, so no link and no category
+    for link in links:
+        assert link.source_id == source.id
+        assert link.evidence_quote and link.evidence_quote in source.excerpt
+        assert link.category in set(RelationshipCategory)
+    # Legacy links without a source-backed build never gain a category.
+    assert all(link.category is not None for link in links)

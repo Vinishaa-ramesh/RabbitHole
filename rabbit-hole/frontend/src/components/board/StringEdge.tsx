@@ -1,33 +1,49 @@
 /**
- * StringEdge — red yarn line with a natural midpoint sag.
+ * StringEdge — sourced thread, coloured by relationship category with a
+ * multiply-blended twist texture. Falls back to a solid line if the texture
+ * fails to load. Colour indicates relationship type only.
  */
-
-import { getBezierPath, type EdgeProps } from "@xyflow/react";
+import type { EdgeProps } from "@xyflow/react";
+import { threadColour } from "../../lib/colourLegend";
+import type { StringLink } from "../../types";
+import { sagPath, categoryName } from "./edgePath";
+import { THREAD_TEXTURE_ID, ThreadTexture, useThreadTextureStatus } from "./ThreadTexture";
 
 export function StringEdge({
   sourceX, sourceY, targetX, targetY,
-  sourcePosition, targetPosition,
-  markerEnd, style,
+  markerEnd, style, data,
 }: EdgeProps) {
-  const dx = targetX - sourceX;
-  const dy = targetY - sourceY;
-  const distance = Math.sqrt(dx * dx + dy * dy);
-  const sag = Math.max(30, distance * 0.15);
-
-  // Mid-point with downward sag.
-  const midX = (sourceX + targetX) / 2;
-  const midY = (sourceY + targetY) / 2 + sag;
-
-  const path = `M ${sourceX},${sourceY} Q ${midX},${midY} ${targetX},${targetY}`;
+  const textureStatus = useThreadTextureStatus();
+  const link = (data as { link?: StringLink } | undefined)?.link;
+  const category = link?.category ?? null;
+  const colour = threadColour(category);
+  const { d } = sagPath(sourceX, sourceY, targetX, targetY);
+  const label = `${categoryName(category)} relationship`;
 
   return (
-    <path
-      d={path}
-      stroke="#B33A35"
-      strokeWidth={2.5}
-      fill="none"
-      markerEnd={markerEnd}
-      style={style}
-    />
+    <g role="img" aria-label={label} data-category={categoryName(category)}>
+      <title>{label}</title>
+      <ThreadTexture />
+      <path
+        data-testid="thread-base"
+        d={d}
+        stroke={colour}
+        strokeWidth={2.5}
+        fill="none"
+        markerEnd={markerEnd}
+        style={style}
+      />
+      {textureStatus === "ready" && (
+        <path
+          data-testid="thread-texture"
+          d={d}
+          stroke={`url(#${THREAD_TEXTURE_ID})`}
+          strokeWidth={2.5}
+          fill="none"
+          opacity={0.45}
+          style={{ mixBlendMode: "multiply", pointerEvents: "none" }}
+        />
+      )}
+    </g>
   );
 }

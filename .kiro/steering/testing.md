@@ -41,6 +41,13 @@ Test:
 ## Security Testing
 Test malformed URLs, private IP access, unsafe redirects, oversized responses, prompt injection, and invalid payloads.
 
+## Browser Testing
+- Use Playwright MCP to test Rabbit Hole in a real browser.
+- Verify evidence cards, investigation boards, relationships, timelines, undo/redo and exports.
+- Check browser console errors and failed network requests.
+- Verify changes after implementation.
+- Never claim tests passed unless they were actually executed.
+
 ## SSE and Data Integrity
 - Test connection failures and reconnections.
 - Prevent duplicate event processing.

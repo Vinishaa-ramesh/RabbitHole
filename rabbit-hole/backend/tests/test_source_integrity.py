@@ -161,3 +161,50 @@ def test_multiple_cards_sharing_same_source():
         source = sources_by_id[card.source_id]
         assert source.url
         assert source.excerpt
+
+
+# ---------------------------------------------------------------------------
+# Task 14.5: additional_source_ids integrity (Requirement 14.4)
+# ---------------------------------------------------------------------------
+def test_additional_source_ids_default_to_empty_and_legacy_payload_loads():
+    assert Card(id="c", type="person", title="A", source_id="src-0").additional_source_ids == []
+    legacy = Card.model_validate({"id": "c", "type": "person", "title": "A", "source_id": "src-0"})
+    assert legacy.additional_source_ids == []
+
+
+def test_every_additional_source_id_resolves_in_pipeline_output():
+    """Primary and additional ids of a pipeline-built card all exist with non-empty text."""
+    import asyncio
+    import json
+    import os
+    from unittest.mock import AsyncMock, MagicMock
+
+    os.environ.setdefault("LLM_API_KEY", "test-key")
+    os.environ.setdefault("SEARCH_API_KEY", "test-key")
+    from app.pipeline.entity_extractor import Entity
+    from app.pipeline.orchestrator import ResearchPipeline
+
+    srcs = [
+        Source(id="s0", url="https://a.example/0", excerpt="Alice Smith spoke."),
+        Source(id="s1", url="https://a.example/1", excerpt="Alice Smith left."),
+    ]
+
+    async def go():
+        pipe = ResearchPipeline(session_id="s")
+        pipe._extractor.extract = MagicMock(return_value=[Entity(name="Alice Smith", type="person", context="c")])
+        pipe._search_agent.search = MagicMock(return_value=[object(), object()])
+        pipe._source_retriever.retrieve = AsyncMock(return_value=srcs)
+        pipe._relationship_builder.build_links = AsyncMock(return_value=[])
+        pipe._image_resolver.resolve = AsyncMock(return_value=[])
+        return [f async for f in pipe.run("Alice Smith gave a statement to reporters today. " * 3)]
+
+    frames = [json.loads(f[len("data: "):]) for f in asyncio.run(go())]
+    result = frames[-1]["data"]
+    by_id = {s["id"]: s for s in result["sources"]}
+    multi = [c for c in result["cards"] if c["additional_source_ids"]]
+    assert multi, "expected a multi-source card"
+    for card in multi:
+        ids = [card["source_id"], *card["additional_source_ids"]]
+        assert len(ids) == len(set(ids))
+        for sid in ids:
+            assert by_id[sid]["url"].strip() and by_id[sid]["excerpt"].strip()

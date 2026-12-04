@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
 
@@ -20,6 +21,8 @@ _USER_AGENT = (
 )
 
 _EXCERPT_MAX = 500
+_CONCURRENCY = 8
+_FETCH_TIMEOUT = 10.0
 
 
 def _truncate(text: str) -> str:
@@ -31,44 +34,51 @@ class SourceRetriever:
     """Retrieve pages from search results and produce Source objects."""
 
     async def retrieve(self, search_results: list[SearchResult]) -> list[Source]:
-        sources: list[Source] = []
+        """Fetch results concurrently (bounded); result order is preserved."""
+        semaphore = asyncio.Semaphore(_CONCURRENCY)
         async with httpx.AsyncClient(
             follow_redirects=True,
-            timeout=20.0,
+            timeout=_FETCH_TIMEOUT,
             headers={"User-Agent": _USER_AGENT},
         ) as client:
-            for result in search_results:
-                try:
-                    response = await client.get(result.url)
-                    if response.status_code >= 400:
-                        logger.debug("Skipping %s — HTTP %s", result.url, response.status_code)
-                        continue
-                    # Treat retrieved text as untrusted data — extract via trafilatura,
-                    # do not forward raw HTML as LLM instructions.
-                    text = trafilatura.extract(
-                        response.text,
-                        include_comments=False,
-                        include_tables=False,
-                    )
-                    if not text or not text.strip():
-                        logger.debug("Skipping %s — empty body after extraction", result.url)
-                        continue
 
-                    # Extract publication date from metadata if available.
-                    metadata = trafilatura.extract_metadata(response.text)
-                    pub_date: str | None = None
-                    if metadata and metadata.date:
-                        pub_date = metadata.date
+            async def fetch_one(result: SearchResult) -> Source | None:
+                async with semaphore:
+                    return await self._fetch_source(client, result)
 
-                    excerpt = _truncate(text.strip())
-                    sources.append(
-                        Source(
-                            id=str(uuid.uuid4()),
-                            url=result.url,
-                            excerpt=excerpt,
-                            publication_date=pub_date,
-                        )
-                    )
-                except Exception as exc:  # noqa: BLE001
-                    logger.debug("Skipping %s — %s", result.url, exc)
-        return sources
+            fetched = await asyncio.gather(*(fetch_one(r) for r in search_results))
+        return [s for s in fetched if s is not None]
+
+    async def _fetch_source(
+        self, client: httpx.AsyncClient, result: SearchResult
+    ) -> Source | None:
+        try:
+            response = await client.get(result.url)
+            if response.status_code >= 400:
+                logger.debug("Skipping %s — HTTP %s", result.url, response.status_code)
+                return None
+            # Treat retrieved text as untrusted data — extract via trafilatura,
+            # do not forward raw HTML as LLM instructions.
+            text = trafilatura.extract(
+                response.text,
+                include_comments=False,
+                include_tables=False,
+            )
+            if not text or not text.strip():
+                logger.debug("Skipping %s — empty body after extraction", result.url)
+                return None
+
+            metadata = trafilatura.extract_metadata(response.text)
+            pub_date: str | None = None
+            if metadata and metadata.date:
+                pub_date = metadata.date
+
+            return Source(
+                id=str(uuid.uuid4()),
+                url=result.url,
+                excerpt=_truncate(text.strip()),
+                publication_date=pub_date,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("Skipping %s — %s", result.url, exc)
+            return None

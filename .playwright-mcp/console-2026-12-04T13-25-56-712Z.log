@@ -1,0 +1,38 @@
+[      39ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[  786106ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/board/cards/cardStyles.ts?t=1796391542723:1
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/StoryCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/SearchFilter.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/SourceIndicator.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PersonCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuestionCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/DocumentCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/CardPicture.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786106ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786107ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786107ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/OrgCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786107ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786107ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786107ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/EventCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786107ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/CardShell.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786108ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786108ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuoteCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786108ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  786115ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/board/Board.tsx?t=1796391542723:1
+[  786116ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  876692ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/lib/mapAssets.ts?t=1796391633395:1
+[  876692ms] [ERROR] [hmr] Failed to reload /src/components/board/MapBackdrop.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  876692ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PlaceholderImage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  885683ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/lib/mapAssets.ts?t=1796391642383:1
+[  885683ms] [ERROR] [hmr] Failed to reload /src/components/board/MapBackdrop.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  885683ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PlaceholderImage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[  898380ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[  898385ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[  899387ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[  900791ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/lib/mapAssets.ts:1
+[  942400ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[ 1814582ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/src/components/home/DeskScene.tsx?t=1796392571276:1
+[ 1814582ms] [ERROR] [hmr] Failed to reload /src/components/home/DeskScene.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[ 3491197ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/lib/mapAssets.ts?t=1796394247891:1
+[ 3491204ms] [ERROR] [hmr] Failed to reload /src/components/board/MapBackdrop.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[ 3491204ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PlaceholderImage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176

@@ -1,0 +1,11 @@
+- generic [ref=f4e13]:
+  - generic [ref=f4e14]:
+    - generic [ref=f4e16]: Connecting…
+    - generic [ref=f4e17]: · 0 cards found
+  - application [ref=f4e20]:
+    - generic "Control Panel" [ref=f4e23]:
+      - button "Zoom In" [ref=f4e24] [cursor=pointer]
+      - button "Zoom Out" [ref=f4e27] [cursor=pointer]
+      - button "Fit View" [ref=f4e30] [cursor=pointer]
+      - button "Toggle Interactivity" [ref=f4e33] [cursor=pointer]
+    - img "Mini Map" [ref=f4e37]

@@ -4,15 +4,20 @@
 
 import { create } from "zustand";
 import type {
+  BoardSnapshot,
   Card,
+  Note,
   PipelineResult,
+  RelationshipCategory,
   RunnerUp,
   Source,
   SSEEvent,
   StringLink,
   TurningPoint,
 } from "../types";
-import { exportJSON } from "../lib/exportJson";
+import { exportJSON, importJSON } from "../lib/exportJson";
+import { autoLayout } from "../lib/boardDerivation";
+import { loadNotes, saveNotes } from "../lib/notesPersistence";
 
 export type Screen = "home" | "building" | "board" | "file";
 
@@ -21,12 +26,7 @@ export interface XYPosition {
   y: number;
 }
 
-export interface BoardSnapshot {
-  cards: Map<string, Card>;
-  links: Map<string, StringLink>;
-  trail: string[];
-  turningPoint: TurningPoint | null;
-}
+export type { BoardSnapshot };
 
 const HISTORY_MAX = 50;
 
@@ -40,6 +40,9 @@ function cloneSnapshot(state: SessionState): BoardSnapshot {
     ),
     trail: [...state.trail],
     turningPoint: state.turningPoint ? { ...state.turningPoint } : null,
+    notes: new Map(
+      Array.from(state.notes.entries()).map(([k, v]) => [k, { ...v }])
+    ),
   };
 }
 
@@ -50,10 +53,14 @@ export interface SessionState {
   sources: Map<string, Source>;
   trail: string[];
   turningPoint: TurningPoint | null;
+  notes: Map<string, Note>;
   runnerUps: RunnerUp[];
   history: BoardSnapshot[];
+  future: BoardSnapshot[];
   screen: Screen;
   pipelineStep: string | null;
+  /** Non-blocking informational message from the pipeline (not an error). */
+  pipelineMessage: { message: string; failedOrEmptyCount: number } | null;
   error: string | null;
   spotlightCardId: string | null;
 
@@ -61,12 +68,19 @@ export interface SessionState {
   setSessionId(id: string): void;
   applySSEEvent(event: SSEEvent): void;
   dragCard(cardId: string, position: XYPosition): void;
-  drawUserLink(sourceCardId: string, targetCardId: string, label: string): void;
+  drawUserLink(sourceCardId: string, targetCardId: string, label: string, category?: RelationshipCategory | null): void;
   pinGhostCard(cardId: string): void;
   dismissGhostCard(cardId: string): void;
   setTurningPoint(cardId: string | null): void;
+  addFreeNote(text: string, position: XYPosition): void;
+  addAttachedNote(text: string, cardId: string): void;
+  updateNoteText(noteId: string, text: string): void;
+  moveNote(noteId: string, position: XYPosition): void;
+  deleteNote(noteId: string): void;
   undo(): void;
+  redo(): void;
   exportJSON(): string;
+  importSession(json: string): { noteConversions: string[] };
   setScreen(screen: Screen): void;
   toggleSpotlight(cardId: string): void;
   reset(): void;
@@ -78,31 +92,91 @@ function pushHistory(history: BoardSnapshot[], snapshot: BoardSnapshot): BoardSn
   return next;
 }
 
-/** Auto-assign a grid position for newly added cards. */
-let _cardIndex = 0;
-function nextPosition(): XYPosition {
-  _cardIndex += 1;
-  const col = (_cardIndex - 1) % 5;
-  const row = Math.floor((_cardIndex - 1) / 5);
-  return { x: 80 + col * 260, y: 80 + row * 220 };
+export const NOTE_MAX_LENGTH = 2000;
+export const ATTACHED_NOTE_DEFAULT_OFFSET: XYPosition = { x: 24, y: -24 };
+
+/** Trim-check and truncate note text. Returns null when empty/whitespace-only. */
+function normalizeNoteText(text: string): string | null {
+  if (typeof text !== "string" || text.trim() === "") return null;
+  return text.slice(0, NOTE_MAX_LENGTH);
 }
 
-export const useSessionStore = create<SessionState>((set, get) => ({
+/**
+ * Convert every note attached to `cardId` into a free note at card position
+ * plus offset. Pure: returns a new notes map; caller applies it in its own set().
+ */
+function detachNotesForRemovedCard(
+  notes: Map<string, Note>,
+  card: Card | undefined,
+  cardId: string
+): Map<string, Note> {
+  const next = new Map(notes);
+  notes.forEach((note, id) => {
+    if (note.card_id !== cardId) return;
+    const base = card?.position ?? { x: 0, y: 0 };
+    const off = note.offset ?? { x: 0, y: 0 };
+    const { offset: _offset, ...rest } = note;
+    void _offset;
+    next.set(id, {
+      ...rest,
+      position: { x: base.x + off.x, y: base.y + off.y },
+      card_id: null,
+    });
+  });
+  return next;
+}
+
+/** Collision-free position for a new card, computed against the cards already on the board. */
+function nextPosition(existing: Map<string, Card>, card: Card): XYPosition {
+  const others = Array.from(existing.values()).filter((c) => c.id !== card.id);
+  const fresh = { ...card, position: undefined } as Card;
+  return autoLayout([...others, fresh]).get(card.id) as XYPosition;
+}
+
+export const useSessionStore = create<SessionState>((rawSet, get) => {
+  // Wrapped setter: persists notes whenever a mutation (including undo/redo)
+  // replaces the notes map. reset() and restore use rawSet directly so
+  // they never overwrite saved data.
+  const set: typeof rawSet = (partial, replace) => {
+    const before = get();
+    (rawSet as (p: unknown, r?: boolean) => void)(partial, replace);
+    const after = get();
+    if (after.notes !== before.notes) {
+      saveNotes(Array.from(after.notes.values()));
+    }
+  };
+
+  const restored = loadNotes();
+
+  return {
   sessionId: null,
   cards: new Map(),
   links: new Map(),
   sources: new Map(),
   trail: [],
   turningPoint: null,
+  notes: new Map((restored?.notes ?? []).map((n) => [n.id, n] as const)),
   runnerUps: [],
   history: [],
+  future: [],
   screen: "home",
   pipelineStep: null,
+  pipelineMessage: null,
   error: null,
   spotlightCardId: null,
 
   setSessionId(id) {
-    set({ sessionId: id });
+    const loaded = loadNotes();
+    if (!loaded) {
+      rawSet({ sessionId: id });
+      return;
+    }
+    // Merge restored items under any already-present ones (current wins).
+    const state = get();
+    const notes = new Map<string, Note>();
+    loaded.notes.forEach((n) => notes.set(n.id, n));
+    state.notes.forEach((n, k) => notes.set(k, n));
+    rawSet({ sessionId: id, notes });
   },
 
   applySSEEvent(event) {
@@ -112,16 +186,31 @@ export const useSessionStore = create<SessionState>((set, get) => ({
           return { pipelineStep: event.data.step };
 
         case "card.added": {
-          const card = { ...event.data, position: nextPosition() };
+          const card = { ...event.data, position: event.data.position ?? nextPosition(state.cards, event.data) };
           const cards = new Map(state.cards);
           cards.set(card.id, card);
           return { cards };
         }
 
         case "card.ghost": {
-          const card = { ...event.data, is_ghost: true, position: nextPosition() };
+          const card = {
+            ...event.data,
+            is_ghost: true,
+            position: event.data.position ?? nextPosition(state.cards, event.data),
+          };
           const cards = new Map(state.cards);
           cards.set(card.id, card);
+          return { cards };
+        }
+
+        case "card.image": {
+          const existing = state.cards.get(event.data.card_id);
+          if (!existing) return {};
+          if (JSON.stringify(existing.image) === JSON.stringify(event.data.image)) {
+            return {};
+          }
+          const cards = new Map(state.cards);
+          cards.set(existing.id, { ...existing, image: event.data.image });
           return { cards };
         }
 
@@ -140,9 +229,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         case "pipeline.complete": {
           const result: PipelineResult = event.data;
           const cards = new Map<string, Card>();
-          result.cards.forEach((c) =>
-            cards.set(c.id, { ...c, position: nextPosition() })
-          );
+          const layout = autoLayout(result.cards);
+          result.cards.forEach((c) => cards.set(c.id, { ...c, position: layout.get(c.id) }));
           const links = new Map<string, StringLink>();
           result.links.forEach((l) => links.set(l.id, l));
           const sources = new Map<string, Source>();
@@ -159,6 +247,15 @@ export const useSessionStore = create<SessionState>((set, get) => ({
           };
         }
 
+        case "pipeline.message": {
+          const n = event.data.failed_or_empty_count;
+          return {
+            pipelineMessage: {
+              message: String(event.data.message ?? ""),
+              failedOrEmptyCount: typeof n === "number" && Number.isFinite(n) ? n : 0,
+            },
+          };
+        }
         case "pipeline.error":
           return { error: event.data.message, pipelineStep: null };
 
@@ -173,13 +270,13 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       const history = pushHistory(state.history, cloneSnapshot(state));
       const cards = new Map(state.cards);
       const card = cards.get(cardId);
-      if (!card) return { history };
+      if (!card) return { history, future: [] };
       cards.set(cardId, { ...card, position });
-      return { cards, history };
+      return { cards, history, future: [] };
     });
   },
 
-  drawUserLink(sourceCardId, targetCardId, label) {
+  drawUserLink(sourceCardId, targetCardId, label, category = null) {
     set((state) => {
       const history = pushHistory(state.history, cloneSnapshot(state));
       const id = `user-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -190,10 +287,11 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         label,
         source_id: "",
         is_user_guess: true,
+        category,
       };
       const links = new Map(state.links);
       links.set(id, link);
-      return { links, history };
+      return { links, history, future: [] };
     });
   },
 
@@ -202,9 +300,9 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       const history = pushHistory(state.history, cloneSnapshot(state));
       const cards = new Map(state.cards);
       const card = cards.get(cardId);
-      if (!card) return { history };
+      if (!card) return { history, future: [] };
       cards.set(cardId, { ...card, is_ghost: false });
-      return { cards, history };
+      return { cards, history, future: [] };
     });
   },
 
@@ -212,8 +310,96 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     set((state) => {
       const history = pushHistory(state.history, cloneSnapshot(state));
       const cards = new Map(state.cards);
+      const removed = cards.get(cardId);
       cards.delete(cardId);
-      return { cards, history };
+      const notes = detachNotesForRemovedCard(state.notes, removed, cardId);
+      return { cards, notes, history, future: [] };
+    });
+  },
+
+  addFreeNote(text, position) {
+    set((state) => {
+      const clean = normalizeNoteText(text);
+      if (clean === null) return {};
+      const history = pushHistory(state.history, cloneSnapshot(state));
+      const id = `note-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const note: Note = {
+        id,
+        text: clean,
+        position: { ...position },
+        created_at: new Date().toISOString(),
+        card_id: null,
+        is_user_written: true,
+      };
+      const notes = new Map(state.notes);
+      notes.set(id, note);
+      return { notes, history, future: [] };
+    });
+  },
+
+  addAttachedNote(text, cardId) {
+    set((state) => {
+      const clean = normalizeNoteText(text);
+      const card = state.cards.get(cardId);
+      if (clean === null || !card) return {};
+      const history = pushHistory(state.history, cloneSnapshot(state));
+      const id = `note-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const offset = { ...ATTACHED_NOTE_DEFAULT_OFFSET };
+      const note: Note = {
+        id,
+        text: clean,
+        position: { x: (card.position?.x ?? 0) + offset.x, y: (card.position?.y ?? 0) + offset.y },
+        offset,
+        created_at: new Date().toISOString(),
+        card_id: cardId,
+        is_user_written: true,
+      };
+      const notes = new Map(state.notes);
+      notes.set(id, note);
+      return { notes, history, future: [] };
+    });
+  },
+
+  updateNoteText(noteId, text) {
+    set((state) => {
+      const note = state.notes.get(noteId);
+      const clean = normalizeNoteText(text);
+      if (!note || clean === null) return {};
+      const history = pushHistory(state.history, cloneSnapshot(state));
+      const notes = new Map(state.notes);
+      notes.set(noteId, { ...note, text: clean });
+      return { notes, history, future: [] };
+    });
+  },
+
+  moveNote(noteId, position) {
+    set((state) => {
+      const note = state.notes.get(noteId);
+      if (!note) return {};
+      const history = pushHistory(state.history, cloneSnapshot(state));
+      const notes = new Map(state.notes);
+      const card = note.card_id ? state.cards.get(note.card_id) : undefined;
+      if (card) {
+        // Attached note: position is absolute; store the offset from the card.
+        notes.set(noteId, {
+          ...note,
+          position: { ...position },
+          offset: { x: position.x - (card.position?.x ?? 0), y: position.y - (card.position?.y ?? 0) },
+        });
+      } else {
+        notes.set(noteId, { ...note, position: { ...position } });
+      }
+      return { notes, history, future: [] };
+    });
+  },
+
+  deleteNote(noteId) {
+    set((state) => {
+      if (!state.notes.has(noteId)) return {};
+      const history = pushHistory(state.history, cloneSnapshot(state));
+      const notes = new Map(state.notes);
+      notes.delete(noteId);
+      return { notes, history, future: [] };
     });
   },
 
@@ -240,7 +426,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         ? { card_id: cardId, explanation: state.turningPoint?.explanation ?? "", source_id: state.turningPoint?.source_id ?? "" }
         : null;
 
-      return { cards, turningPoint, history };
+      return { cards, turningPoint, history, future: [] };
     });
   },
 
@@ -249,12 +435,34 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       if (state.history.length === 0) return {};
       const history = [...state.history];
       const snapshot = history.pop()!;
+      const future = [...state.future, cloneSnapshot(state)];
+      if (future.length > HISTORY_MAX) future.shift();
       return {
         cards: snapshot.cards,
         links: snapshot.links,
         trail: snapshot.trail,
         turningPoint: snapshot.turningPoint,
+        notes: snapshot.notes,
         history,
+        future,
+      };
+    });
+  },
+
+  redo() {
+    set((state) => {
+      if (state.future.length === 0) return {};
+      const future = [...state.future];
+      const snapshot = future.pop()!;
+      const history = pushHistory(state.history, cloneSnapshot(state));
+      return {
+        cards: snapshot.cards,
+        links: snapshot.links,
+        trail: snapshot.trail,
+        turningPoint: snapshot.turningPoint,
+        notes: snapshot.notes,
+        history,
+        future,
       };
     });
   },
@@ -265,7 +473,28 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       cards: state.cards,
       links: state.links,
       sources: state.sources,
+      notes: state.notes,
     });
+  },
+
+  importSession(json) {
+    // Parse and validate fully before touching state; throws on bad input.
+    const { payload, noteConversions } = importJSON(json);
+    const cards = new Map(payload.cards.map((c) => [c.id, c] as const));
+    const tp = payload.cards.find((c) => c.is_turning_point);
+    set({
+      cards,
+      links: new Map(payload.links.map((l) => [l.id, l] as const)),
+      sources: new Map(payload.sources.map((s) => [s.id, s] as const)),
+      notes: new Map(payload.notes.map((n) => [n.id, n] as const)),
+      trail: [],
+      turningPoint: tp ? { card_id: tp.id, explanation: "", source_id: tp.source_id } : null,
+      runnerUps: [],
+      history: [],
+      future: [],
+      spotlightCardId: null,
+    });
+    return { noteConversions };
   },
 
   setScreen(screen) {
@@ -279,23 +508,26 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   },
 
   reset() {
-    _cardIndex = 0;
-    set({
+    rawSet({
       sessionId: null,
       cards: new Map(),
       links: new Map(),
       sources: new Map(),
       trail: [],
       turningPoint: null,
+      notes: new Map(),
       runnerUps: [],
       history: [],
+      future: [],
       screen: "home",
       pipelineStep: null,
+      pipelineMessage: null,
       error: null,
       spotlightCardId: null,
     });
   },
-}));
+  };
+});
 
 // ---------------------------------------------------------------------------
 // Selectors

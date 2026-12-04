@@ -5,12 +5,16 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import re
 import uuid
 from collections.abc import AsyncGenerator
+from dataclasses import dataclass, field
 
+from groq import AsyncGroq
 from app.models.schema import (
     Card,
+    CompetingAccount,
     PipelineResult,
     SSEMessage,
     Source,
@@ -19,14 +23,35 @@ from app.models.schema import (
     RunnerUp,
 )
 from app.pipeline.article_fetcher import ArticleFetcher, ArticleFetchError
-from app.pipeline.entity_extractor import EntityExtractor
+from app.pipeline.entity_extractor import Entity, EntityExtractor
+from app.pipeline.llm_json import chat_json
+from app.pipeline.image_resolver import ImageResolutionStats, ImageResolver, normalise_title
 from app.pipeline.relationship_builder import RelationshipBuilder
 from app.pipeline.search_agent import SearchAgent
 from app.pipeline.source_retriever import SourceRetriever
 from app.pipeline.trail_builder import TrailBuilder
+from app.services.image_store import get_image_store
 from app.pipeline.turning_point import TurningPointIdentifier
 
 logger = logging.getLogger(__name__)
+
+_EXTRACT_CONCURRENCY = 4
+_DISPUTE_PROMPT = """\
+You compare what different sources say about the same named entity. \
+Decide whether two or more of the excerpts make materially contradictory \
+factual assertions about it. Differences in emphasis or detail are NOT conflicts. \
+Return a JSON object:
+{"conflict": true | false,
+ "accounts": [{"source_id": "<id>", "quote": "<verbatim text copied from that source's excerpt>"}]}
+When conflict is true, give one account per conflicting source, each quote copied \
+exactly from that source's excerpt. Use only the excerpts provided.\
+"""
+
+
+@dataclass
+class _Merged:
+    entity: Entity
+    source_ids: list[str] = field(default_factory=list)
 
 _URL_PATTERN = re.compile(r"^https?://", re.IGNORECASE)
 
@@ -49,13 +74,165 @@ class ResearchPipeline:
 
     def __init__(self, session_id: str | None = None) -> None:
         self.session_id = session_id or str(uuid.uuid4())
+        self._request_id = str(uuid.uuid4())
         self._fetcher = ArticleFetcher()
         self._extractor = EntityExtractor()
         self._search_agent = SearchAgent()
         self._source_retriever = SourceRetriever()
+        self._image_resolver = ImageResolver()
+        self._dispute_client = None
         self._relationship_builder = RelationshipBuilder()
         self._trail_builder = TrailBuilder()
         self._turning_point_id = TurningPointIdentifier()
+
+    def _log_stage_failure(self, stage: str, exc: Exception) -> None:
+        """Log a stage failure without content; the pipeline continues."""
+        logger.error(
+            "pipeline_stage_failed session_id=%s stage=%s category=%s error=%s",
+            self.session_id, stage, type(exc).__name__, exc,
+        )
+
+    def _log_unsupported_citation(self, stage: str) -> None:
+        """Log a discarded unsupported citation; never includes source text."""
+        logger.warning(
+            "pipeline_unsupported_citation request_id=%s session_id=%s stage=%s "
+            "error_category=unsupported_citation",
+            self._request_id, self.session_id, stage,
+        )
+
+    async def _check_dispute(
+        self, card: Card, sources_by_id: dict[str, Source]
+    ) -> None:
+        """Mark ``card`` disputed when its sources materially conflict.
+
+        An LLM failure, malformed output, or accounts that are not verbatim
+        quotes from two distinct cited sources are all treated as no conflict.
+        """
+        ids = [card.source_id, *card.additional_source_ids]
+        cited = [sources_by_id[i] for i in ids if i in sources_by_id]
+        if len(cited) < 2:
+            return
+        try:
+            if self._dispute_client is None:
+                self._dispute_client = AsyncGroq(api_key=os.environ["LLM_API_KEY"])
+            listing = "\n\n".join(f"[{s.id}] {s.excerpt}" for s in cited)
+            data = await chat_json(
+                self._dispute_client,
+                stage="DisputeCheck",
+                messages=[
+                    {"role": "system", "content": _DISPUTE_PROMPT},
+                    {
+                        "role": "user",
+                        "content": f"Entity: {card.title}\n\nExcerpts:\n{listing}",
+                    },
+                ],
+                expected=dict,
+                max_tokens=1024,
+                temperature=0.1,
+                lenient_keys=["conflict", "accounts"],
+            )
+        except Exception as exc:  # noqa: BLE001
+            self._log_stage_failure("DisputeCheck", exc)
+            return
+        if not isinstance(data, dict) or data.get("conflict") is not True:
+            return
+        accounts: list[CompetingAccount] = []
+        raw = data.get("accounts")
+        for item in raw if isinstance(raw, list) else []:
+            if not isinstance(item, dict):
+                continue
+            src = sources_by_id.get(item.get("source_id"))
+            quote = item.get("quote")
+            if (
+                src is None
+                or src.id not in ids
+                or not isinstance(quote, str)
+                or not quote.strip()
+                or quote not in src.excerpt
+            ):
+                self._log_unsupported_citation("DisputeCheck")
+                continue
+            if all(a.source_id != src.id for a in accounts):
+                accounts.append(CompetingAccount(source_id=src.id, quote=quote))
+        if len(accounts) >= 2:
+            card.claim_classification = "disputed"
+            card.competing_accounts = accounts
+
+    async def _extract_from_sources(
+        self, sources: list[Source]
+    ) -> dict[str, list[Entity]]:
+        """Run entity extraction on each source excerpt (bounded concurrency).
+
+        A failure for one source is logged and that source is skipped. Entities
+        whose name does not appear in the source's retained text are discarded.
+        """
+        semaphore = asyncio.Semaphore(_EXTRACT_CONCURRENCY)
+
+        async def one(src: Source) -> tuple[str, list[Entity]]:
+            async with semaphore:
+                try:
+                    found = await asyncio.to_thread(self._extractor.extract, src.excerpt)
+                except Exception as exc:  # noqa: BLE001
+                    self._log_stage_failure("EntityExtractor(source)", exc)
+                    return src.id, []
+            haystack = normalise_title(src.excerpt)
+            supported: list[Entity] = []
+            for ent in found or []:
+                key = normalise_title(ent.name)
+                if key and key in haystack:
+                    supported.append(ent)
+                else:
+                    self._log_unsupported_citation("EntityExtractor(source)")
+            return src.id, supported
+
+        results = await asyncio.gather(*(one(s) for s in sources))
+        return dict(results)
+
+    @staticmethod
+    def _merge_entities(
+        story_entities: list[Entity],
+        story_text: str,
+        story_source: Source,
+        sources: list[Source],
+        per_source: dict[str, list[Entity]],
+    ) -> list[_Merged]:
+        """Merge entities by normalised title, collecting every citing source id."""
+        merged: dict[str, _Merged] = {}
+        order: list[str] = []
+        story_haystack = normalise_title(story_text)
+
+        def add(entity: Entity, source_id: str | None) -> None:
+            key = normalise_title(entity.name)
+            if not key:
+                return
+            if key not in merged:
+                merged[key] = _Merged(entity=entity, source_ids=[])
+                order.append(key)
+            if source_id and source_id not in merged[key].source_ids:
+                merged[key].source_ids.append(source_id)
+
+        for ent in story_entities:
+            add(ent, story_source.id if normalise_title(ent.name) in story_haystack else None)
+        for src in sources:
+            for ent in per_source.get(src.id, []):
+                add(ent, src.id)
+        # A source that names a story entity (even if its own extraction missed
+        # it) is a further source for that entity.
+        for key in order:
+            for src in sources:
+                if key in normalise_title(src.excerpt):
+                    sid = src.id
+                    if sid not in merged[key].source_ids:
+                        merged[key].source_ids.append(sid)
+        result: list[_Merged] = []
+        for key in order:
+            m = merged[key]
+            if not m.source_ids:
+                # Story-derived entity the story text itself does not name
+                # verbatim: it still came from the story source.
+                m.source_ids.append(story_source.id)
+            result.append(m)
+        return result
 
     async def run(self, story_input: str) -> AsyncGenerator[str, None]:
         """Yield SSE-formatted event strings as the pipeline progresses.
@@ -108,28 +285,54 @@ class ResearchPipeline:
 
             # ── Step 3: Search ────────────────────────────────────────────
             yield _encode_sse("pipeline.step", {"step": "SearchAgent"})
-            search_results = self._search_agent.search(entities)
+            try:
+                search_results = self._search_agent.search(entities)
+            except Exception as exc:  # noqa: BLE001
+                self._log_stage_failure("SearchAgent", exc)
+                search_results = []
 
             # ── Step 4: Source retrieval ──────────────────────────────────
             yield _encode_sse("pipeline.step", {"step": "SourceRetriever"})
-            sources = await self._source_retriever.retrieve(search_results)
+            try:
+                sources = await self._source_retriever.retrieve(search_results)
+            except Exception as exc:  # noqa: BLE001
+                self._log_stage_failure("SourceRetriever", exc)
+                sources = []
             all_sources: list[Source] = [story_source, *sources]
+            usable_sources = [s for s in sources if s.excerpt and s.excerpt.strip()]
+
+            if not usable_sources:
+                yield _encode_sse(
+                    "pipeline.message",
+                    {
+                        "message": "No further sources were retrieved.",
+                        "failed_or_empty_count": max(
+                            len(search_results) - len(usable_sources), 0
+                        ),
+                    },
+                )
+
+            # ── Step 4a: Extract entities from each Discovered_Source ─────
+            per_source = await self._extract_from_sources(usable_sources)
+
+            # Merge by normalised title. Story entities come first so that the
+            # story is the first cited source whenever it names the entity.
+            merged = self._merge_entities(
+                entities, story_text, story_source, usable_sources, per_source
+            )
+            entities = [m.entity for m in merged]
 
             # Build entity → Card mappings.
             entity_name_to_card: dict[str, Card] = {}
+            sources_by_id = {s.id: s for s in all_sources}
             all_cards: list[Card] = [story_card]
+            cards_per_source: dict[str, int] = {}
 
-            for entity in entities:
-                # Find a source that mentions this entity by name.
-                source_for_entity: Source | None = None
-                for src in sources:
-                    if entity.name.lower() in src.excerpt.lower():
-                        source_for_entity = src
-                        break
-                if source_for_entity is None and sources:
-                    source_for_entity = sources[0]
-                if source_for_entity is None:
-                    source_for_entity = story_source
+            for m in merged:
+                entity = m.entity
+                source_ids = m.source_ids
+                for sid in source_ids:
+                    cards_per_source[sid] = cards_per_source.get(sid, 0) + 1
 
                 card_type = {
                     "person": "person",
@@ -143,21 +346,96 @@ class ResearchPipeline:
                     type=card_type,  # type: ignore[arg-type]
                     title=entity.name,
                     body=entity.context,
-                    source_id=source_for_entity.id,
+                    source_id=source_ids[0],
+                    additional_source_ids=list(source_ids[1:]),
                 )
+                # Disputed-claim check (multi-source cards only), before emit.
+                await self._check_dispute(card, sources_by_id)
                 entity_name_to_card[entity.name] = card
                 all_cards.append(card)
                 yield _encode_sse("card.added", card)
 
+            logger.info(
+                "pipeline_sourcing_summary session_id=%s stage=SourceRetriever "
+                "discovered=%d retrieved=%d failed=%d cards_per_source=%s",
+                self.session_id,
+                len(search_results),
+                len(usable_sources),
+                max(len(search_results) - len(usable_sources), 0),
+                json.dumps(cards_per_source),
+            )
+
+            # ── Step 4b: Image resolution (isolated; never blocks the board) ──
+            # Source page metadata (title/og:image) is not retained by
+            # SourceRetriever, so only the public reference path is used.
+            yield _encode_sse("pipeline.step", {"step": "ImageResolver"})
+            image_stats = ImageResolutionStats()
+            image_request_id = str(uuid.uuid4())
+            try:
+                resolved_images = await self._image_resolver.resolve(
+                    all_cards,
+                    entities,
+                    all_sources,
+                    request_id=image_request_id,
+                    session_id=self.session_id,
+                    stats=image_stats,
+                )
+                logger.info(
+                    "image_resolution_summary request_id=%s session_id=%s stage=ImageResolver "
+                    "resolved=%d no_unique_match=%d failed=%d",
+                    image_request_id,
+                    self.session_id,
+                    image_stats.resolved,
+                    image_stats.no_unique_match,
+                    image_stats.failed,
+                )
+            except Exception as exc:  # noqa: BLE001
+                self._log_stage_failure("ImageResolver", exc)
+                resolved_images = []
+
+            cards_by_id = {c.id: c for c in all_cards}
+            for resolved in resolved_images:
+                card = cards_by_id.get(resolved.card_id)
+                if card is None:
+                    continue
+                try:
+                    get_image_store().put(
+                        resolved.content,
+                        resolved.content_type,
+                        image_id=resolved.image.image_id,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    self._log_stage_failure("ImageResolver", exc)
+                    continue
+                card.image = resolved.image
+                yield _encode_sse(
+                    "card.image",
+                    {"card_id": card.id, "image": resolved.image.model_dump()},
+                )
+
             # ── Step 5: Relationship building ─────────────────────────────
             yield _encode_sse("pipeline.step", {"step": "RelationshipBuilder"})
-            raw_links = await self._relationship_builder.build_links(
-                entities, sources or [story_source]
-            )
+            try:
+                raw_links = await self._relationship_builder.build_links(
+                    entities, sources or [story_source],
+                    session_id=self.session_id,
+                )
+            except Exception as exc:  # noqa: BLE001
+                self._log_stage_failure("RelationshipBuilder", exc)
+                raw_links = []
 
             # Resolve entity-name placeholders to actual Card ids.
             all_links: list[StringLink] = []
+            retained = {s.id: s for s in sources}
+            retained[story_source.id] = story_source
             for link in raw_links:
+                cited = retained.get(link.source_id)
+                if cited is None or (
+                    link.evidence_quote
+                    and link.evidence_quote not in cited.excerpt
+                ):
+                    self._log_unsupported_citation("RelationshipBuilder")
+                    continue
                 src_card = entity_name_to_card.get(link.source_card_id)
                 tgt_card = entity_name_to_card.get(link.target_card_id)
                 if src_card and tgt_card:
@@ -172,13 +450,29 @@ class ResearchPipeline:
 
             # ── Step 6: Trail building ────────────────────────────────────
             yield _encode_sse("pipeline.step", {"step": "TrailBuilder"})
-            trail = await self._trail_builder.build(all_cards, all_sources)
+            try:
+                trail = await self._trail_builder.build(all_cards, all_sources)
+            except Exception as exc:  # noqa: BLE001
+                self._log_stage_failure("TrailBuilder", exc)
+                trail = [c.id for c in all_cards if c.type == "event"] or [
+                    c.id for c in all_cards
+                ]
 
             # ── Step 7: Turning point identification ──────────────────────
             yield _encode_sse("pipeline.step", {"step": "TurningPointIdentifier"})
-            turning_point, runner_ups = await self._turning_point_id.identify(
-                trail, all_cards, all_sources
-            )
+            try:
+                turning_point, runner_ups = await self._turning_point_id.identify(
+                    trail, all_cards, all_sources
+                )
+            except Exception as exc:  # noqa: BLE001
+                self._log_stage_failure("TurningPointIdentifier", exc)
+                first_id = trail[0] if trail else story_card.id
+                turning_point = TurningPoint(
+                    card_id=first_id,
+                    explanation="Analysis could not be completed.",
+                    source_id=story_source.id,
+                )
+                runner_ups = []
 
             # Mark the turning point card.
             for card in all_cards:

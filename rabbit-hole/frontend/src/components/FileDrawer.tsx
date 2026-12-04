@@ -5,6 +5,7 @@
 
 import { useSessionStore } from "../store/sessionStore";
 import type { Card, StringLink } from "../types";
+import { CardSources } from "./CardSources";
 import { COLORS } from "./board/cards/cardStyles";
 
 interface FileDrawerProps {
@@ -41,6 +42,23 @@ export function FileDrawer({ card, link, onClose }: FileDrawerProps) {
             <div style={{ fontSize: 10, fontFamily: "monospace", color: COLORS.grey, textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>
               {card.type}
             </div>
+            {card.image && (
+              <div data-testid="image-credit" style={{ fontSize: 11, marginBottom: 12, color: COLORS.grey }}>
+                <div style={{ fontWeight: 700 }}>Image credit</div>
+                <div>{card.image.credit}{card.image.licence ? ` (${card.image.licence})` : ""}</div>
+                <div style={{ fontStyle: "italic" }}>Illustrative image of {card.image.entity_name}; not evidence for this card's claim.</div>
+                {/^https?:\/\//i.test(card.image.source_page_url) && (
+                  <a
+                    href={card.image.source_page_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: COLORS.redAccent, wordBreak: "break-all" }}
+                  >
+                    Image source page
+                  </a>
+                )}
+              </div>
+            )}
             {card.body && <p style={{ fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>{card.body}</p>}
             {card.date && (
               <div style={{ fontFamily: "monospace", fontSize: 11, color: COLORS.grey, marginBottom: 12 }}>
@@ -58,7 +76,9 @@ export function FileDrawer({ card, link, onClose }: FileDrawerProps) {
           </div>
         )}
 
-        {source ? (
+        {card && (card.additional_source_ids?.length || card.claim_classification === "disputed") ? (
+          <CardSources card={card} sources={sources} />
+        ) : source ? (
           <>
             <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 4 }}>Source</div>
             <a

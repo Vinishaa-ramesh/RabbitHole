@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSessionStore, selectFilteredCardIds } from "../store/sessionStore";
+import { useSessionStore } from "../store/sessionStore";
 import { Board } from "../components/board/Board";
 import { TurningPointPanel } from "../components/TurningPointPanel";
 import { TimelineStrip } from "../components/TimelineStrip";
@@ -11,7 +11,8 @@ import type { CardType } from "../types";
 
 export function BoardScreen() {
   const setScreen = useSessionStore((s) => s.setScreen);
-  const { canUndo, undo } = useUndoHistory();
+  const { canUndo, undo, canRedo, redo } = useUndoHistory();
+  const [addNoteRequest, setAddNoteRequest] = useState(0);
   const [_query, setQuery] = useState("");
   const [_typeFilter, setTypeFilter] = useState<CardType | null>(null);
 
@@ -44,6 +45,29 @@ export function BoardScreen() {
         >
           ↩ Undo
         </button>
+        <button
+          onClick={redo}
+          disabled={!canRedo}
+          title="Redo last undone action"
+          style={{
+            background: "none", color: canRedo ? "#e8dcc8" : COLORS.grey,
+            border: `1px solid ${canRedo ? COLORS.grey : "#3a3228"}`,
+            padding: "4px 10px", cursor: canRedo ? "pointer" : "not-allowed",
+            fontSize: 11, fontFamily: "monospace",
+          }}
+        >
+          ↪ Redo
+        </button>
+        <button
+          onClick={() => setAddNoteRequest((n) => n + 1)}
+          title="Add a sticky note to the board"
+          style={{
+            background: "none", color: "#e8dcc8", border: `1px solid ${COLORS.grey}`,
+            padding: "4px 10px", cursor: "pointer", fontSize: 11, fontFamily: "monospace",
+          }}
+        >
+          + Add note
+        </button>
         <ExportControls />
         <button
           onClick={() => setScreen("file")}
@@ -57,8 +81,8 @@ export function BoardScreen() {
       </div>
 
       {/* Board */}
-      <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
-        <Board />
+      <div style={{ flex: 1, position: "relative", overflow: "hidden", minHeight: 0 }}>
+        <Board addNoteRequest={addNoteRequest} />
       </div>
 
       <TurningPointPanel />

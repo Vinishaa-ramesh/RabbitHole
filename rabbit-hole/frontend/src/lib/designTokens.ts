@@ -6,6 +6,8 @@ export const COLORS = {
   lightPaper:      "#E8E0D0", // card background (story/document)
   grey:            "#A6A092", // secondary text
   amber:           "#D9A441", // turning point glow
+  screenblue:      "#155fca",
+  white:           "#ffffff"
 };
 
 export const TYPOGRAPHY = {
@@ -15,4 +17,4 @@ export const TYPOGRAPHY = {
   stickyNote: "cursive",
 };
 
-export const CARD_TILT_RANGE: [number, number] = [-4, 4];
+export const CARD_TILT_RANGE: [number, number] = [-3, 3];

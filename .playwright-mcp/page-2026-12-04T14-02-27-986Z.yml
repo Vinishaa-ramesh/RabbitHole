@@ -1,0 +1,9 @@
+- generic [ref=f39e5]:
+  - generic [ref=f39e6]:
+    - generic [ref=f39e7]: 🐇 Rabbit Hole
+    - generic [ref=f39e8]: Trace the trail of events that led to the incident.
+  - textbox "Story or article URL" [active] [ref=f39e9]:
+    - /placeholder: Paste a news article URL or the article text here…
+    - text: not a url
+  - button "START INVESTIGATION" [ref=f39e10] [cursor=pointer]
+  - generic [ref=f39e11]: ⌘ + Enter to submit

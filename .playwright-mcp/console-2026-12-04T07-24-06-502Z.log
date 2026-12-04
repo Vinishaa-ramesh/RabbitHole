@@ -1,0 +1,401 @@
+[      39ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[   22118ms] [WARNING] React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr
+%cYou can ignore this warning if you are subscribed. font-style: italic; @ http://localhost:5173/node_modules/.vite/deps/@xyflow_react.js?v=ad4f9f64:3704
+[  602550ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[  602684ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[  676858ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[  677077ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[ 4241285ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[ 4241457ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[ 4706514ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[ 4706674ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[ 6224890ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[ 6225067ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[13433824ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[13433833ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[13434976ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[13499652ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[13499653ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/hooks/useUndoHistory.ts?t=1796382546112:1
+[13499653ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/boardDerivation.ts?t=1796382546110:1
+[13499653ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/designTokens.ts?t=1796382546111:1
+[13499653ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/App.tsx?t=1796382546112:1
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/cardStyles.ts?t=1796382546110:1
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/store/sessionStore.ts?t=1796382546112:1
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/EventCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PersonCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499653ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/OrgCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/SearchFilter.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/DocumentCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/StoryCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuoteCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuestionCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13499654ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[13499786ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[13633149ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[13633149ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/hooks/useUndoHistory.ts?t=1796382679616:1
+[13633149ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633149ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633149ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633149ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633149ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633150ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/designTokens.ts?t=1796382679615:1
+[13633150ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633150ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[13633150ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[13633251ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[14527280ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/store/sessionStore.ts?t=1796383573757:1
+[14527280ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527280ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14527283ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/store/sessionStore.ts?t=1796383573757:1
+[14527284ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529725ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/store/sessionStore.ts?t=1796383576215:1
+[14529725ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529725ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529725ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529726ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/store/sessionStore.ts?t=1796383576318:1
+[14529830ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14529830ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530674ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530675ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530675ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530675ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530675ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530675ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530675ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530675ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530675ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530675ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530675ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530675ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530676ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530676ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530676ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530676ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530676ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530676ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[14530676ms] [ERROR] ReferenceError: loadNotesAndMarkers is not defined
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:67:20
+    at createStoreImpl (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:188:32)
+    at createStore (http://localhost:5173/node_modules/.vite/deps/chunk-KCMTBGDE.js?v=ad4f9f64:191:50)
+    at createImpl (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:40:51)
+    at create (http://localhost:5173/node_modules/.vite/deps/zustand.js?v=ad4f9f64:45:45)
+    at http://localhost:5173/src/store/sessionStore.ts?t=1796383577148:55:32 @ http://localhost:5173/@vite/client:174
+[14530676ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216758ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[15216759ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/designTokens.ts?t=1796384263225:1
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/exportJson.ts?t=1796384263225:1
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216759ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15216760ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[15216889ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[15260492ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[15260492ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/cardStyles.ts?t=1796384306953:1
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/SearchFilter.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260492ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/EventCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/DocumentCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuoteCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/StoryCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuestionCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PersonCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/OrgCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/boardDerivation.ts?t=1796384306953:1
+[15260493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/designTokens.ts?t=1796384306953:1
+[15260493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/withHandles.tsx:1
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[15260493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/store/sessionStore.ts?t=1796384306954:1
+[15260493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/hooks/useUndoHistory.ts?t=1796384306954:1
+[15260493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[15260620ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[16526485ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[16526506ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[16526507ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[16527598ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[16535746ms] [ERROR] SyntaxError: The requested module '/src/components/board/UserStringEdge.tsx' does not provide an export named 'GUESS_STROKE' @ http://localhost:5173/@vite/client:174
+[16535746ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[16535794ms] The requested module '/src/components/board/UserStringEdge.tsx' does not provide an export named 'GUESS_STROKE'
+[16535828ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[16535829ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[16536966ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[17501086ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[17501087ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/App.tsx?t=1796386547532:1
+[17501087ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17501087ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/HomeScreen.tsx?t=1796386547532:1
+[17502380ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[17514572ms] [ERROR] SyntaxError: The requested module '/src/components/board/UserStringEdge.tsx' does not provide an export named 'GUESS_STROKE' @ http://localhost:5173/@vite/client:174
+[17514572ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17514619ms] The requested module '/src/components/board/UserStringEdge.tsx' does not provide an export named 'GUESS_STROKE'
+[17514643ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[17514644ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[17515760ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[17726721ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[17726796ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[17726797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/EventCard.tsx?t=1796386773239:1
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/EventCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/QuestionCard.tsx?t=1796386773239:1
+[17726797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/DocumentCard.tsx?t=1796386773239:1
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuestionCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/DocumentCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/FileDrawer.tsx?t=1796386773239:1
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/CardShell.tsx?t=1796386773239:1
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/CardShell.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/SourceIndicator.tsx?t=1796386773239:1
+[17726797ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/SourceIndicator.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/CardPicture.tsx?t=1796386773239:1
+[17726798ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/CardPicture.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/App.tsx?t=1796386773240:1
+[17726798ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/HomeScreen.tsx?t=1796386773240:1
+[17726798ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/BuildingScreen.tsx?t=1796386773240:1
+[17726798ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726798ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/BoardScreen.tsx?t=1796386773240:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/FileScreen.tsx?t=1796386773240:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/TimelineStrip.tsx?t=1796386773240:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/TurningPointPanel.tsx?t=1796386773240:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/ExportControls.tsx?t=1796386773240:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/Board.tsx?t=1796386773240:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/FileDrawer.tsx?t=1796386773240:1
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/BoardScreen.tsx?t=1796386773241:1
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/BuildingScreen.tsx?t=1796386773241:1
+[17726800ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/FileScreen.tsx?t=1796386773241:1
+[17726800ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/HomeScreen.tsx?t=1796386773241:1
+[17726800ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] [hmr] Failed to reload /src/screens/HomeScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/App.tsx?t=1796386773241:1
+[17726800ms] [ERROR] [hmr] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726800ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/TimelineStrip.tsx?t=1796386773241:1
+[17726800ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/TurningPointPanel.tsx?t=1796386773241:1
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/ExportControls.tsx?t=1796386773241:1
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/Board.tsx?t=1796386773241:1
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/FileDrawer.tsx?t=1796386773241:1
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/FileDrawer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/store/sessionStore.ts?t=1796386773241:1
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/TurningPointPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/ExportControls.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/TimelineStrip.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/lib/boardDerivation.ts?t=1796386773240:1
+[17726801ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/cardStyles.ts?t=1796386773239:1
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuestionCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/OrgCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/DocumentCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PersonCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726801ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/EventCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/OrgCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/SearchFilter.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuoteCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/QuoteCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/Board.tsx?t=1796386773238:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/Board.tsx?t=1796386773239:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/Board.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/BuildingScreen.tsx?t=1796386773239:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/screens/BuildingScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/PersonCard.tsx?t=1796386773239:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/PersonCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/components/board/cards/StoryCard.tsx?t=1796386773239:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/StoryCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] [hmr] Failed to reload /src/components/board/cards/StoryCard.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/FileScreen.tsx?t=1796386773239:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/screens/FileScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726802ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/screens/BoardScreen.tsx?t=1796386773239:1
+[17726802ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726803ms] [ERROR] [hmr] Failed to reload /src/screens/BoardScreen.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:176
+[17726803ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[17728073ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549
+[17803943ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:560
+[17805189ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-BCXODTBQ.js?v=ad4f9f64:21549

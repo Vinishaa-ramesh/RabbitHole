@@ -5,7 +5,6 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import * as fc from "fast-check";
-// @ts-expect-error - Vite raw import of the backend source (no type declaration)
 import orchestratorSrc from "../../backend/app/pipeline/orchestrator.py?raw";
 import { createElement } from "react";
 import { render, screen, cleanup } from "@testing-library/react";

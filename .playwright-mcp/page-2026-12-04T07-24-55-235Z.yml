@@ -1,0 +1,109 @@
+- generic [ref=f6e44]:
+  - generic [ref=f6e45]:
+    - generic [ref=f6e46]: 🐇
+    - generic [ref=f6e47]:
+      - textbox "Search cards…" [ref=f6e48]
+      - combobox [ref=f6e49]:
+        - option "All types" [selected]
+        - option "Story"
+        - option "Person"
+        - option "Organization"
+        - option "Event"
+        - option "Quote"
+        - option "Document"
+        - option "Question"
+    - button "↩ Undo" [disabled] [ref=f6e50]
+    - generic [ref=f6e51]:
+      - button "Export PDF" [ref=f6e52] [cursor=pointer]
+      - button "Export JSON" [ref=f6e53] [cursor=pointer]
+    - button "Investigation File" [ref=f6e54] [cursor=pointer]
+  - application [ref=f6e57]:
+    - generic [ref=f6e59]:
+      - generic:
+        - generic:
+          - img:
+            - group "Edge from 32b1184e-6798-49f9-954e-703c01aac67a to 4cb4904d-236e-4fb1-80f7-393d6fe23749" [ref=f6e60] [cursor=pointer]
+          - img:
+            - group "Edge from 4cb4904d-236e-4fb1-80f7-393d6fe23749 to 510a980d-7353-45f4-996c-598e5d90eb15" [ref=f6e62] [cursor=pointer]
+          - img:
+            - group "Edge from 510a980d-7353-45f4-996c-598e5d90eb15 to 3550ad08-64d2-4c44-ad2a-213ca98dfc58" [ref=f6e64] [cursor=pointer]
+          - img:
+            - group "Edge from 510a980d-7353-45f4-996c-598e5d90eb15 to 70d5c654-4218-4007-bc99-963ec65fbcee" [ref=f6e66] [cursor=pointer]
+          - img:
+            - group "Edge from 70d5c654-4218-4007-bc99-963ec65fbcee to 1cd521a0-ca23-46f3-9914-1479acdb35c6" [ref=f6e68] [cursor=pointer]
+        - generic:
+          - group [ref=f6e70]:
+            - generic [ref=f6e72]:
+              - generic [ref=f6e73]: BREAKING
+              - generic [ref=f6e74]: Original Story
+              - paragraph [ref=f6e75]: In June 2023, the submersible Titan, operated by OceanGate and led by CEO Stockton Rush, imploded during a dive to the T…
+          - group [ref=f6e77]:
+            - generic [ref=f6e79]:
+              - generic [ref=f6e80]: ORGANIZATION
+              - generic [ref=f6e81]: Titan
+              - paragraph [ref=f6e82]: the submersible Titan
+          - group [ref=f6e84]:
+            - generic [ref=f6e86]:
+              - generic [ref=f6e87]: ORGANIZATION
+              - generic [ref=f6e88]: OceanGate
+              - paragraph [ref=f6e89]: operated by OceanGate
+          - group [ref=f6e91]:
+            - generic [ref=f6e93]:
+              - generic [ref=f6e94]:
+                - generic [ref=f6e95]: SR
+                - generic [ref=f6e96]: Stockton Rush
+              - paragraph [ref=f6e97]: CEO Stockton Rush
+          - group [ref=f6e99]:
+            - generic [ref=f6e101]:
+              - generic [ref=f6e102]: DOCUMENT
+              - generic [ref=f6e103]: Titanic wreck
+              - paragraph [ref=f6e104]: dive to the Titanic wreck
+          - group [ref=f6e106]:
+            - generic [ref=f6e108]:
+              - generic [ref=f6e109]: DOCUMENT
+              - generic [ref=f6e110]: North Atlantic
+              - paragraph [ref=f6e111]: North Atlantic
+          - group [ref=f6e113]:
+            - generic [ref=f6e115]:
+              - generic [ref=f6e116]:
+                - generic [ref=f6e117]: DL
+                - generic [ref=f6e118]: David Lochridge
+              - paragraph [ref=f6e119]: Former employee David Lochridge
+          - group [ref=f6e121]:
+            - generic [ref=f6e123]:
+              - generic [ref=f6e124]: June 2023
+              - paragraph [ref=f6e125]: In June 2023, the submersible Titan
+          - group [ref=f6e127]:
+            - generic [ref=f6e129]:
+              - generic [ref=f6e130]: TURNING POINT
+              - generic [ref=f6e131]: "2018"
+              - paragraph [ref=f6e132]: warned OceanGate about safety concerns in 2018
+          - group [ref=f6e134]:
+            - generic [ref=f6e136]:
+              - generic [ref=f6e137]: court filings
+              - paragraph [ref=f6e138]: according to court filings
+          - group [ref=f6e140]:
+            - generic [ref=f6e142]:
+              - generic [ref=f6e143]: imploded
+              - paragraph [ref=f6e144]: imploded during a dive
+    - generic "Control Panel" [ref=f6e146]:
+      - button "Zoom In" [ref=f6e147] [cursor=pointer]
+      - button "Zoom Out" [ref=f6e150] [cursor=pointer]
+      - button "Fit View" [ref=f6e153] [cursor=pointer]
+      - button "Toggle Interactivity" [ref=f6e156] [cursor=pointer]
+    - img "Mini Map" [ref=f6e160]
+  - generic [ref=f6e162]:
+    - generic [ref=f6e163]:
+      - generic [ref=f6e164]: TURNING POINT
+      - button "Remove" [ref=f6e165] [cursor=pointer]
+    - generic [ref=f6e166]: "2018"
+    - paragraph [ref=f6e167]: The warning about safety concerns issued in 2018 could have led to changes that might have prevented the implosion in June 2023.
+    - link "user-input" [ref=f6e168] [cursor=pointer]:
+      - /url: user-input
+    - generic [ref=f6e169]: Runner-ups
+    - generic [ref=f6e170]:
+      - generic [ref=f6e171]: imploded
+      - paragraph [ref=f6e172]: The implosion event itself is the culmination of prior factors.
+      - link "user-input" [ref=f6e173] [cursor=pointer]:
+        - /url: user-input
+      - button "Make Primary" [ref=f6e175] [cursor=pointer]

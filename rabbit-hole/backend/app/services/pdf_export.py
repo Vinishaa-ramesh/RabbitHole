@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import html
+
 from app.models.schema import PipelineResult
 
 
@@ -35,6 +37,28 @@ def _build_html(result: PipelineResult) -> str:
         </div>
         """
 
+    card_map = {c.id: c for c in result.cards}
+    notes_html = ""
+    if result.notes:
+        items = ""
+        for note in result.notes:
+            linked = card_map.get(note.card_id) if note.card_id else None
+            if linked:
+                attach = f"Attached to card: {html.escape(linked.title)}"
+            else:
+                attach = "Not attached to a card"
+            items += f"""
+        <div class="note-item">
+            <p class="meta">{attach}</p>
+            <p class="note-text">{html.escape(note.text)}</p>
+        </div>
+        """
+        notes_html = f"""
+<h2>My notes <span class="user-tag">user-written</span></h2>
+<p class="meta">These notes were written by the user. They are not sourced evidence.</p>
+{items}
+"""
+
     tp = result.turning_point
     tp_source = source_map.get(tp.source_id)
     turning_point_html = f"""
@@ -62,6 +86,9 @@ def _build_html(result: PipelineResult) -> str:
   .source {{ font-size: 0.8rem; }}
   blockquote {{ border-left: 3px solid #B33A35; margin: 0.5rem 0; padding-left: 1rem; color: #555; font-style: italic; }}
   .source-item {{ margin-bottom: 1.5rem; }}
+  .note-item {{ background: #fff8b8; border: 1px solid #d9c84a; padding: 0.75rem; margin-bottom: 0.75rem; }}
+  .note-text {{ white-space: pre-wrap; }}
+  .user-tag {{ font-size: 0.75rem; font-family: monospace; color: #555; border: 1px solid #555; padding: 1px 6px; }}
   .turning-point-section {{ background: #fffbf0; border: 2px solid #D9A441; padding: 1rem; margin-bottom: 2rem; border-radius: 4px; }}
 </style>
 </head>
@@ -76,6 +103,7 @@ def _build_html(result: PipelineResult) -> str:
 
 <h2>All Sources</h2>
 {sources_html}
+{notes_html}
 </body>
 </html>"""
 

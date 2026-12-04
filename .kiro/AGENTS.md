@@ -47,3 +47,7 @@ A task is complete only when its acceptance criteria are met and relevant checks
 - Tests/checks run and their actual results.
 - Any checks not run and why.
 - Remaining risks or follow-up work.
+
+## Documentation
+- Use Context7 to check official documentation before implementing or debugging third-party libraries.
+- Check documentation against the versions installed in the project.

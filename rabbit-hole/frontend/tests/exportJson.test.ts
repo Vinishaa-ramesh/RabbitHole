@@ -46,12 +46,12 @@ describe("Property 21: JSON export is complete and requires no network request",
         (cardIds, linkIds) => {
           const cards = new Map(cardIds.map((id) => [id, makeCard(id)]));
           const sources = new Map(cardIds.map((id) => [`src-${id}`, makeSource(`src-${id}`, `https://example.com/${id}`)]));
-          const links = new Map(linkIds.map((id, i) => [
+          const links = new Map(linkIds.map((id) => [
             id,
             makeLink(id, cardIds[0], cardIds[Math.min(1, cardIds.length - 1)]),
           ]));
 
-          const fetchSpy = vi.spyOn(global, "fetch").mockRejectedValue(new Error("Should not call fetch"));
+          const fetchSpy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Should not call fetch"));
 
           const json = exportJSON({ cards, sources, links });
           const parsed = JSON.parse(json);

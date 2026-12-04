@@ -1,0 +1,345 @@
+- generic [ref=f6e13]:
+  - generic [ref=f6e14]:
+    - generic [ref=f6e15]:
+      - generic [ref=f6e16]: Rabbit Hole
+      - generic [ref=f6e17]: Investigation File
+    - generic [ref=f6e18]:
+      - generic [ref=f6e19]:
+        - button "Export PDF" [ref=f6e20] [cursor=pointer]
+        - button "Export JSON" [ref=f6e21] [cursor=pointer]
+        - button "Import JSON" [ref=f6e22] [cursor=pointer]
+      - button "← Board" [ref=f6e23] [cursor=pointer]
+  - generic [ref=f6e24]:
+    - generic [ref=f6e25]:
+      - heading "Turning Point" [level=2] [ref=f6e26]
+      - generic [ref=f6e27]:
+        - generic [ref=f6e28]: "2023"
+        - paragraph [ref=f6e29]: Analysis could not be completed.
+        - link "user-input" [ref=f6e30] [cursor=pointer]:
+          - /url: user-input
+    - generic [ref=f6e31]:
+      - heading "Board Cards (6)" [level=2] [ref=f6e32]
+      - generic [ref=f6e33]:
+        - generic [ref=f6e34]:
+          - generic [ref=f6e35]:
+            - generic [ref=f6e36]: Original Story
+            - generic [ref=f6e37]: story
+          - paragraph [ref=f6e38]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+          - generic [ref=f6e40]:
+            - generic [ref=f6e41]: user-input
+            - blockquote [ref=f6e42]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+        - generic [ref=f6e43]:
+          - generic [ref=f6e44]:
+            - generic [ref=f6e45]: OpenAI
+            - generic [ref=f6e46]: organization
+          - paragraph [ref=f6e47]: the company whose board removed Sam Altman as chief executive in 2023
+          - generic [ref=f6e48]:
+            - generic [ref=f6e49]: Sources (13)
+            - generic [ref=f6e50]:
+              - generic [ref=f6e51]: user-input
+              - blockquote [ref=f6e52]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+            - generic [ref=f6e53]:
+              - link "https://www.layer3labs.io/guides/who-is-sam-altman" [ref=f6e54] [cursor=pointer]:
+                - /url: https://www.layer3labs.io/guides/who-is-sam-altman
+              - generic [ref=f6e55]: 2026-10-05
+              - blockquote [ref=f6e56]: Who Is Sam Altman, the Chief Executive Officer of OpenAI? The former Y Combinator president who has run OpenAI as CEO since 2019, apart from a brief removal in November 2023. Sam Altman is the chief executive officer (CEO) of OpenAI and an active venture capital investor. At Layer3Labs, we build artificial intelligence (AI) agents for business workflows, so we follow who runs the labs that build the models our agents use. Before taking over OpenAI as CEO in 2019, Altman co-founded the mobile app
+            - generic [ref=f6e57]:
+              - link "https://www.indiatoday.in/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08" [ref=f6e58] [cursor=pointer]:
+                - /url: https://www.indiatoday.in/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08
+              - generic [ref=f6e59]: 2026-05-08
+              - blockquote [ref=f6e60]: Sam Altman removed as OpenAI CEO but then Satya Nadella saved him, fresh texts with Mira Murati reveal drama Text messages shared between Mira Murati and Sam Altman have made a sudden appearance in the OpenAI versus Elon Musk trial spilling the beans about the time of turmoil when Altman was fired from OpenAI. Here are the details. Sam Altman is the co-founder and CEO of OpenAI. But did you know, he was once fired from his own company – OpenAI – on grounds he was “not consistently candid in his
+            - generic [ref=f6e61]:
+              - link "https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403" [ref=f6e62] [cursor=pointer]:
+                - /url: https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403
+              - generic [ref=f6e63]: 2024-05-29
+              - blockquote [ref=f6e64]: "- OpenAI former board member Helen Toner, who helped to oust CEO Sam Altman in November, broke her silence in a podcast appearance when she spoke about events inside the company leading up to the firing. - One example she gave: When OpenAI released ChatGPT in November 2022, the board was not informed in advance and found out about it on Twitter. - Altman was renamed CEO less than a week after the board fired him, but Toner's comments give insight into the board's decision for the first time. For"
+            - generic [ref=f6e65]:
+              - link "https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html" [ref=f6e66] [cursor=pointer]:
+                - /url: https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html
+              - generic [ref=f6e67]: 2024-03-08
+              - blockquote [ref=f6e68]: What an absolute roller coaster ride. OpenAI, the ChatGPT maker that has been in management upheaval for more than four months, announced that its co-founder and CEO Sam Altman would return to its board of directors as part of a reshaped oversight team. Altman’s return comes after an independent investigation found the board did not need to fire him in the first place. Altman in November was fired as CEO and director by the OpenAI board in a shocking dismissal of an executive who had become the
+            - generic [ref=f6e69]:
+              - link "https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft" [ref=f6e70] [cursor=pointer]:
+                - /url: https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft
+              - generic [ref=f6e71]: 2023-11-22
+              - blockquote [ref=f6e72]: "Major Shakeup at OpenAI in Midst of Legal Woes OpenAI’s Removal of Altman Results in Major Shift of Players Move to Microsoft After a whirlwind of activity at the highest levels of OpenAI over the weekend, the dust has finally settled, with the AI developer seeing the removal of co-founder and CEO Sam Altman, the loss of co-founder and President Greg Brockman, and the announcement of not one but two interim CEOs in less than 72 hours. Here’s the breakdown: Chronology of Altman Exit: - On Friday,"
+            - generic [ref=f6e73]:
+              - link "https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman" [ref=f6e74] [cursor=pointer]:
+                - /url: https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman
+              - generic [ref=f6e75]: 2023-11-20
+              - blockquote [ref=f6e76]: Microsoft hires Sam Altman 3 days after OpenAI fired him as CEO Microsoft announced Monday that it has hired Sam Altman, the co-founder of ChatGPT maker OpenAI, after he was unexpectedly pushed out of the company days earlier in a corporate shakeup that shocked the artificial intelligence world. Microsoft CEO Satya Nadella wrote on X, formerly known as Twitter, that Microsoft was "extremely excited" that Altman and OpenAI co-founder Greg Brockman, along with other managers from the AI company, w
+            - generic [ref=f6e77]:
+              - link "https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html" [ref=f6e78] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html
+              - generic [ref=f6e79]: 2024-03-09
+              - blockquote [ref=f6e80]: (Bloomberg) -- OpenAI Chief Executive Officer Sam Altman was cleared of any wrongdoing that would have mandated being fired from the company late last year, according to a report based on a monthslong investigation into the events leading up to his brief ouster. Most Read from Bloomberg WilmerHale, the law firm that conducted the inquiry, found that the board's decision to fire Altman was a "consequence of a breakdown in the relationship and loss of trust between the prior board and Mr. Altm
+            - generic [ref=f6e81]:
+              - link "https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days" [ref=f6e82] [cursor=pointer]:
+                - /url: https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days
+              - generic [ref=f6e83]: 2023-11-20
+              - blockquote [ref=f6e84]: OpenAI CEO Sam Altman was removed from his role and has now been hired by Microsoft. In a whirlwind few days for the AI race, Altman was ousted as CEO by OpenAI's board on Friday, while his Cofounder and (former) OpenAI President Greg Brockman was removed from the board and stepped down as President. Altman and the board spent the weekend renegotiating a potential return before discussions broke down. News broke that Altman and Brockman had been hired by Microsoft to oversee an advanced AI resea
+            - generic [ref=f6e85]:
+              - link "https://akfpartners.com/growth-blog/openai-sam-altman-and-failed-governance-a-postmortem-of-the-openai-governance-soap-opera" [ref=f6e86] [cursor=pointer]:
+                - /url: https://akfpartners.com/growth-blog/openai-sam-altman-and-failed-governance-a-postmortem-of-the-openai-governance-soap-opera
+              - generic [ref=f6e87]: 2023-11-22
+              - blockquote [ref=f6e88]: By now if you haven’t been drawn into the soap opera that has been OpenAI, you’ve clearly been disconnected from any sort of media or you’ve recently returned from a long time-travel trip to the past. How could a company seemingly be doing so many things right and achieving so much success in the field of generative AI struggle so mightily within the governing suite of the Board of Directors? Generally, we see this type of strife and mayhem in companies struggling to stay relevant and stay alive
+            - generic [ref=f6e89]:
+              - link "https://en.wikipedia.org/wiki/Sam_Altman" [ref=f6e90] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Sam_Altman
+              - generic [ref=f6e91]: 2009-04-19
+              - blockquote [ref=f6e92]: Sam Altman Samuel Harris Altman (/ˈɔːltmən/ AWLT-mən;[1] born April 22, 1985) is an American entrepreneur and investor who has been the chief executive officer (CEO) of the artificial intelligence company OpenAI since 2019, except for a brief removal from that role in 2023. Altman attended Stanford University for two years before he dropped out and co-founded Loopt, a geosocial networking application for smartphones. Loopt was acquired by Green Dot Corporation for $43.4 million in March 2012.[2]
+            - generic [ref=f6e93]:
+              - link "https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf" [ref=f6e94] [cursor=pointer]:
+                - /url: https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf
+              - generic [ref=f6e95]: 2025-10-19
+              - blockquote [ref=f6e96]: "The Firing and Reinstatement of Sam Altman at OpenAI (November 2023) The firing of Sam Altman from OpenAI in November 2023 was not an expulsion from an academic institution, but a forced removal from the very company he helped to create. This event—one of the most dramatic in recent tech history—was the climax of deep internal tensions. Below is a summary of the sequence of events based on reports from The New York Times, The Verge, and Reuters. Background: Tensions Within the Board O"
+            - generic [ref=f6e97]:
+              - link "https://www.indiatoday.in/amp/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08" [ref=f6e98] [cursor=pointer]:
+                - /url: https://www.indiatoday.in/amp/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08
+              - generic [ref=f6e99]: 2026-05-08
+              - blockquote [ref=f6e100]: Sam Altman removed as OpenAI CEO but then Satya Nadella saved him, fresh texts with Mira Murati reveal drama Text messages shared between Mira Murati and Sam Altman have made a sudden appearance in the OpenAI versus Elon Musk trial spilling the beans about the time of turmoil when Altman was fired from OpenAI. Here are the details. Sam Altman is the co-founder and CEO of OpenAI. But did you know, he was once fired from his own company – OpenAI – on grounds he was “not consistently candid in his
+        - generic [ref=f6e101]:
+          - generic [ref=f6e102]:
+            - generic [ref=f6e103]: Sam Altman
+            - generic [ref=f6e104]: person
+          - paragraph [ref=f6e105]: former chief executive of OpenAI who was removed by the board and later rehired
+          - generic [ref=f6e106]:
+            - generic [ref=f6e107]: Sources (12)
+            - generic [ref=f6e108]:
+              - generic [ref=f6e109]: user-input
+              - blockquote [ref=f6e110]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+            - generic [ref=f6e111]:
+              - link "https://www.layer3labs.io/guides/who-is-sam-altman" [ref=f6e112] [cursor=pointer]:
+                - /url: https://www.layer3labs.io/guides/who-is-sam-altman
+              - generic [ref=f6e113]: 2026-10-05
+              - blockquote [ref=f6e114]: Who Is Sam Altman, the Chief Executive Officer of OpenAI? The former Y Combinator president who has run OpenAI as CEO since 2019, apart from a brief removal in November 2023. Sam Altman is the chief executive officer (CEO) of OpenAI and an active venture capital investor. At Layer3Labs, we build artificial intelligence (AI) agents for business workflows, so we follow who runs the labs that build the models our agents use. Before taking over OpenAI as CEO in 2019, Altman co-founded the mobile app
+            - generic [ref=f6e115]:
+              - link "https://www.indiatoday.in/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08" [ref=f6e116] [cursor=pointer]:
+                - /url: https://www.indiatoday.in/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08
+              - generic [ref=f6e117]: 2026-05-08
+              - blockquote [ref=f6e118]: Sam Altman removed as OpenAI CEO but then Satya Nadella saved him, fresh texts with Mira Murati reveal drama Text messages shared between Mira Murati and Sam Altman have made a sudden appearance in the OpenAI versus Elon Musk trial spilling the beans about the time of turmoil when Altman was fired from OpenAI. Here are the details. Sam Altman is the co-founder and CEO of OpenAI. But did you know, he was once fired from his own company – OpenAI – on grounds he was “not consistently candid in his
+            - generic [ref=f6e119]:
+              - link "https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403" [ref=f6e120] [cursor=pointer]:
+                - /url: https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403
+              - generic [ref=f6e121]: 2024-05-29
+              - blockquote [ref=f6e122]: "- OpenAI former board member Helen Toner, who helped to oust CEO Sam Altman in November, broke her silence in a podcast appearance when she spoke about events inside the company leading up to the firing. - One example she gave: When OpenAI released ChatGPT in November 2022, the board was not informed in advance and found out about it on Twitter. - Altman was renamed CEO less than a week after the board fired him, but Toner's comments give insight into the board's decision for the first time. For"
+            - generic [ref=f6e123]:
+              - link "https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html" [ref=f6e124] [cursor=pointer]:
+                - /url: https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html
+              - generic [ref=f6e125]: 2024-03-08
+              - blockquote [ref=f6e126]: What an absolute roller coaster ride. OpenAI, the ChatGPT maker that has been in management upheaval for more than four months, announced that its co-founder and CEO Sam Altman would return to its board of directors as part of a reshaped oversight team. Altman’s return comes after an independent investigation found the board did not need to fire him in the first place. Altman in November was fired as CEO and director by the OpenAI board in a shocking dismissal of an executive who had become the
+            - generic [ref=f6e127]:
+              - link "https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft" [ref=f6e128] [cursor=pointer]:
+                - /url: https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft
+              - generic [ref=f6e129]: 2023-11-22
+              - blockquote [ref=f6e130]: "Major Shakeup at OpenAI in Midst of Legal Woes OpenAI’s Removal of Altman Results in Major Shift of Players Move to Microsoft After a whirlwind of activity at the highest levels of OpenAI over the weekend, the dust has finally settled, with the AI developer seeing the removal of co-founder and CEO Sam Altman, the loss of co-founder and President Greg Brockman, and the announcement of not one but two interim CEOs in less than 72 hours. Here’s the breakdown: Chronology of Altman Exit: - On Friday,"
+            - generic [ref=f6e131]:
+              - link "https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman" [ref=f6e132] [cursor=pointer]:
+                - /url: https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman
+              - generic [ref=f6e133]: 2023-11-20
+              - blockquote [ref=f6e134]: Microsoft hires Sam Altman 3 days after OpenAI fired him as CEO Microsoft announced Monday that it has hired Sam Altman, the co-founder of ChatGPT maker OpenAI, after he was unexpectedly pushed out of the company days earlier in a corporate shakeup that shocked the artificial intelligence world. Microsoft CEO Satya Nadella wrote on X, formerly known as Twitter, that Microsoft was "extremely excited" that Altman and OpenAI co-founder Greg Brockman, along with other managers from the AI company, w
+            - generic [ref=f6e135]:
+              - link "https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html" [ref=f6e136] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html
+              - generic [ref=f6e137]: 2024-03-09
+              - blockquote [ref=f6e138]: (Bloomberg) -- OpenAI Chief Executive Officer Sam Altman was cleared of any wrongdoing that would have mandated being fired from the company late last year, according to a report based on a monthslong investigation into the events leading up to his brief ouster. Most Read from Bloomberg WilmerHale, the law firm that conducted the inquiry, found that the board's decision to fire Altman was a "consequence of a breakdown in the relationship and loss of trust between the prior board and Mr. Altm
+            - generic [ref=f6e139]:
+              - link "https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days" [ref=f6e140] [cursor=pointer]:
+                - /url: https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days
+              - generic [ref=f6e141]: 2023-11-20
+              - blockquote [ref=f6e142]: OpenAI CEO Sam Altman was removed from his role and has now been hired by Microsoft. In a whirlwind few days for the AI race, Altman was ousted as CEO by OpenAI's board on Friday, while his Cofounder and (former) OpenAI President Greg Brockman was removed from the board and stepped down as President. Altman and the board spent the weekend renegotiating a potential return before discussions broke down. News broke that Altman and Brockman had been hired by Microsoft to oversee an advanced AI resea
+            - generic [ref=f6e143]:
+              - link "https://en.wikipedia.org/wiki/Sam_Altman" [ref=f6e144] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Sam_Altman
+              - generic [ref=f6e145]: 2009-04-19
+              - blockquote [ref=f6e146]: Sam Altman Samuel Harris Altman (/ˈɔːltmən/ AWLT-mən;[1] born April 22, 1985) is an American entrepreneur and investor who has been the chief executive officer (CEO) of the artificial intelligence company OpenAI since 2019, except for a brief removal from that role in 2023. Altman attended Stanford University for two years before he dropped out and co-founded Loopt, a geosocial networking application for smartphones. Loopt was acquired by Green Dot Corporation for $43.4 million in March 2012.[2]
+            - generic [ref=f6e147]:
+              - link "https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf" [ref=f6e148] [cursor=pointer]:
+                - /url: https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf
+              - generic [ref=f6e149]: 2025-10-19
+              - blockquote [ref=f6e150]: "The Firing and Reinstatement of Sam Altman at OpenAI (November 2023) The firing of Sam Altman from OpenAI in November 2023 was not an expulsion from an academic institution, but a forced removal from the very company he helped to create. This event—one of the most dramatic in recent tech history—was the climax of deep internal tensions. Below is a summary of the sequence of events based on reports from The New York Times, The Verge, and Reuters. Background: Tensions Within the Board O"
+            - generic [ref=f6e151]:
+              - link "https://www.indiatoday.in/amp/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08" [ref=f6e152] [cursor=pointer]:
+                - /url: https://www.indiatoday.in/amp/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08
+              - generic [ref=f6e153]: 2026-05-08
+              - blockquote [ref=f6e154]: Sam Altman removed as OpenAI CEO but then Satya Nadella saved him, fresh texts with Mira Murati reveal drama Text messages shared between Mira Murati and Sam Altman have made a sudden appearance in the OpenAI versus Elon Musk trial spilling the beans about the time of turmoil when Altman was fired from OpenAI. Here are the details. Sam Altman is the co-founder and CEO of OpenAI. But did you know, he was once fired from his own company – OpenAI – on grounds he was “not consistently candid in his
+        - generic [ref=f6e155]:
+          - generic [ref=f6e156]:
+            - generic [ref=f6e157]: Microsoft
+            - generic [ref=f6e158]: organization
+          - paragraph [ref=f6e159]: OpenAI's largest investor that hired Sam Altman after his removal
+          - generic [ref=f6e160]:
+            - generic [ref=f6e161]: Sources (4)
+            - generic [ref=f6e162]:
+              - generic [ref=f6e163]: user-input
+              - blockquote [ref=f6e164]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+            - generic [ref=f6e165]:
+              - link "https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft" [ref=f6e166] [cursor=pointer]:
+                - /url: https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft
+              - generic [ref=f6e167]: 2023-11-22
+              - blockquote [ref=f6e168]: "Major Shakeup at OpenAI in Midst of Legal Woes OpenAI’s Removal of Altman Results in Major Shift of Players Move to Microsoft After a whirlwind of activity at the highest levels of OpenAI over the weekend, the dust has finally settled, with the AI developer seeing the removal of co-founder and CEO Sam Altman, the loss of co-founder and President Greg Brockman, and the announcement of not one but two interim CEOs in less than 72 hours. Here’s the breakdown: Chronology of Altman Exit: - On Friday,"
+            - generic [ref=f6e169]:
+              - link "https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman" [ref=f6e170] [cursor=pointer]:
+                - /url: https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman
+              - generic [ref=f6e171]: 2023-11-20
+              - blockquote [ref=f6e172]: Microsoft hires Sam Altman 3 days after OpenAI fired him as CEO Microsoft announced Monday that it has hired Sam Altman, the co-founder of ChatGPT maker OpenAI, after he was unexpectedly pushed out of the company days earlier in a corporate shakeup that shocked the artificial intelligence world. Microsoft CEO Satya Nadella wrote on X, formerly known as Twitter, that Microsoft was "extremely excited" that Altman and OpenAI co-founder Greg Brockman, along with other managers from the AI company, w
+            - generic [ref=f6e173]:
+              - link "https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days" [ref=f6e174] [cursor=pointer]:
+                - /url: https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days
+              - generic [ref=f6e175]: 2023-11-20
+              - blockquote [ref=f6e176]: OpenAI CEO Sam Altman was removed from his role and has now been hired by Microsoft. In a whirlwind few days for the AI race, Altman was ousted as CEO by OpenAI's board on Friday, while his Cofounder and (former) OpenAI President Greg Brockman was removed from the board and stepped down as President. Altman and the board spent the weekend renegotiating a potential return before discussions broke down. News broke that Altman and Brockman had been hired by Microsoft to oversee an advanced AI resea
+        - generic [ref=f6e177]:
+          - generic [ref=f6e178]:
+            - generic [ref=f6e179]: board
+            - generic [ref=f6e180]: organization
+          - paragraph [ref=f6e181]: the governing body of OpenAI that removed Sam Altman in 2023
+          - generic [ref=f6e182]:
+            - generic [ref=f6e183]: Sources (7)
+            - generic [ref=f6e184]:
+              - generic [ref=f6e185]: user-input
+              - blockquote [ref=f6e186]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+            - generic [ref=f6e187]:
+              - link "https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403" [ref=f6e188] [cursor=pointer]:
+                - /url: https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403
+              - generic [ref=f6e189]: 2024-05-29
+              - blockquote [ref=f6e190]: "- OpenAI former board member Helen Toner, who helped to oust CEO Sam Altman in November, broke her silence in a podcast appearance when she spoke about events inside the company leading up to the firing. - One example she gave: When OpenAI released ChatGPT in November 2022, the board was not informed in advance and found out about it on Twitter. - Altman was renamed CEO less than a week after the board fired him, but Toner's comments give insight into the board's decision for the first time. For"
+            - generic [ref=f6e191]:
+              - link "https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html" [ref=f6e192] [cursor=pointer]:
+                - /url: https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html
+              - generic [ref=f6e193]: 2024-03-08
+              - blockquote [ref=f6e194]: What an absolute roller coaster ride. OpenAI, the ChatGPT maker that has been in management upheaval for more than four months, announced that its co-founder and CEO Sam Altman would return to its board of directors as part of a reshaped oversight team. Altman’s return comes after an independent investigation found the board did not need to fire him in the first place. Altman in November was fired as CEO and director by the OpenAI board in a shocking dismissal of an executive who had become the
+            - generic [ref=f6e195]:
+              - link "https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html" [ref=f6e196] [cursor=pointer]:
+                - /url: https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html
+              - generic [ref=f6e197]: 2024-03-09
+              - blockquote [ref=f6e198]: (Bloomberg) -- OpenAI Chief Executive Officer Sam Altman was cleared of any wrongdoing that would have mandated being fired from the company late last year, according to a report based on a monthslong investigation into the events leading up to his brief ouster. Most Read from Bloomberg WilmerHale, the law firm that conducted the inquiry, found that the board's decision to fire Altman was a "consequence of a breakdown in the relationship and loss of trust between the prior board and Mr. Altm
+            - generic [ref=f6e199]:
+              - link "https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days" [ref=f6e200] [cursor=pointer]:
+                - /url: https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days
+              - generic [ref=f6e201]: 2023-11-20
+              - blockquote [ref=f6e202]: OpenAI CEO Sam Altman was removed from his role and has now been hired by Microsoft. In a whirlwind few days for the AI race, Altman was ousted as CEO by OpenAI's board on Friday, while his Cofounder and (former) OpenAI President Greg Brockman was removed from the board and stepped down as President. Altman and the board spent the weekend renegotiating a potential return before discussions broke down. News broke that Altman and Brockman had been hired by Microsoft to oversee an advanced AI resea
+            - generic [ref=f6e203]:
+              - link "https://akfpartners.com/growth-blog/openai-sam-altman-and-failed-governance-a-postmortem-of-the-openai-governance-soap-opera" [ref=f6e204] [cursor=pointer]:
+                - /url: https://akfpartners.com/growth-blog/openai-sam-altman-and-failed-governance-a-postmortem-of-the-openai-governance-soap-opera
+              - generic [ref=f6e205]: 2023-11-22
+              - blockquote [ref=f6e206]: By now if you haven’t been drawn into the soap opera that has been OpenAI, you’ve clearly been disconnected from any sort of media or you’ve recently returned from a long time-travel trip to the past. How could a company seemingly be doing so many things right and achieving so much success in the field of generative AI struggle so mightily within the governing suite of the Board of Directors? Generally, we see this type of strife and mayhem in companies struggling to stay relevant and stay alive
+            - generic [ref=f6e207]:
+              - link "https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf" [ref=f6e208] [cursor=pointer]:
+                - /url: https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf
+              - generic [ref=f6e209]: 2025-10-19
+              - blockquote [ref=f6e210]: "The Firing and Reinstatement of Sam Altman at OpenAI (November 2023) The firing of Sam Altman from OpenAI in November 2023 was not an expulsion from an academic institution, but a forced removal from the very company he helped to create. This event—one of the most dramatic in recent tech history—was the climax of deep internal tensions. Below is a summary of the sequence of events based on reports from The New York Times, The Verge, and Reuters. Background: Tensions Within the Board O"
+        - generic [ref=f6e211]:
+          - generic [ref=f6e212]:
+            - generic [ref=f6e213]: "2023"
+            - generic [ref=f6e214]: event
+          - paragraph [ref=f6e215]: the year when the board removed Sam Altman as chief executive
+          - generic [ref=f6e216]:
+            - generic [ref=f6e217]: Sources (4)
+            - generic [ref=f6e218]:
+              - generic [ref=f6e219]: user-input
+              - blockquote [ref=f6e220]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+            - generic [ref=f6e221]:
+              - link "https://www.layer3labs.io/guides/who-is-sam-altman" [ref=f6e222] [cursor=pointer]:
+                - /url: https://www.layer3labs.io/guides/who-is-sam-altman
+              - generic [ref=f6e223]: 2026-10-05
+              - blockquote [ref=f6e224]: Who Is Sam Altman, the Chief Executive Officer of OpenAI? The former Y Combinator president who has run OpenAI as CEO since 2019, apart from a brief removal in November 2023. Sam Altman is the chief executive officer (CEO) of OpenAI and an active venture capital investor. At Layer3Labs, we build artificial intelligence (AI) agents for business workflows, so we follow who runs the labs that build the models our agents use. Before taking over OpenAI as CEO in 2019, Altman co-founded the mobile app
+            - generic [ref=f6e225]:
+              - link "https://en.wikipedia.org/wiki/Sam_Altman" [ref=f6e226] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Sam_Altman
+              - generic [ref=f6e227]: 2009-04-19
+              - blockquote [ref=f6e228]: Sam Altman Samuel Harris Altman (/ˈɔːltmən/ AWLT-mən;[1] born April 22, 1985) is an American entrepreneur and investor who has been the chief executive officer (CEO) of the artificial intelligence company OpenAI since 2019, except for a brief removal from that role in 2023. Altman attended Stanford University for two years before he dropped out and co-founded Loopt, a geosocial networking application for smartphones. Loopt was acquired by Green Dot Corporation for $43.4 million in March 2012.[2]
+            - generic [ref=f6e229]:
+              - link "https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf" [ref=f6e230] [cursor=pointer]:
+                - /url: https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf
+              - generic [ref=f6e231]: 2025-10-19
+              - blockquote [ref=f6e232]: "The Firing and Reinstatement of Sam Altman at OpenAI (November 2023) The firing of Sam Altman from OpenAI in November 2023 was not an expulsion from an academic institution, but a forced removal from the very company he helped to create. This event—one of the most dramatic in recent tech history—was the climax of deep internal tensions. Below is a summary of the sequence of events based on reports from The New York Times, The Verge, and Reuters. Background: Tensions Within the Board O"
+    - generic [ref=f6e233]:
+      - heading "All Sources (17)" [level=2] [ref=f6e234]
+      - generic [ref=f6e235]:
+        - generic [ref=f6e236]:
+          - link "user-input" [ref=f6e237] [cursor=pointer]:
+            - /url: user-input
+          - blockquote [ref=f6e238]: In 2023 OpenAI's board removed Sam Altman as chief executive. Microsoft, OpenAI's largest investor, then hired him before he returned to OpenAI days later.
+        - generic [ref=f6e239]:
+          - link "https://www.layer3labs.io/guides/who-is-sam-altman" [ref=f6e240] [cursor=pointer]:
+            - /url: https://www.layer3labs.io/guides/who-is-sam-altman
+          - generic [ref=f6e241]: 2026-10-05
+          - blockquote [ref=f6e242]: Who Is Sam Altman, the Chief Executive Officer of OpenAI? The former Y Combinator president who has run OpenAI as CEO since 2019, apart from a brief removal in November 2023. Sam Altman is the chief executive officer (CEO) of OpenAI and an active venture capital investor. At Layer3Labs, we build artificial intelligence (AI) agents for business workflows, so we follow who runs the labs that build the models our agents use. Before taking over OpenAI as CEO in 2019, Altman co-founded the mobile app
+        - generic [ref=f6e243]:
+          - link "https://www.indiatoday.in/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08" [ref=f6e244] [cursor=pointer]:
+            - /url: https://www.indiatoday.in/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08
+          - generic [ref=f6e245]: 2026-05-08
+          - blockquote [ref=f6e246]: Sam Altman removed as OpenAI CEO but then Satya Nadella saved him, fresh texts with Mira Murati reveal drama Text messages shared between Mira Murati and Sam Altman have made a sudden appearance in the OpenAI versus Elon Musk trial spilling the beans about the time of turmoil when Altman was fired from OpenAI. Here are the details. Sam Altman is the co-founder and CEO of OpenAI. But did you know, he was once fired from his own company – OpenAI – on grounds he was “not consistently candid in his
+        - generic [ref=f6e247]:
+          - link "https://www.youtube.com/watch?v=vA2i-shi2z4" [ref=f6e248] [cursor=pointer]:
+            - /url: https://www.youtube.com/watch?v=vA2i-shi2z4
+          - generic [ref=f6e249]: 2026-12-01
+          - blockquote [ref=f6e250]: About Press Copyright Contact us Creator Advertise Developers Terms Privacy Policy & Safety How YouTube works Test new features © 2026 Google LLC
+        - generic [ref=f6e251]:
+          - link "https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403" [ref=f6e252] [cursor=pointer]:
+            - /url: https://www.nbclosangeles.com/news/business/money-report/former-openai-board-member-explains-why-ceo-sam-altman-was-fired/3423403
+          - generic [ref=f6e253]: 2024-05-29
+          - blockquote [ref=f6e254]: "- OpenAI former board member Helen Toner, who helped to oust CEO Sam Altman in November, broke her silence in a podcast appearance when she spoke about events inside the company leading up to the firing. - One example she gave: When OpenAI released ChatGPT in November 2022, the board was not informed in advance and found out about it on Twitter. - Altman was renamed CEO less than a week after the board fired him, but Toner's comments give insight into the board's decision for the first time. For"
+        - generic [ref=f6e255]:
+          - link "https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html" [ref=f6e256] [cursor=pointer]:
+            - /url: https://www.cnn.com/2024/03/08/tech/sam-altman-openai-board-of-directors/index.html
+          - generic [ref=f6e257]: 2024-03-08
+          - blockquote [ref=f6e258]: What an absolute roller coaster ride. OpenAI, the ChatGPT maker that has been in management upheaval for more than four months, announced that its co-founder and CEO Sam Altman would return to its board of directors as part of a reshaped oversight team. Altman’s return comes after an independent investigation found the board did not need to fire him in the first place. Altman in November was fired as CEO and director by the OpenAI board in a shocking dismissal of an executive who had become the
+        - generic [ref=f6e259]:
+          - link "https://www.thetimes.com/business/technology/article/how-sam-altman-was-fired-and-rehired-at-openai-in-only-five-days-0908cl3p6?gaa_at=eafs&gaa_n=AWEtsqf0_0VnXz3ChI3zHtYgFmlNhUbLfXqa7z_t4cGH2FmERA3Wo3PvaYOq&gaa_ts=69418cb3&gaa_sig=161SPP7FtE9EhLLZRCjwBhC8_vCYh-jlIcHbs0KFLEmSIDdI_c4ElM208EALt24pNljFcnja-IlmCX9btoj_WA%3D%3D" [ref=f6e260] [cursor=pointer]:
+            - /url: https://www.thetimes.com/business/technology/article/how-sam-altman-was-fired-and-rehired-at-openai-in-only-five-days-0908cl3p6?gaa_at=eafs&gaa_n=AWEtsqf0_0VnXz3ChI3zHtYgFmlNhUbLfXqa7z_t4cGH2FmERA3Wo3PvaYOq&gaa_ts=69418cb3&gaa_sig=161SPP7FtE9EhLLZRCjwBhC8_vCYh-jlIcHbs0KFLEmSIDdI_c4ElM208EALt24pNljFcnja-IlmCX9btoj_WA%3D%3D
+          - blockquote [ref=f6e261]: Verifying your device, please wait Verification failed. Please try again. Try Again Verification failed. Please try again.
+        - generic [ref=f6e262]:
+          - link "https://www.youtube.com/watch?v=6vru11olaU8" [ref=f6e263] [cursor=pointer]:
+            - /url: https://www.youtube.com/watch?v=6vru11olaU8
+          - generic [ref=f6e264]: 2026-11-11
+          - blockquote [ref=f6e265]: About Press Copyright Contact us Creator Advertise Developers Terms Privacy Policy & Safety How YouTube works Test new features © 2026 Google LLC
+        - generic [ref=f6e266]:
+          - link "https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft" [ref=f6e267] [cursor=pointer]:
+            - /url: https://www.klemchuk.com/ideate/openai-seeks-change-altman-goes-to-microsoft
+          - generic [ref=f6e268]: 2023-11-22
+          - blockquote [ref=f6e269]: "Major Shakeup at OpenAI in Midst of Legal Woes OpenAI’s Removal of Altman Results in Major Shift of Players Move to Microsoft After a whirlwind of activity at the highest levels of OpenAI over the weekend, the dust has finally settled, with the AI developer seeing the removal of co-founder and CEO Sam Altman, the loss of co-founder and President Greg Brockman, and the announcement of not one but two interim CEOs in less than 72 hours. Here’s the breakdown: Chronology of Altman Exit: - On Friday,"
+        - generic [ref=f6e270]:
+          - link "https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman" [ref=f6e271] [cursor=pointer]:
+            - /url: https://www.cbsnews.com/news/microsoft-hires-fired-openai-ceo-sam-altman
+          - generic [ref=f6e272]: 2023-11-20
+          - blockquote [ref=f6e273]: Microsoft hires Sam Altman 3 days after OpenAI fired him as CEO Microsoft announced Monday that it has hired Sam Altman, the co-founder of ChatGPT maker OpenAI, after he was unexpectedly pushed out of the company days earlier in a corporate shakeup that shocked the artificial intelligence world. Microsoft CEO Satya Nadella wrote on X, formerly known as Twitter, that Microsoft was "extremely excited" that Altman and OpenAI co-founder Greg Brockman, along with other managers from the AI company, w
+        - generic [ref=f6e274]:
+          - link "https://www.youtube.com/watch?v=3zJ3y2s5haI" [ref=f6e275] [cursor=pointer]:
+            - /url: https://www.youtube.com/watch?v=3zJ3y2s5haI
+          - generic [ref=f6e276]: 2023-11-20
+          - blockquote [ref=f6e277]: About Press Copyright Contact us Creator Advertise Developers Terms Privacy Policy & Safety How YouTube works Test new features © 2026 Google LLC
+        - generic [ref=f6e278]:
+          - link "https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html" [ref=f6e279] [cursor=pointer]:
+            - /url: https://finance.yahoo.com/news/openai-sam-altman-returns-board-012049017.html
+          - generic [ref=f6e280]: 2024-03-09
+          - blockquote [ref=f6e281]: (Bloomberg) -- OpenAI Chief Executive Officer Sam Altman was cleared of any wrongdoing that would have mandated being fired from the company late last year, according to a report based on a monthslong investigation into the events leading up to his brief ouster. Most Read from Bloomberg WilmerHale, the law firm that conducted the inquiry, found that the board's decision to fire Altman was a "consequence of a breakdown in the relationship and loss of trust between the prior board and Mr. Altm
+        - generic [ref=f6e282]:
+          - link "https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days" [ref=f6e283] [cursor=pointer]:
+            - /url: https://www.uctoday.com/unified-communications/openai-ceo-loses-job-is-hired-by-microsoft-after-whirlwind-few-days
+          - generic [ref=f6e284]: 2023-11-20
+          - blockquote [ref=f6e285]: OpenAI CEO Sam Altman was removed from his role and has now been hired by Microsoft. In a whirlwind few days for the AI race, Altman was ousted as CEO by OpenAI's board on Friday, while his Cofounder and (former) OpenAI President Greg Brockman was removed from the board and stepped down as President. Altman and the board spent the weekend renegotiating a potential return before discussions broke down. News broke that Altman and Brockman had been hired by Microsoft to oversee an advanced AI resea
+        - generic [ref=f6e286]:
+          - link "https://akfpartners.com/growth-blog/openai-sam-altman-and-failed-governance-a-postmortem-of-the-openai-governance-soap-opera" [ref=f6e287] [cursor=pointer]:
+            - /url: https://akfpartners.com/growth-blog/openai-sam-altman-and-failed-governance-a-postmortem-of-the-openai-governance-soap-opera
+          - generic [ref=f6e288]: 2023-11-22
+          - blockquote [ref=f6e289]: By now if you haven’t been drawn into the soap opera that has been OpenAI, you’ve clearly been disconnected from any sort of media or you’ve recently returned from a long time-travel trip to the past. How could a company seemingly be doing so many things right and achieving so much success in the field of generative AI struggle so mightily within the governing suite of the Board of Directors? Generally, we see this type of strife and mayhem in companies struggling to stay relevant and stay alive
+        - generic [ref=f6e290]:
+          - link "https://en.wikipedia.org/wiki/Sam_Altman" [ref=f6e291] [cursor=pointer]:
+            - /url: https://en.wikipedia.org/wiki/Sam_Altman
+          - generic [ref=f6e292]: 2009-04-19
+          - blockquote [ref=f6e293]: Sam Altman Samuel Harris Altman (/ˈɔːltmən/ AWLT-mən;[1] born April 22, 1985) is an American entrepreneur and investor who has been the chief executive officer (CEO) of the artificial intelligence company OpenAI since 2019, except for a brief removal from that role in 2023. Altman attended Stanford University for two years before he dropped out and co-founded Loopt, a geosocial networking application for smartphones. Loopt was acquired by Green Dot Corporation for $43.4 million in March 2012.[2]
+        - generic [ref=f6e294]:
+          - link "https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf" [ref=f6e295] [cursor=pointer]:
+            - /url: https://www.linkedin.com/pulse/firing-reinstatement-sam-altman-openai-november-2023-carlos-martin-vsolf
+          - generic [ref=f6e296]: 2025-10-19
+          - blockquote [ref=f6e297]: "The Firing and Reinstatement of Sam Altman at OpenAI (November 2023) The firing of Sam Altman from OpenAI in November 2023 was not an expulsion from an academic institution, but a forced removal from the very company he helped to create. This event—one of the most dramatic in recent tech history—was the climax of deep internal tensions. Below is a summary of the sequence of events based on reports from The New York Times, The Verge, and Reuters. Background: Tensions Within the Board O"
+        - generic [ref=f6e298]:
+          - link "https://www.indiatoday.in/amp/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08" [ref=f6e299] [cursor=pointer]:
+            - /url: https://www.indiatoday.in/amp/technology/news/story/sam-altman-removed-as-openai-ceo-but-then-satya-nadella-saved-him-fresh-texts-with-mira-murati-reveal-drama-2908847-2026-05-08
+          - generic [ref=f6e300]: 2026-05-08
+          - blockquote [ref=f6e301]: Sam Altman removed as OpenAI CEO but then Satya Nadella saved him, fresh texts with Mira Murati reveal drama Text messages shared between Mira Murati and Sam Altman have made a sudden appearance in the OpenAI versus Elon Musk trial spilling the beans about the time of turmoil when Altman was fired from OpenAI. Here are the details. Sam Altman is the co-founder and CEO of OpenAI. But did you know, he was once fired from his own company – OpenAI – on grounds he was “not consistently candid in his
+    - generic [ref=f6e302]:
+      - heading "My notes (0)" [level=2] [ref=f6e303]
+      - generic [ref=f6e304]: User-written. These notes are not evidence and are not sourced.
+      - paragraph [ref=f6e305]: No notes yet. Add a note from the board.

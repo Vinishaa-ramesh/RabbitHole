@@ -9,6 +9,7 @@ export default defineConfig({
       "/api": "http://localhost:8000",
       "/story": "http://localhost:8000",
       "/export": "http://localhost:8000",
+      "/images": "http://localhost:8000",
     },
   },
   test: {

@@ -2,100 +2,458 @@
 
 exports[`card snapshots > renders document card 1`] = `
 <div
-  style="background: rgb(232, 224, 208); transform: rotate(1.5999999999999996deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none; border-left: 3px solid rgb(166, 160, 146);"
+  data-paper-style="printed_text"
+  style="background: rgb(232, 224, 208); color: rgb(31, 26, 20); transform: rotate(2.5999999999999996deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 1px; padding: 14px 12px 10px; min-width: 180px; max-width: 220px; font-family: "Courier New", Courier, "Lucida Console", monospace; font-size: 13px; cursor: grab; user-select: none; position: relative; border: 1px solid rgba(31, 26, 20, 0.25); transition: box-shadow 0.2s ease; border-left: 3px solid rgb(166, 160, 146);"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r5"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r5)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
-    style="font-size: 9px; font-family: monospace; color: rgb(166, 160, 146); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"
+    style="font-size: 9px; font-family: monospace; color: rgb(74, 64, 52); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"
   >
     DOCUMENT
   </div>
   <div
-    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+    style="font-weight: 700; font-size: 13px; line-height: 1.3;"
   >
     Sample document title
   </div>
   <p
-    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+    style="font-size: 11px; color: rgb(61, 53, 43); margin: 4px 0px 0px; line-height: 1.4;"
   >
     Sample document body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;
 
 exports[`card snapshots > renders event card 1`] = `
 <div
-  style="background: rgb(217, 199, 162); transform: rotate(-1.1deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+  data-paper-style="clipping"
+  style="background: rgb(217, 199, 162); color: rgb(31, 26, 20); transform: rotate(1.9000000000000004deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 0; padding: 14px 12px 16px 12px; min-width: 180px; max-width: 220px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; cursor: grab; user-select: none; position: relative; clip-path: polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) 100%, 100.00% 100%, 91.67% 98.5%, 83.33% 100%, 75.00% 98.5%, 66.67% 100%, 58.33% 98.5%, 50.00% 100%, 41.67% 98.5%, 33.33% 100%, 25.00% 98.5%, 16.67% 100%, 8.33% 98.5%, 0.00% 100%, -40px 100%); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r3"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r3)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
-    style="font-family: monospace; font-size: 11px; color: rgb(179, 58, 53); margin-bottom: 4px;"
+    style="font-family: monospace; font-size: 11px; color: rgb(134, 36, 32); margin-bottom: 4px;"
   >
     2023-05-14
   </div>
   <div
-    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+    style="font-weight: 700; font-size: 13px; line-height: 1.3;"
   >
     Sample event title
   </div>
   <p
-    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+    style="font-size: 11px; color: rgb(61, 53, 43); margin: 4px 0px 0px; line-height: 1.4;"
   >
     Sample event body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;
 
 exports[`card snapshots > renders organization card 1`] = `
 <div
-  style="background: rgb(217, 199, 162); transform: rotate(2.4000000000000004deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none; border-top: 4px solid rgb(138, 122, 96);"
+  data-paper-style="printed_text"
+  style="background: rgb(217, 199, 162); color: rgb(31, 26, 20); transform: rotate(1.4000000000000004deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 1px; padding: 14px 12px 10px; min-width: 180px; max-width: 220px; font-family: "Courier New", Courier, "Lucida Console", monospace; font-size: 13px; cursor: grab; user-select: none; position: relative; border: 1px solid rgba(31, 26, 20, 0.25); transition: box-shadow 0.2s ease; border-top: 4px solid rgb(138, 122, 96);"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r2"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r2)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder logo: no verified image available"
+    data-placeholder-kind="logo"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-logo.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
-    style="font-size: 9px; font-family: monospace; color: rgb(166, 160, 146); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"
+    style="font-size: 9px; font-family: monospace; color: rgb(74, 64, 52); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"
   >
     ORGANIZATION
   </div>
   <div
-    style="font-weight: 700; font-size: 14px; font-family: serif; line-height: 1.3;"
+    style="font-weight: 700; font-size: 14px; line-height: 1.3;"
   >
     Sample organization title
   </div>
   <p
-    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+    style="font-size: 11px; color: rgb(61, 53, 43); margin: 4px 0px 0px; line-height: 1.4;"
   >
     Sample organization body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;
 
 exports[`card snapshots > renders person card 1`] = `
 <div
-  style="background: rgb(217, 199, 162); transform: rotate(2.5999999999999996deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+  data-paper-style="printed_text"
+  style="background: rgb(217, 199, 162); color: rgb(31, 26, 20); transform: rotate(-2.4deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 1px; padding: 14px 12px 10px; min-width: 180px; max-width: 220px; font-family: "Courier New", Courier, "Lucida Console", monospace; font-size: 13px; cursor: grab; user-select: none; position: relative; border: 1px solid rgba(31, 26, 20, 0.25); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r1"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r1)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder silhouette: no verified image available"
+    data-placeholder-kind="silhouette"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-silhouette.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
     style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;"
   >
     <div
-      style="width: 36px; height: 36px; border-radius: 2px; background: rgb(138, 122, 96); display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-family: serif; font-weight: 700; font-size: 14px; flex-shrink: 0;"
+      style="width: 36px; height: 36px; border-radius: 2px; background: rgb(107, 93, 69); display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-weight: 700; font-size: 14px; flex-shrink: 0;"
     >
       SP
     </div>
     <div
-      style="font-weight: 700; font-size: 14px; font-family: serif; line-height: 1.2;"
+      style="font-weight: 700; font-size: 14px; line-height: 1.2;"
     >
       Sample person title
     </div>
   </div>
   <p
-    style="font-size: 11px; color: rgb(85, 85, 85); margin: 0px; line-height: 1.4;"
+    style="font-size: 11px; color: rgb(61, 53, 43); margin: 0px; line-height: 1.4;"
   >
     Sample person body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;
 
 exports[`card snapshots > renders question card 1`] = `
 <div
-  style="background: rgb(245, 233, 126); transform: rotate(-0.5deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.4); border-radius: 2px; padding: 10px 12px; min-width: 160px; max-width: 200px; font-family: cursive; font-size: 13px; cursor: grab;"
+  data-paper-style="written_note"
+  style="background: rgb(205, 193, 164); color: rgb(31, 26, 20); transform: rotate(0.5deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 0 0 6px 6px; padding: 14px 12px 10px; min-width: 160px; max-width: 200px; font-family: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; font-size: 13px; cursor: grab; user-select: none; position: relative; clip-path: polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) calc(100% - 16px), calc(100% - 16px) 100%, -40px 100%); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17px, rgba(60,50,40,0.28) 17px, rgba(60,50,40,0.28) 18px); border-left: 2px solid rgba(134, 36, 32, 0.55); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r6"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r6)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
+  <div
+    style="font-size: 9px; font-family: monospace; color: rgb(74, 64, 52); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px;"
+  >
+    QUESTION
+  </div>
   <div
     style="font-size: 18px; margin-bottom: 4px;"
   >
@@ -107,19 +465,91 @@ exports[`card snapshots > renders question card 1`] = `
     Sample question title
   </div>
   <p
-    style="font-size: 12px; margin: 4px 0px 0px; line-height: 1.4;"
+    style="font-size: 12px; color: rgb(61, 53, 43); margin: 4px 0px 0px; line-height: 1.4;"
   >
     Sample question body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;
 
 exports[`card snapshots > renders quote card 1`] = `
 <div
-  style="background: rgb(217, 199, 162); transform: rotate(0.7000000000000002deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+  data-paper-style="clipping"
+  style="background: rgb(217, 199, 162); color: rgb(31, 26, 20); transform: rotate(-0.2999999999999998deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 0; padding: 14px 12px 16px 12px; min-width: 180px; max-width: 220px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; cursor: grab; user-select: none; position: relative; clip-path: polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) 100%, 100.00% 100%, 91.67% 98.5%, 83.33% 100%, 75.00% 98.5%, 66.67% 100%, 58.33% 98.5%, 50.00% 100%, 41.67% 98.5%, 33.33% 100%, 25.00% 98.5%, 16.67% 100%, 8.33% 98.5%, 0.00% 100%, -40px 100%); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r4"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r4)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
-    style="font-size: 24px; color: rgb(179, 58, 53); line-height: 1; margin-bottom: 2px;"
+    style="font-size: 24px; color: rgb(134, 36, 32); line-height: 1; margin-bottom: 2px;"
   >
     "
   </div>
@@ -129,86 +559,310 @@ exports[`card snapshots > renders quote card 1`] = `
     Sample quote body text.
   </p>
   <div
-    style="font-weight: 700; font-size: 11px; font-family: serif;"
+    style="font-weight: 700; font-size: 11px;"
   >
     — 
     Sample quote title
+  </div>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
   </div>
 </div>
 `;
 
 exports[`card snapshots > renders story card 1`] = `
 <div
-  style="background: rgb(232, 224, 208); transform: rotate(-1.6deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+  data-paper-style="clipping"
+  style="background: rgb(232, 224, 208); color: rgb(31, 26, 20); transform: rotate(-2.6deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 0; padding: 14px 12px 16px 12px; min-width: 180px; max-width: 220px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; cursor: grab; user-select: none; position: relative; clip-path: polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) 100%, 100.00% 100%, 91.67% 98.5%, 83.33% 100%, 75.00% 98.5%, 66.67% 100%, 58.33% 98.5%, 50.00% 100%, 41.67% 98.5%, 33.33% 100%, 25.00% 98.5%, 16.67% 100%, 8.33% 98.5%, 0.00% 100%, -40px 100%); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r0"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r0)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
-    style="font-size: 9px; font-family: monospace; color: rgb(166, 160, 146); text-transform: uppercase; letter-spacing: 1px;"
+    style="font-size: 9px; font-family: monospace; color: rgb(74, 64, 52); text-transform: uppercase; letter-spacing: 1px;"
   >
     BREAKING
   </div>
   <div
-    style="font-family: serif; font-weight: 700; font-size: 15px; line-height: 1.3; margin-bottom: 4px;"
+    style="font-weight: 700; font-size: 15px; line-height: 1.3; margin-bottom: 4px;"
   >
     Sample story title
   </div>
   <p
-    style="font-size: 12px; color: rgb(68, 68, 68); margin: 0px; line-height: 1.4;"
+    style="font-size: 12px; color: rgb(61, 53, 43); margin: 0px; line-height: 1.4;"
   >
     Sample story body text.
   </p>
   <div
-    style="font-family: monospace; font-size: 10px; color: rgb(166, 160, 146); margin-top: 6px;"
+    style="font-family: monospace; font-size: 10px; color: rgb(74, 64, 52); margin-top: 6px;"
   >
     2023-05-14
+  </div>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
   </div>
 </div>
 `;
 
 exports[`card snapshots > turning point event card > renders with amber glow and stamp when a turning point 1`] = `
 <div
-  style="background: rgb(217, 199, 162); transform: rotate(-1.1deg); box-shadow: 0 0 16px 4px #D9A441, 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+  data-paper-style="clipping"
+  style="background: rgb(217, 199, 162); color: rgb(31, 26, 20); transform: rotate(1.9000000000000004deg); box-shadow: 0 0 16px 4px #D9A441, 3px 4px 12px rgba(0,0,0,0.5); border-radius: 0; padding: 14px 12px 16px 12px; min-width: 180px; max-width: 220px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; cursor: grab; user-select: none; position: relative; clip-path: polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) 100%, 100.00% 100%, 91.67% 98.5%, 83.33% 100%, 75.00% 98.5%, 66.67% 100%, 58.33% 98.5%, 50.00% 100%, 41.67% 98.5%, 33.33% 100%, 25.00% 98.5%, 16.67% 100%, 8.33% 98.5%, 0.00% 100%, -40px 100%); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r9"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r9)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
     style="background: rgb(179, 58, 53); color: rgb(255, 255, 255); font-size: 9px; font-family: monospace; text-transform: uppercase; letter-spacing: 1.5px; padding: 2px 6px; margin-bottom: 6px; display: inline-block;"
+    title="Possible turning point"
   >
     TURNING POINT
   </div>
   <div
-    style="font-family: monospace; font-size: 11px; color: rgb(179, 58, 53); margin-bottom: 4px;"
+    style="font-family: monospace; font-size: 11px; color: rgb(134, 36, 32); margin-bottom: 4px;"
   >
     2023-05-14
   </div>
   <div
-    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+    style="font-weight: 700; font-size: 13px; line-height: 1.3;"
   >
     Sample event title
   </div>
   <p
-    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+    style="font-size: 11px; color: rgb(61, 53, 43); margin: 4px 0px 0px; line-height: 1.4;"
   >
     Sample event body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;
 
 exports[`card snapshots > turning point event card > renders without amber glow when not a turning point 1`] = `
 <div
-  style="background: rgb(217, 199, 162); transform: rotate(-1.1deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 2px; padding: 10px 12px; min-width: 180px; max-width: 220px; font-family: serif; font-size: 13px; cursor: grab; user-select: none;"
+  data-paper-style="clipping"
+  style="background: rgb(217, 199, 162); color: rgb(31, 26, 20); transform: rotate(1.9000000000000004deg); box-shadow: 3px 4px 12px rgba(0,0,0,0.5); border-radius: 0; padding: 14px 12px 16px 12px; min-width: 180px; max-width: 220px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; cursor: grab; user-select: none; position: relative; clip-path: polygon(-40px -40px, calc(100% + 40px) -40px, calc(100% + 40px) 100%, 100.00% 100%, 91.67% 98.5%, 83.33% 100%, 75.00% 98.5%, 66.67% 100%, 58.33% 98.5%, 50.00% 100%, 41.67% 98.5%, 33.33% 100%, 25.00% 98.5%, 16.67% 100%, 8.33% 98.5%, 0.00% 100%, -40px 100%); transition: box-shadow 0.2s ease;"
 >
+  <svg
+    aria-hidden="true"
+    data-testid="push-pin"
+    focusable="false"
+    height="24"
+    style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); pointer-events: none; overflow: visible; z-index: 1;"
+    viewBox="0 0 18 24"
+    width="18"
+  >
+    <defs>
+      <radialgradient
+        cx="35%"
+        cy="30%"
+        id="pin-head-r8"
+        r="75%"
+      >
+        <stop
+          offset="0%"
+          stop-color="#e05a4f"
+        />
+        <stop
+          offset="80%"
+          stop-color="#7a2420"
+        />
+      </radialgradient>
+    </defs>
+    <ellipse
+      cx="12"
+      cy="16"
+      fill="rgba(0,0,0,0.38)"
+      rx="6"
+      ry="3"
+    />
+    <rect
+      fill="#9a9a9a"
+      height="8"
+      width="1.6"
+      x="8.2"
+      y="10"
+    />
+    <circle
+      cx="9"
+      cy="8"
+      fill="url(#pin-head-r8)"
+      r="7"
+      stroke="#5a1b18"
+      stroke-width="0.6"
+    />
+    <ellipse
+      cx="6.8"
+      cy="5.6"
+      fill="rgba(255,255,255,0.45)"
+      rx="2"
+      ry="1.3"
+    />
+  </svg>
+  <img
+    alt="Placeholder image: no verified image available"
+    data-placeholder-kind="generic"
+    data-testid="placeholder-image"
+    draggable="false"
+    src="/assets/placeholder-generic.svg"
+    style="width: 100%; height: 56px; object-fit: contain; display: block; margin-bottom: 6px; opacity: 0.8;"
+  />
   <div
-    style="font-family: monospace; font-size: 11px; color: rgb(179, 58, 53); margin-bottom: 4px;"
+    style="font-family: monospace; font-size: 11px; color: rgb(134, 36, 32); margin-bottom: 4px;"
   >
     2023-05-14
   </div>
   <div
-    style="font-weight: 700; font-size: 13px; font-family: serif; line-height: 1.3;"
+    style="font-weight: 700; font-size: 13px; line-height: 1.3;"
   >
     Sample event title
   </div>
   <p
-    style="font-size: 11px; color: rgb(85, 85, 85); margin: 4px 0px 0px; line-height: 1.4;"
+    style="font-size: 11px; color: rgb(61, 53, 43); margin: 4px 0px 0px; line-height: 1.4;"
   >
     Sample event body text.
   </p>
+  <div
+    data-testid="source-indicator"
+    style="margin-top: 6px; font-size: 9px; font-family: monospace; letter-spacing: 0.5px; text-transform: uppercase; color: rgb(74, 64, 52);"
+    title="Source: src-1"
+  >
+    ▪ Source
+  </div>
 </div>
 `;

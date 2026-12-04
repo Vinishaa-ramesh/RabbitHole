@@ -9,6 +9,7 @@ import os
 from groq import AsyncGroq
 
 from app.models.schema import Card, Source
+from app.pipeline.llm_json import chat_json
 
 logger = logging.getLogger(__name__)
 
@@ -52,26 +53,28 @@ class TrailBuilder:
             for c in event_cards
         ]
 
-        try:
-            response = await self._client.chat.completions.create(
-                model="openai/gpt-oss-20b",
-                messages=[
-                    {"role": "system", "content": _SYSTEM_PROMPT},
-                    {"role": "user", "content": json.dumps(card_summaries)},
-                ],
-                temperature=0.0,
-                max_tokens=512,
-            )
-            raw = response.choices[0].message.content or "[]"
-            raw = raw.strip()
-            if raw.startswith("```"):
-                raw = raw.split("```")[1]
-                if raw.startswith("json"):
-                    raw = raw[4:]
-            trail: list[str] = json.loads(raw)
-            # Validate that returned ids actually exist.
-            valid_ids = {c.id for c in event_cards}
-            return [cid for cid in trail if cid in valid_ids]
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("TrailBuilder failed: %s — using insertion order", exc)
-            return [c.id for c in event_cards]
+        data = await chat_json(
+            self._client,
+            stage="TrailBuilder",
+            messages=[
+                {"role": "system", "content": _SYSTEM_PROMPT},
+                {"role": "user", "content": json.dumps(card_summaries)},
+            ],
+            expected=list,
+            max_tokens=1024,
+            temperature=0.0,
+        )
+        insertion_order = [c.id for c in event_cards]
+        if data is None:
+            logger.warning("TrailBuilder: no usable LLM output; using insertion order")
+            return insertion_order
+
+        # Keep only real, unique ids (ignores null/non-string items), then
+        # append any card the model omitted so no card silently drops off.
+        valid_ids = set(insertion_order)
+        ordered: list[str] = []
+        for cid in data:
+            if isinstance(cid, str) and cid in valid_ids and cid not in ordered:
+                ordered.append(cid)
+        ordered.extend(cid for cid in insertion_order if cid not in ordered)
+        return ordered

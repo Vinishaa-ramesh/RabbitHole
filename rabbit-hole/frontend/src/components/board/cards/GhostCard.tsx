@@ -1,4 +1,4 @@
-import { COLORS, tiltForId } from "./cardStyles";
+import { COLORS, INK, tiltForId } from "./cardStyles";
 import { useSessionStore } from "../../../store/sessionStore";
 import type { Card } from "../../../types";
 
@@ -25,7 +25,7 @@ export function GhostCard({ card }: GhostCardProps) {
       fontFamily: "serif",
       fontSize: 13,
     }}>
-      <div style={{ fontSize: 9, fontFamily: "monospace", color: COLORS.grey, textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>
+      <div style={{ fontSize: 9, fontFamily: "monospace", color: INK.label, textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>
         PENDING
       </div>
       <div style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3, marginBottom: 8 }}>

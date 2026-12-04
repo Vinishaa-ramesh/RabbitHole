@@ -1,0 +1,39 @@
+- generic [ref=e38]:
+  - generic [ref=e39]:
+    - generic [ref=e40]: 🐇
+    - generic [ref=e41]:
+      - textbox "Search cards…" [ref=e42]
+      - combobox [ref=e43]:
+        - option "All types" [selected]
+        - option "Story"
+        - option "Person"
+        - option "Organization"
+        - option "Event"
+        - option "Quote"
+        - option "Document"
+        - option "Question"
+    - button "↩ Undo" [disabled] [ref=e44]
+    - generic [ref=e45]:
+      - button "Export PDF" [ref=e46] [cursor=pointer]
+      - button "Export JSON" [ref=e47] [cursor=pointer]
+    - button "Investigation File" [ref=e48] [cursor=pointer]
+  - application [ref=e51]:
+    - group [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]: BREAKING
+        - generic [ref=e57]: Original Story
+        - paragraph [ref=e58]: On 14 March 2024, a fire broke out at the Oak Street Apartments in downtown Springfield. Mayor Jane Doe said the Springf…
+    - generic "Control Panel" [ref=e59]:
+      - button "Zoom In" [disabled]
+      - button "Zoom Out" [ref=e60] [cursor=pointer]
+      - button "Fit View" [ref=e63] [cursor=pointer]
+      - button "Toggle Interactivity" [ref=e66] [cursor=pointer]
+    - img "Mini Map" [ref=e70]
+  - generic [ref=e72]:
+    - generic [ref=e73]:
+      - generic [ref=e74]: TURNING POINT
+      - button "Remove" [ref=e75] [cursor=pointer]
+    - generic [ref=e76]: Original Story
+    - paragraph [ref=e77]: The residents reported faulty alarms to city inspector Mark Lee in January 2024; addressing the alarms earlier could have prevented the fire.
+    - link "user-input" [ref=e78] [cursor=pointer]:
+      - /url: user-input
